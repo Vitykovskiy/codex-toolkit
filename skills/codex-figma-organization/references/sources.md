@@ -28,3 +28,21 @@
 Сохранение опорных ID, проверка переопределений, режимов и переходов — процедура контроля последствий реорганизации, выведенная из документированных механизмов. Ссылки выше не гарантируют сохранение любой связи при произвольном переносе: результат подтверждай в затронутой области.
 
 Файлы конкретных проектов, их названия, идентификаторы, снимки и данные в состав скилла не входят.
+
+## Качество макетов и операции MCP
+
+Дополнительные источники прочитаны 2026-12-03. Документация подтверждает возможности и механизмы; правила контроля качества являются инженерной процедурой в пределах исходной задачи. Возможность ошибочного применения API сама по себе не доказывает частоту такой ошибки у Codex.
+
+| Источник | Что подтверждает |
+|---|---|
+| [Figma MCP: Write to canvas](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/) | Создание редактируемых узлов; различие способов переноса в Figma; доступность шрифтов зависит от подключения |
+| [Figma MCP: use_figma](https://github.com/figma/mcp-server-guide/blob/main/skills/figma-use/SKILL.md) и [gotchas](https://github.com/figma/mcp-server-guide/blob/main/skills/figma-use/references/gotchas.md) | Частичный исход записи, условия безопасного повтора, актуальные ID и особенности компоновки |
+| [Figma MCP: generate-design](https://github.com/figma/mcp-server-guide/blob/main/skills/figma-generate-design/SKILL.md) | Использование ресурсов проекта и редактируемой структуры; проверка шрифтов, геометрии и видимого результата |
+| [Working with Text](https://developers.figma.com/docs/plugins/working-with-text/) | Загрузка начертаний перед изменением текста и работа с диапазонами смешанного форматирования |
+| [Working with Variables](https://developers.figma.com/docs/plugins/working-with-variables/) | Реальные привязки переменных к свойствам узлов |
+| [Explore component properties](https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties) и [InstanceNode](https://developers.figma.com/docs/plugins/api/InstanceNode/) | Назначение свойств, связь экземпляра и последствия отсоединения; перестройка свойств может затрагивать взаимодействия |
+| [Connect your prototype](https://help.figma.com/hc/en-us/articles/360040315773-Connect-your-prototype) | Реальные действия, цели переходов и точки старта прототипа |
+| [Aesthetic and Minimalist Design, NN/g](https://www.nngroup.com/articles/aesthetic-minimalist-design/) | Оценка визуального шума по назначению интерфейса, без обязательного минималистичного стиля |
+| [FigmaEval](https://arxiv.org/html/2611.32321v1), Figure 7 и D.2 | Наблюдаемые классы дефектов генерации редактируемых макетов: пустоты, логика данных, отступы, согласованность, слои, обрезание, иконки, состояния и контраст |
+
+FigmaEval — препринт с общей выборкой моделей в Claude Code, а не отдельная статистика приложения Codex или веб-макетов. Частоты извлечены из текстовых оценок прогонов; они не задают пороги приёмки, порядок обязательных проверок или требования ко всем проектам. Критерии скилла применяются по задаче и последствиям изменения.

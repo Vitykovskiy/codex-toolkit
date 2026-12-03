@@ -18,7 +18,7 @@ Toolkit — канонический набор 12 общих skills, 11 пре�
 | [codex-development-pact](skills/codex-development-pact/SKILL.md) | Изменение, функциональное ревью и проверка технических артефактов |
 | [codex-documentation-pact](skills/codex-documentation-pact/SKILL.md) | Проверяемая документация и инструкции |
 | [codex-ui-analysis-pact](skills/codex-ui-analysis-pact/SKILL.md) | Анализ и описание UI |
-| [codex-figma-organization](skills/codex-figma-organization/SKILL.md) | Структура Figma Design: декомпозиция, навигация, компоненты и сохранение связей при реорганизации |
+| [codex-figma-organization](skills/codex-figma-organization/SKILL.md) | Структура и качество макетов Figma: декомпозиция, компоненты, сохранение связей и контроль результата через MCP |
 | [codex-orchestration-pact](skills/codex-orchestration-pact/SKILL.md) | Координация назначений и независимой приёмки |
 | [codex-web-implementation](skills/codex-web-implementation/SKILL.md) | Реализация веб-сценария по существующим контрактам |
 | [codex-debugging](skills/codex-debugging/SKILL.md) | Диагностика и исправление дефекта в разрешённом режиме |
@@ -31,7 +31,7 @@ Toolkit — канонический набор 12 общих skills, 11 пре�
 
 ## Организация Figma
 
-[codex-figma-organization](skills/codex-figma-organization/SKILL.md) применяется к новым и существующим файлам Figma Design. Он содержит правила страниц, секций, слоёв, подложек, компонентов и стилей, отдельные процедуры декомпозиции и переноса, а также ссылки на официальную документацию. Аудит выполняется чтением; изменения ограничиваются запросом пользователя.
+[codex-figma-organization](skills/codex-figma-organization/SKILL.md) применяется к новым и существующим файлам Figma Design. Он содержит правила организации, декомпозиции и переноса, а также [контроль качества макета через MCP](skills/codex-figma-organization/references/design-harness.md): сохранение редактируемой структуры, согласованности и связей, восстановление после ошибок записи и общие критерии автора и проверяющего. Аудит выполняется чтением; изменения и проверки ограничиваются запросом пользователя.
 
 Пример явного вызова после подключения:
 
