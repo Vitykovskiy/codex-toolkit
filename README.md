@@ -2,7 +2,7 @@
 
 ## Назначение
 
-Toolkit — канонический набор 13 общих skills, 11 предметных ответственностей и 22 готовых профиля. Проект-потребитель выбирает нужные процедуры и хранит свои соглашения в собственном AGENTS.md. README служит каталогом; действующие правила находятся в скиллах.
+Toolkit — канонический набор 14 общих skills, 11 предметных ответственностей и 22 готовых профиля. Проект-потребитель выбирает нужные процедуры и хранит свои соглашения в собственном AGENTS.md. README служит каталогом; действующие правила находятся в скиллах.
 
 ## Подключение
 
@@ -18,6 +18,7 @@ Toolkit — канонический набор 13 общих skills, 11 пре�
 | [codex-development-pact](skills/codex-development-pact/SKILL.md) | Изменение, функциональное ревью и проверка технических артефактов |
 | [codex-documentation-pact](skills/codex-documentation-pact/SKILL.md) | Проверяемая документация и инструкции |
 | [codex-system-analysis-pact](skills/codex-system-analysis-pact/SKILL.md) | Согласование требований, сценариев, данных, внешних контрактов и приёмки |
+| [codex-architecture-pact](skills/codex-architecture-pact/SKILL.md) | Выбор и проверка архитектуры приложений и функций |
 | [codex-ui-analysis-pact](skills/codex-ui-analysis-pact/SKILL.md) | Анализ и описание UI |
 | [codex-figma-organization](skills/codex-figma-organization/SKILL.md) | Структура и качество макетов Figma: декомпозиция, компоненты, сохранение связей и контроль результата через MCP |
 | [codex-orchestration-pact](skills/codex-orchestration-pact/SKILL.md) | Координация назначений и независимой приёмки |

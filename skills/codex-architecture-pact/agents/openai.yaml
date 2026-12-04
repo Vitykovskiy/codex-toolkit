@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codex Architecture Pact"
+  short_description: "Обосновывает и проверяет архитектурные решения"
+  default_prompt: "Примени $codex-architecture-pact к архитектурным решениям этой задачи."
+policy:
+  allow_implicit_invocation: true
