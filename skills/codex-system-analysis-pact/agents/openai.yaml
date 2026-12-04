@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codex System Analysis Pact"
+  short_description: "Проверяет требования и контракты приложения"
+  default_prompt: "Примени $codex-system-analysis-pact к требованиям и сценариям этой задачи."
+policy:
+  allow_implicit_invocation: true

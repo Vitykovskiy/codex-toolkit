@@ -16,13 +16,14 @@
 
 ## Комплект и зависимости
 
-Полный комплект содержит 12 скиллов и 22 профиля из [каталога](../README.md). Выборочный импорт замыкается транзитивно по обязательным и применимым условным зависимостям. Для Terra, Astra и max импортируйте согласованную [политику выбора](../skills/codex-orchestration-pact/SKILL.md#model-and-reasoning-selection) вместе с профилями; исходные файлы не меняют действующие установки. Потребитель сохраняет прямые ограничения пользователя и проверяет фактическую загрузку требуемого model/effort по [compatibility](compatibility.md). При переходе на 6.2 обновите также связанные инструкции, включая [Authorized completion](../skills/codex-orchestration-pact/SKILL.md#authorized-completion); смена модели родителя не обновляет закреплённые профили.
+Полный комплект содержит 13 скиллов и 22 профиля из [каталога](../README.md). Выборочный импорт замыкается транзитивно по обязательным и применимым условным зависимостям. Для Terra, Astra и max импортируйте согласованную [политику выбора](../skills/codex-orchestration-pact/SKILL.md#model-and-reasoning-selection) вместе с профилями; исходные файлы не меняют действующие установки. Потребитель сохраняет прямые ограничения пользователя и проверяет фактическую загрузку требуемого model/effort по [compatibility](compatibility.md). При переходе на 6.2 обновите также связанные инструкции, включая [Authorized completion](../skills/codex-orchestration-pact/SKILL.md#authorized-completion); смена модели родителя не обновляет закреплённые профили.
 
 | Процедура/профиль | Необходимый локальный источник |
 |---|---|
 | long-orchestration | orchestration-pact |
 | пользовательский Markdown любой процедуры или профиля | communication-pact вместе с references; вход через orchestration-pact и канонический report |
 | product-quality | orchestration-pact, UI-analysis-pact, web-verification; long-orchestration только в strict-режиме |
+| system-analysis | orchestration-pact, documentation-pact. Для детализации наблюдаемого поведения интерфейса нужен UI-analysis-pact |
 | UI-analysis при документировании | documentation-pact |
 | web-implementation | development-pact |
 | debugging при исправлении | development-pact |
