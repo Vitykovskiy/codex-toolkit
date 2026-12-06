@@ -16,17 +16,20 @@
 
 ## Комплект и зависимости
 
-Полный комплект содержит 14 скиллов и 22 профиля из [каталога](../README.md). Выборочный импорт замыкается транзитивно по обязательным и применимым условным зависимостям. Для Terra, Astra и max импортируйте согласованную [политику выбора](../skills/codex-orchestration-pact/SKILL.md#model-and-reasoning-selection) вместе с профилями; исходные файлы не меняют действующие установки. Потребитель сохраняет прямые ограничения пользователя и проверяет фактическую загрузку требуемого model/effort по [compatibility](compatibility.md). При переходе на 6.2 обновите также связанные инструкции, включая [Authorized completion](../skills/codex-orchestration-pact/SKILL.md#authorized-completion); смена модели родителя не обновляет закреплённые профили.
+Полный комплект содержит 15 скиллов и 22 профиля из [каталога](../README.md). Выборочный импорт замыкается транзитивно по обязательным и применимым условным зависимостям. Для Terra, Astra и max импортируйте согласованную [политику выбора](../skills/codex-orchestration-pact/SKILL.md#model-and-reasoning-selection) вместе с профилями; исходные файлы не меняют действующие установки. Потребитель сохраняет прямые ограничения пользователя и проверяет фактическую загрузку требуемого model/effort по [compatibility](compatibility.md). При переходе на 6.2 обновите также связанные инструкции, включая [Authorized completion](../skills/codex-orchestration-pact/SKILL.md#authorized-completion); смена модели родителя не обновляет закреплённые профили.
 
 | Процедура/профиль | Необходимый локальный источник |
 |---|---|
 | long-orchestration | orchestration-pact |
 | пользовательский Markdown любой процедуры или профиля | communication-pact вместе с references; вход через orchestration-pact и канонический report |
-| product-quality | orchestration-pact, UI-analysis-pact, web-verification; long-orchestration только в strict-режиме |
+| product-quality | orchestration-pact, UI-analysis-pact, web-verification; design-pact для визуальной партии; long-orchestration только в strict-режиме |
 | system-analysis | orchestration-pact, documentation-pact. Для детализации наблюдаемого поведения интерфейса нужен UI-analysis-pact |
 | architecture-pact | orchestration-pact, documentation-pact, development-pact вместе с references. Для существенной неопределённости в предметном поведении нужен system-analysis-pact |
 | UI-analysis при документировании | documentation-pact |
-| web-implementation | development-pact |
+| design-pact | orchestration-pact; при правке кода — development-pact, веб-сценария — также web-implementation; при работе с макетом — figma-organization; для поведенческого анализа — UI-analysis-pact; для наблюдения работающего веб-интерфейса — web-verification; для долговременных правил — documentation-pact; в кампании — product-quality |
+| figma-organization | design-pact вместе с references: общий владелец визуальных критериев; остальные зависимости выбираются по режиму |
+| web-implementation | development-pact; design-pact при визуальном решении |
+| UI-analysis или web-verification при оценке визуального качества | design-pact; поведенческая область и средства проверки сохраняются |
 | debugging при исправлении | development-pact |
 | создание, изменение и ревью авторского кода, включая developer, mechanical и все reviewer-профили | development-pact вместе с references; буквальные роли сохраняют свою область |
 | изменение агентских инструкций, профилей, описаний инструментов или маршрутизации | documentation-pact вместе с references; ограниченный аудит входит в авторство и уже необходимое ревью |
@@ -40,7 +43,7 @@
 
 ## Подключение организации Figma
 
-Импортируйте целиком `skills/codex-figma-organization/` по общим правилам выше. Его предметные процедуры находятся в собственных `references/`; конкретный коннектор Figma в toolkit не поставляется. Для чтения и изменения живого файла потребуются доступный инструмент, соответствующие права и его действующие инструкции. Проверка исходников навыка не подтверждает доступ к Figma.
+Импортируйте целиком `skills/codex-figma-organization/` и `skills/codex-design-pact/` с применимыми транзитивными зависимостями по таблице выше. Предметные процедуры Figma находятся в собственных `references/`, общие визуальные критерии — в design-pact; конкретный коннектор Figma в toolkit не поставляется. Для чтения и изменения живого файла потребуются доступный инструмент, соответствующие права и его действующие инструкции. Проверка исходников навыка не подтверждает доступ к Figma.
 
 Для постоянного применения проект может добавить в свой AGENTS.md правило с фактическим путём импорта:
 
@@ -51,6 +54,8 @@
 Это пример проектного подключения; добавление навыка в toolkit не выполняет импорт или изменение потребителей. Фактическое обнаружение навыка клиентом проверяется отдельно.
 
 ## Происхождение и runtime
+
+При выборочном импорте design-pact сохраняйте его `references/sources.md` и `references/licenses/`: это происхождение адаптированных методов. Внешние детекторы и готовые upstream-навыки не входят в комплект. Их отдельное подключение регулируют [правила инструментов](../skills/codex-design-pact/references/tooling.md); импорт Markdown не подтверждает установку или запуск.
 
 Создайте следующие долговременные файлы:
 
