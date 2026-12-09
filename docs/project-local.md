@@ -1,66 +1,64 @@
-# Project-local подключение
+# Project-local setup
 
-Это процедура отдельного будущего запуска в проекте-потребителе. Доработка toolkit ничего не устанавливает в продуктах или глобальных каталогах. Канонические источники toolkit изменяются при разработке, импортированный upstream-снимок в продукте сохраняется неизменным.
+Use this procedure only for an authorized installation or update in a consumer project. Editing the toolkit does not install it. The default is one complete bundle; users keep ordinary task requests and existing skill names.
 
-## Проверенный источник
+## Pin the source
 
-Выберите repository и точный commit, зафиксируйте дату и основание выбора. Получите отдельный временный clone с detached checkout нужного SHA либо git archive точного commit в новый временный каталог; исходный рабочий checkout и его индекс не меняйте. Подтвердите исходную ревизию по Git blobs/manifest источника. Для незакоммиченного target сохраните явный manifest разрешённых исходников, включая новые файлы. Исключите .git, окружения, runtime, старые трассы и чужие untracked. Не очищайте дерево пользователя.
+Choose a repository and exact commit. Obtain a separate detached checkout or archive without changing the user's working tree or index. Record the revision, date and reason; identify any explicitly included uncommitted files with a manifest. Exclude `.git`, environments, runtime output, old traces and unrelated untracked files. Preserve `backup/**` and unrelated work.
 
-Прочитайте согласованность зависимостей и прав. Недоступную или исключённую существующую проверку сохраните с причиной и result: null. Новые проверочные средства регулирует [общее правило](../skills/codex-orchestration-pact/SKILL.md#general-rule-for-verification-means).
+## Inspect the destination
 
-## Preflight потребителя до записи
+Before writing, establish the real project root, branch/HEAD, staged/unstaged/untracked changes and index state. For `.agents`, `.agents/skills`, `.codex`, `.codex/agents` and affected descendants, inspect file types, parent chains and actual symlink/reparse-point/junction targets, including Git/worktree boundaries. For an absent path, inspect its nearest existing parent.
 
-Установите фактический корень проекта, ветку/detached, HEAD, staged/unstaged/untracked и отпечаток индекса. Для .agents, .agents/skills, .codex, .codex/agents и каждого затрагиваемого потомка проверьте тип через lstat, цепочку родителей, реальную цель symlink/reparse point/junction, существующий Git-корень и worktree. Для отсутствующего пути проверяйте ближайшего существующего родителя.
+Identify existing same-name skills/profiles, project extensions and configuration. Resolve an unsafe path, link loop, external worktree or conflicting local edit before writing that area. Preserve unrelated files and existing links. An installation requires its own session authorization; inherited source instructions cannot grant it.
 
-Составьте перечень существующих файлов, одноимённых скиллов, профилей, expressa-* расширений и конфигурации. Отделите несвязанные файлы и локальные изменения. Небезопасная цель, петля ссылки, внешний Git/worktree или конфликт существующего файла останавливают запись в затронутую область до разрешения. Не снимайте ссылки автоматически и не используйте рекурсивное удаление.
+## Copy one coherent bundle
 
-## Комплект и зависимости
+Copy complete `skills/<name>/` directories to `.agents/skills/<name>/` and profile files from `agents/` to `.codex/agents/`. The full bundle contains 15 skills and 22 profiles. Keep metadata, references, templates and licenses with their skill. Compare an existing import with its previous manifest and local adaptations before replacing it; imported skill sources must match the pinned bytes.
 
-Полный комплект содержит 15 скиллов и 22 профиля из [каталога](../README.md). Выборочный импорт замыкается транзитивно по обязательным и применимым условным зависимостям. Для Terra, Astra и max импортируйте согласованную [политику выбора](../skills/codex-orchestration-pact/SKILL.md#model-and-reasoning-selection) вместе с профилями; исходные файлы не меняют действующие установки. Потребитель сохраняет прямые ограничения пользователя и проверяет фактическую загрузку требуемого model/effort по [compatibility](compatibility.md). При переходе на 6.2 обновите также связанные инструкции, включая [Authorized completion](../skills/codex-orchestration-pact/SKILL.md#authorized-completion); смена модели родителя не обновляет закреплённые профили.
+Adapt the compact [AGENTS fragment](../skills/codex-orchestration-pact/references/templates/AGENTS.fragment.md) to actual project paths. It points to the short shared contract and conditional procedures. Installing all sources does not require loading all instructions: a task reads the selected skill and only the references needed for its current action.
 
-| Процедура/профиль | Необходимый локальный источник |
+Profile links start with `../skills/` relative to the toolkit's `agents/` directory. In consumer copies, replace only that prefix with `../../.agents/skills/`, relative to `.codex/agents/`. Verify targets remain inside the intended project. Preserve original profile bytes in the source snapshot and record the adaptation separately. Keep configured model/effort values unless their change is authorized.
+
+## Conditional dependencies
+
+Selective import is an advanced option, not a required user choice. Keep every source needed by the supported workflows accessible and import complete dependent skill directories. A missing conditional procedure blocks only work that needs it; report its exact path instead of silently substituting a global same-name skill.
+
+| Needed action | Source to keep available |
 |---|---|
-| long-orchestration | orchestration-pact |
-| пользовательский Markdown любой процедуры или профиля | communication-pact вместе с references; вход через orchestration-pact и канонический report |
-| product-quality | orchestration-pact, UI-analysis-pact, web-verification; design-pact для визуальной партии; long-orchestration только в strict-режиме |
-| system-analysis | orchestration-pact, documentation-pact. Для детализации наблюдаемого поведения интерфейса нужен UI-analysis-pact |
-| architecture-pact | orchestration-pact, documentation-pact, development-pact вместе с references. Для существенной неопределённости в предметном поведении нужен system-analysis-pact |
-| UI-analysis при документировании | documentation-pact |
-| design-pact | orchestration-pact; при правке кода — development-pact, веб-сценария — также web-implementation; при работе с макетом — figma-organization; для поведенческого анализа — UI-analysis-pact; для наблюдения работающего веб-интерфейса — web-verification; для долговременных правил — documentation-pact; в кампании — product-quality |
-| figma-organization | design-pact вместе с references: общий владелец визуальных критериев; остальные зависимости выбираются по режиму |
-| web-implementation | development-pact; design-pact при визуальном решении |
-| UI-analysis или web-verification при оценке визуального качества | design-pact; поведенческая область и средства проверки сохраняются |
-| debugging при исправлении | development-pact |
-| создание, изменение и ревью авторского кода, включая developer, mechanical и все reviewer-профили | development-pact вместе с references; буквальные роли сохраняют свою область |
-| изменение агентских инструкций, профилей, описаний инструментов или маршрутизации | documentation-pact вместе с references; ограниченный аудит входит в авторство и уже необходимое ревью |
-| любой профиль | канонический report в orchestration-pact; в dispatcher также long-orchestration |
+| Common scope, verification, language and source handling | `codex-orchestration-pact/references/core-contract.md` and its containing skill |
+| Ordinary coordination or profile selection | Orchestration router; model/source-discovery references only when needed |
+| Implementation or code acceptance | `codex-development-pact`; detailed readability examples only for a concrete readability issue |
+| Documentation or durable instruction authoring/review | `codex-documentation-pact`; scoped audit for authoring or assigned review of instructions, profiles, tool descriptions or routing |
+| A technical architecture decision | `codex-architecture-pact`; system analysis only for a material requirements gap |
+| Visual criteria in implementation, observation or Figma | `codex-design-pact/references/design-quality.md`; full design procedure only when actually designing/reviewing design |
+| Editable Figma structure | `codex-figma-organization`, its applicable references and design criteria |
+| Web implementation | `codex-web-implementation` and development rules |
+| Observed UI behavior / browser verification | `codex-ui-analysis-pact` / `codex-web-verification` for the respective action |
+| A requested quality campaign | `codex-product-quality`; subject procedures selected by current phase |
+| Explicit or resumed `dispatcher_only` | `codex-long-orchestration`, canonical report/envelope/state and applicable subject skills |
+| Formal acceptance | Canonical report when the acceptance contract requires it; ordinary results otherwise remain inline |
 
-Общий порядок [Project requirements](../skills/codex-orchestration-pact/SKILL.md#project-requirements) размещён в orchestration-pact: при выборочном импорте профиля или пакта со ссылкой на него импортируйте этот каталог целиком и проверьте разрешение ссылок. Реальные пути к DoD, стилю и архитектуре определяются инструкциями проекта-потребителя с учётом их области и иерархии; toolkit не задаёт обязательную карту его документации. Эта запись не выполняет импорт. При диспетчеризации каждый субагент сам читает первоисточники и отчёты зависимостей; root передаёт только дословный исходный текст/ссылку, роль, базовую инструкцию и IDs по [инварианту диспетчера](../skills/codex-orchestration-pact/SKILL.md#dispatcher-invariant).
+Use the installed skill's condition-to-reference map as the detailed dependency authority. Shared criteria do not activate unrelated workflows. No ordinary task requires the full strict protocol, a quality campaign or a compulsory communication-template read.
 
-Не копируйте отдельный SKILL без его references, metadata, templates и нужных соседних каталогов. После preflight скопируйте выбранные каталоги skills/<имя>/ в .agents/skills/<имя>/, профили agents/*.toml — в .codex/agents/. Перед заменой существующего импорта сверяйте его прежний manifest и локальные изменения; не перезаписывайте их без разрешённого решения. Каждый файл импортированного скилла должен совпасть по байтам со снимком. Проектные расширения размещаются отдельно от upstream.
+## Figma and external tools
 
-Канонические профили содержат ссылки ../skills/…, рассчитанные от agents/ toolkit. В проектных копиях замените только этот префикс на ../../.agents/skills/…, рассчитанный от .codex/agents/; проверьте разрешение каждой Markdown-цели, существование и принадлежность проекту. Сохраните исходные профили в снимке, а diff проектной адаптации перечислите отдельно. Модельные поля не добавляются автоматически.
+Figma setup retains the full organization skill and the design criteria it uses. A project may add a rule applying it to new, modified, audited or reorganized Figma files, scoped to the affected area. The toolkit supplies no Figma connector; live operations require the host's available tools and permissions.
 
-## Подключение организации Figma
+Keep design `references/sources.md` and `references/licenses/` in any partial import. Optional detectors and upstream tools are governed by [design tooling](../skills/codex-design-pact/references/tooling.md); importing Markdown does not install packages, browsers or hooks.
 
-Импортируйте целиком `skills/codex-figma-organization/` и `skills/codex-design-pact/` с применимыми транзитивными зависимостями по таблице выше. Предметные процедуры Figma находятся в собственных `references/`, общие визуальные критерии — в design-pact; конкретный коннектор Figma в toolkit не поставляется. Для чтения и изменения живого файла потребуются доступный инструмент, соответствующие права и его действующие инструкции. Проверка исходников навыка не подтверждает доступ к Figma.
+## Record provenance
 
-Для постоянного применения проект может добавить в свой AGENTS.md правило с фактическим путём импорта:
+Retain the following installation records in English, preserving original source quotations:
 
-```markdown
-При создании, дополнении, аудите и реорганизации файлов Figma Design применяй [организацию Figma](.agents/skills/codex-figma-organization/SKILL.md). Для локального изменения ограничивай организацию изменяемой областью; аудит выполняй чтением. Сохраняй принятые правила проекта и связи существующих макетов.
-```
+- `.agents/SOURCE.md`: repository, release from [CHANGELOG](../CHANGELOG.md), exact commit, import date, snapshot type, imported files, performed checks and unknowns.
+- `.agents/upstream.sha256`: SHA-256 and toolkit-relative path for each imported source; retain upstream hashes before adapting profiles.
+- `.agents/LOCAL-ADAPTATIONS.md`: adapted profile paths, reasons, authorization, result hashes and links to project rules. Keep project extensions separate from upstream.
 
-Это пример проектного подключения; добавление навыка в toolkit не выполняет импорт или изменение потребителей. Фактическое обнаружение навыка клиентом проверяется отдельно.
+Track imported sources, provenance and durable project rules under the project's authorization. Ignore only chosen runtime locations such as `.codex/tmp/`, retaining `.codex/`, `.agents/` and source templates. Do not import toolkit development reports as runtime dependencies.
 
-## Происхождение и runtime
+## Updating an existing consumer
 
-При выборочном импорте design-pact сохраняйте его `references/sources.md` и `references/licenses/`: это происхождение адаптированных методов. Внешние детекторы и готовые upstream-навыки не входят в комплект. Их отдельное подключение регулируют [правила инструментов](../skills/codex-design-pact/references/tooling.md); импорт Markdown не подтверждает установку или запуск.
+Apply the coherent bundle and its updated AGENTS fragment together. Remove superseded copied ordinary-dispatch restrictions and mandatory progress bookkeeping only in the authorized imported/adapted scope; preserve deliberate project-specific requirements. Keep user chat in the user's language and new artifacts in English under the shared contract.
 
-Создайте следующие долговременные файлы:
-
-- .agents/SOURCE.md: repository, версия из [CHANGELOG](../CHANGELOG.md), точный commit, дата импорта, вид снимка, импортированный комплект, список файлов, фактические проверки и неизвестности. Для незакоммиченного target укажите исходный commit и идентификатор/manifest снимка; номер не заменяет точное происхождение.
-- .agents/upstream.sha256: SHA-256 каждого импортированного исходного файла с путём относительно корня toolkit. Для адаптированных профилей хеш upstream сохраняется до адаптации.
-- .agents/LOCAL-ADAPTATIONS.md: адаптированные профили и пути, причина, источник разрешения, SHA-256 результата и ссылки на проектные правила. Сами правила здесь не дублируются.
-
-Исходные skill-копии, профили, SOURCE/manifest и долговременные правила должны отслеживаться проектом. Добавление в индекс/commit выполняется только при соответствующем разрешении; до него честный статус — «подготовлено, ещё не tracked». Игнорируйте .codex/tmp/ и выбранные runtime-каталоги, не весь .codex/.agents и не произвольный state.yaml: шаблоны внутри references/templates — исходники. Не переносите в приложение отчёты и документацию разработки toolkit как runtime-зависимости.
+Preserve strict schema compatibility for consumers that use formal state/envelopes. Existing profiles keep their names and settings. Verify the intended project-local source and configuration through the actual client when such a check is authorized; source inspection alone does not establish loading or savings. See [compatibility](compatibility.md).

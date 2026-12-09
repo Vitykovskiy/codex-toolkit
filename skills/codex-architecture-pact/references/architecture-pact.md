@@ -1,72 +1,89 @@
-# Справочник архитектурного пакта
+# Architecture reference
 
-## Применение
+Select the sections relevant to the decision.
 
-Выбирай строки по затронутому риску. Для нового приложения сначала установи границу системы, внешних участников, владельцев данных и критичные сценарии. Для новой функции в действующей системе опиши изменение относительно действующих компонентов и контрактов. Проверь, как оно влияет на потребителей, данные и прежние гарантии. Используй схему, последовательность или таблицу только там, где она помогает проследить существенную связь или решение.
+- [Application](#применение)
+- [Decision basis](#основания-решений)
+- [Components and data](#компоненты-зависимости-и-данные)
+- [Behavior and operations](#поведение-совместимость-и-эксплуатация)
+- [Artifacts and verification](#артефакты-и-проверка)
+- [Examples](#примеры)
+- [Sources](#первичные-источники-и-пределы-применимости)
 
-Формулируй замечание через конкретное место, источник ограничения, сценарий расхождения, последствие и достаточное исправление. Если источники расходятся, покажи расхождение и его влияние на решение. Поиск похожей реализации даёт кандидата на переиспользование. Проверь её контракт и область ответственности.
+<a id="применение"></a>
+## Application
 
-## Основания решений
+For a new system, establish boundaries, external actors, data owners and critical scenarios. For an existing system, describe the change against current components, consumers, data and guarantees. Use a diagram or table when it makes a consequential relationship clear.
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Архитектура из предположений | Выбор технологии или границы держится на неподтверждённой нагрузке, ограничении или будущей функции. | Назови решающее допущение и источник. Проверь его либо укажи условие, при котором решение меняется. |
-| Потеря существенного требования | Для сценария или свойства качества отсутствует решение, влияющее на структуру. | Проследи требование до ответственного компонента, механизма и способа проверить результат. |
-| Декларативное свойство качества | «Масштабируемость» или «надёжность» обещаны без условий и механизма. | Укажи сценарий, проверяемый результат, механизм и цену. Численную цель обоснуй требованием или проверяемой оценкой. |
-| Шаблонное обоснование | Запись решения перечисляет типовые преимущества без привязки к проекту. | Сравни реальные варианты по ограничениям задачи. Укажи решающий аргумент, существенный компромисс и условие пересмотра. |
-| Необоснованная сложность | Слой, сервис или зависимость вводятся без потребности текущей задачи. | Выяви потребность каждого существенного усложнения и сравни его с достаточным вариантом. Учти сопровождение и эксплуатацию. |
-| Декоративный паттерн | Название паттерна расходится с ролями компонентов и фактическими связями. | Проверь распределение ролей, направления зависимостей и требуемую независимость изменений по правилам выбранного паттерна. |
+A finding identifies location, source constraint, violating scenario, consequence and sufficient correction. Confirm a reuse candidate's responsibility and contract before adopting it.
 
-## Компоненты, зависимости и данные
+<a id="основания-решений"></a>
+## Decision basis
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Дублирование владельцев правила | Новая функция вводит второе место, где принимается то же предметное решение. | Найди владельца правила и проверь возможность его использовать, расширить или заменить. При отдельной реализации зафиксируй различие контрактов. |
-| Необоснованная вариативность | Сопоставимые случаи получают разные механизмы обработки ошибок, конфигурации или взаимодействия. | Примени действующее соглашение или укажи различие условий, которое требует отклонения. |
-| Обход границы компонента | Потребитель использует внутреннюю реализацию или обходит обязательную проверку. | Назови публичный контракт, разрешённые направления и исключения. Проверь новые связи вместе с относящимися действующими связями. |
-| Скрытый цикл зависимостей | Новая связь замыкает цикл в графе модулей за пределами локальной схемы. | Проверь пути в обе стороны по затронутому графу. Если цикл нарушает границу, назови связь для устранения или инверсии. Отличай зависимости сборки от взаимодействий во времени. |
-| Ложное обобщение | Похожий код объединяет обязанности, которые должны изменяться независимо. | Проверь общий контракт и общую причину изменения. Сохрани отдельных владельцев там, где эти основания различаются. |
-| Подмена источника факта | Потребитель сам восстанавливает факт, который определяет другая подсистема. | Назови владельца факта, точки записи и контракт чтения. Для копии укажи обновление, допустимое отставание и правило разрешения расхождений. |
-| Концентрация сложности | Новая функция увеличивает число обязанностей и ветвлений в уже перегруженном компоненте. | Обоснуй размещение логики через владельца ответственности. Проверь, где изменятся зависимости и стоимость следующего расширения. |
+| Risk | Check or decision |
+|---|---|
+| Architecture rests on assumed load or future needs | Identify and verify the decisive assumption or its reconsideration condition. |
+| Material requirement has no structural support | Trace it to an owner, mechanism and acceptance evidence. |
+| Quality attribute is only an adjective | Define its scenario, result, mechanism and cost; support any numeric target. |
+| Generic rationale | Compare viable options against project constraints, decisive tradeoffs and reconsideration conditions. |
+| Unnecessary layer, service or dependency | Establish its current need and compare the simplest sufficient option, including operations and maintenance. |
+| Pattern name disagrees with structure | Check actual roles, dependency directions and required independence of changes. |
 
-## Поведение, совместимость и эксплуатация
+<a id="компоненты-зависимости-и-данные"></a>
+## Components, dependencies and data
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Одностороннее изменение контракта | Производитель меняет формат или смысл, от которого зависят потребители. | Найди известных потребителей, включая внешних. Проверь семантику, совместимость версий и порядок вывода старого контракта. |
-| Потеря прежней гарантии | Изменение сохраняет основной сценарий, но ослабляет важное свойство старого пути. | Сверь гарантии до и после для затронутых сценариев. Укажи механизм и критерий сохранения каждой существенной гарантии. |
-| Схема без модели полномочий | Передача данных показана без субъекта, прав и точки проверки. | Для чувствительной операции укажи субъекта, ресурс, действие, границу доверия и место проверки полномочий. |
-| Компоненты без модели выполнения | Схема не определяет, где исполняется операция, кто владеет состоянием и как операция завершается. | Проследи шаги и переходы состояния. Отметь синхронные и асинхронные участки, момент завершения и отмену, если она предусмотрена. |
-| Мнимая согласованность данных | Обещана единая операция через несколько компонентов без условий атомарности и повторов. | Определи транзакционные границы, обработку конкуренции и повторов. Для доставки событий проверь порядок, дубликаты и последствия частичного выполнения. |
-| Архитектура только для исправной системы | Не определено поведение при существенном отказе зависимости или перегрузке. | Укажи допустимое ожидание и нагрузку, наблюдаемый признак сбоя, ответственного и способ восстановления. Сверь это с гарантиями сценария. |
-| Нереализуемый переход | Целевое состояние описано без жизнеспособного маршрута для действующих версий и данных. | Проверь промежуточные состояния, сосуществование версий, порядок миграции, переключение и восстановление после прерывания. |
+| Risk | Check or decision |
+|---|---|
+| Multiple owners of the same rule | Reuse, extend or replace its owner; justify separate implementations by distinct contracts. |
+| Inconsistent mechanisms for equivalent cases | Use the established convention or identify a condition requiring the difference. |
+| Component internals or required checks bypassed | Name the public contract and permitted dependency directions; inspect affected existing links as well as new ones. |
+| Hidden dependency cycle | Trace both directions through the affected graph. Distinguish build dependencies from runtime interaction; remove or invert the violating edge. |
+| False generalization | Combine responsibilities only when they share a contract and reason to change. |
+| A consumer reconstructs another owner's fact | Define source ownership, writes and reads; give a copy its update, staleness and conflict policy. |
+| Complexity accumulates in an overloaded owner | Justify placement and inspect the effect on dependencies and the next likely extension. |
 
-## Артефакты и проверка
+<a id="поведение-совместимость-и-эксплуатация"></a>
+## Behavior, compatibility and operations
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Описание расходится с системой | Схема или инструкция отстаёт от реализации либо выдаёт целевое состояние за текущее. | Сверь описанное состояние с принятой нормой и действующей реализацией. Обнови затронутые описания и обозначь статус решения. |
-| Локальное улучшение с системным ущербом | Упрощение в одном месте переносит сложность на потребителей или эксплуатацию. | Сравни весь затронутый сценарий до и после, включая неизменённые участки, по исходным требованиям. |
-| Метрика вместо доказательства | Значение нельзя воспроизвести либо улучшение доли скрывает неизменное число дефектов. | Укажи метод, область, исходное состояние, абсолютные значения и знаменатель. Интерпретируй их в контексте свойства, которое проверяешь. |
-| Функциональная проверка вместо структурной | Проходящие сценарии оставляют дублирование и нарушение границ незамеченными. | Для существенного структурного ограничения укажи собственный критерий, область и доказательство. |
-| Ограничение только в тексте | Нарушение правила можно пропустить, даже если оно описано. | Свяжи формализуемое ограничение с доступной проверкой либо явным критерием ревью. Для компромисса укажи факты и условия, которые проверяющий должен сопоставить. |
-| Переусложнение в ответ на ревью | Гипотетическое замечание добавляет механизм без подтверждённого риска. | Проверь конкретный сценарий, основание и последствия замечания. Соотнеси исправление с риском и стоимостью поддержки. |
+| Risk | Check or decision |
+|---|---|
+| Producer changes a contract unilaterally | Identify known consumers, including external ones; check semantics, version compatibility and retirement order. |
+| A retained scenario loses a guarantee | Compare relevant guarantees before and after; name the mechanism and preservation criterion. |
+| Access model missing | Name subject, resource, action, trust boundary and authorization point for sensitive operations. |
+| Execution model missing | Trace state transitions, synchronous/asynchronous segments, completion and applicable cancellation. |
+| Cross-component atomicity assumed | Define transaction boundaries, concurrency, retries, event ordering, duplicates and partial completion. |
+| Failure or overload unaddressed | Define permitted wait/load, observable failure, owner and recovery against the scenario guarantees. |
+| Transition cannot be executed safely | Check intermediate states, mixed versions, migration order, cutover and recovery after interruption. |
 
-## Примеры
+<a id="артефакты-и-проверка"></a>
+## Artifacts and verification
 
-- **Новое приложение для бронирования.** Подтверждено, что один ресурс на заданный интервал может получить только одну бронь. Если текущие ограничения допускают один модуль бронирования, назначь ему владение данными и обеспечь инвариант при записи в базе. При двух конкурентных запросах на один свободный интервал сохраняется одна бронь, второй клиент получает предусмотренный контрактом ответ. Пересмотри выбор при появлении подтверждённой потребности в независимом масштабировании или развёртывании модуля.
-- **Изменение события в действующей системе.** Новый потребитель хочет другое представление суммы. Оставь источником суммы владельца расчёта. Если действующие потребители должны продолжить чтение старого поля, проверь добавление совместимого представления и порядок переключения. Критерий перехода проверяет старого и нового потребителей при сосуществовании версий и чтении сохранённых событий. Способ перехода зависит от подтверждённой совместимости схемы и правил хранения.
+| Risk | Check or decision |
+|---|---|
+| Description diverges from the system | Compare the accepted rule, actual implementation and stated decision status; update affected descriptions. |
+| Local simplification moves cost to consumers | Compare the whole affected scenario, including unchanged parts, against the original requirements. |
+| Metric obscures its meaning | State method, scope, baseline, absolute values and denominator; interpret against the actual property. |
+| Passing behavior hides a structural violation | Give each material structural constraint its own criterion and evidence. |
+| Constraint exists only as prose | Use an available check or a concrete review criterion; expose tradeoffs and evidence needed for acceptance. |
+| Review creates speculative complexity | Establish the finding's actual scenario, basis and consequence before adding a mechanism. |
 
-## Первичные источники и пределы применимости
+<a id="примеры"></a>
+## Examples
 
-Таблицы содержат инженерные критерии. Исследования и отчёты ниже подтверждают отдельные механизмы в изученных условиях. Объём, модель и среда исследования определяют применимость результата к конкретной архитектуре.
+- **Booking:** one resource may have one booking per interval. If a single module satisfies current constraints, give it data ownership and enforce the invariant at the database write. Two competing requests produce one booking and the specified response to the other. Reconsider only for a confirmed deployment or scaling need.
+- **Event change:** keep the calculation owner authoritative when a consumer needs a new amount representation. If existing consumers require the old field, define compatible coexistence, cutover and reading of stored events. Verify both consumers against actual schema and retention guarantees.
 
-- **Требования, паттерны и метрики.** В эксперименте по генерации архитектурных схем обнаружены пропуски требований, ненужные слои, нарушения паттернов и неверные метрики, сообщённые моделями. Эксперимент охватывал две системы с одним запуском каждой конфигурации. [An Empirical Evaluation of Large Language Models Applying Software Architectural Patterns, 2026](https://www.mdpi.com/2673-2688/7/6/195)
-- **Обоснования решений.** Авторы сопоставили аргументы моделей с аргументами экспертов и исследовали роль проектного контекста. [Using LLMs in Generating Design Rationale for Software Architecture Decisions, v3](https://arxiv.org/abs/2504.20781v3)
-- **Переиспользование.** В RepoReuse v1 к пятому шагу дублирование отмечено в 50,8% цепочек при почти неизменной доле прохождения тестов. Результат относится к коду в последовательных задачах на Python. В репозитории авторов опубликована расширенная выборка, пока рукопись пересматривается. [Do Coding Agents Reuse Existing Code or Reinvent the Wheel?, v1](https://arxiv.org/abs/2609.35357v1) · [Репозиторий авторов](https://github.com/OpenDCAI/RepoReuse/blob/b71ff27794576f60c21b792f0ad6d96b212e7acf/README.md)
-- **Границы и соглашения.** Таксономия архитектурного дрейфа описывает нарушения границ и расхождения соглашений. Оценка на размеченных примерах характеризует работу конкретного детектора. [Agents Out of Bounds, 2026](https://aclanthology.org/2026.groundlm-1.76/)
-- **Концентрация сложности.** Авторы измеряют сосредоточение сложности в функциях при последовательном расширении решений. [SlopCodeBench, v2](https://arxiv.org/abs/2603.24755v2)
-- **Границы контрактов.** Пример Thoughtworks показывает, как локальная правка поля нарушает работу зависимых сервисов. [Engineering the harness, 2026](https://www.thoughtworks.com/en-us/insights/blog/architecture/engineering-the-harness-a-practical-pattern-for-reliable-coding-agents)
-- **Контроль структуры.** Команда OpenAI описывает проверки архитектурных инвариантов и поддержание актуальности знаний в репозитории. [Harness engineering, 2026](https://openai.com/index/harness-engineering/)
-- **Владение фактом и избыточная защита.** Команда Anthropic описывает вычисление факта в обход владельца и переусложнение после замечаний ревью. [Redesigning source control at Anthropic, 2026](https://www.anthropic.com/research/redesigning-source-control)
-- **Интерпретация метрик.** В наблюдательном исследовании 151 Java-репозитория число архитектурных дефектов статистически значимо не изменилось. Снижение их плотности объяснялось ростом объёма кода. [Mining Architectural Quality Under Agentic AI Adoption, 2026](https://arxiv.org/abs/2606.13298)
+<a id="первичные-источники-и-пределы-применимости"></a>
+## Sources and limits
+
+These studies and engineering reports support individual mechanisms in their own environments; they do not establish results for this toolkit or mandate additional measurement work.
+
+- [An Empirical Evaluation of Large Language Models Applying Software Architectural Patterns](https://www.mdpi.com/2673-2688/7/6/195) — requirements, unnecessary layers, patterns and reported metrics; limited experimental scope.
+- [Using LLMs in Generating Design Rationale for Software Architecture Decisions, v3](https://arxiv.org/abs/2504.20781v3) — rationale and project context.
+- [Do Coding Agents Reuse Existing Code or Reinvent the Wheel?, v1](https://arxiv.org/abs/2609.35357v1) and [RepoReuse snapshot](https://github.com/OpenDCAI/RepoReuse/blob/b71ff27794576f60c21b792f0ad6d96b212e7acf/README.md) — reuse across sequential Python tasks.
+- [Agents Out of Bounds](https://aclanthology.org/2026.groundlm-1.76/) — architectural drift and detector-specific evaluation.
+- [SlopCodeBench, v2](https://arxiv.org/abs/2603.24755v2) — concentration of complexity in sequential extensions.
+- [Thoughtworks: Engineering the harness](https://www.thoughtworks.com/en-us/insights/blog/architecture/engineering-the-harness-a-practical-pattern-for-reliable-coding-agents) — dependent-service contract changes.
+- [OpenAI: Harness engineering](https://openai.com/index/harness-engineering/) — architectural invariants and repository knowledge.
+- [Anthropic: Redesigning source control](https://www.anthropic.com/research/redesigning-source-control) — fact ownership and unnecessary defensive complexity.
+- [Mining Architectural Quality Under Agentic AI Adoption](https://arxiv.org/abs/2606.13298) — interpreting defect counts and density in an observational study.

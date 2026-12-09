@@ -1,40 +1,39 @@
 ---
 name: codex-development-pact
-description: "Применяй для создания, изменения, ревью или проверки кода, тестов и технической конфигурации в разрешённой области, включая явный запрос на эксперимент с Crapper, Dryer или Mutator. Обеспечивай человекочитаемость кода по общему стандарту; для одной лишь документации используй пакт документации."
+description: "Implement, review, or verify changes to code, tests, or technical configuration within an agreed scope."
 ---
 
-# Пакт разработки
+# Development pact
 
-## Обязательный стандарт кода
+Apply the [core contract](../codex-orchestration-pact/references/core-contract.md); reuse current requirements and evidence. Establish implementation, diagnosis or read-only review mode before changing files.
 
-Для нового и изменяемого авторского кода применяй [общий стандарт кода](references/development-pact.md#человекочитаемый-код). Прочитай его до реализации или ревью: оцени простоту и единообразие решения; назначение, ход решения и значимые последствия должны быть понятны из исходника без отдельного объяснения автора. Это обязательный результат работы, включая прямую работу главного агента. Разработчик и ревьюер используют одни критерии с учётом явных требований пользователя и проекта.
+<a id="обязательный-стандарт-кода"></a>
+## Code criteria
 
-Для решения по нескольким самостоятельным причинам сопоставь структуру с [примером и границами применения](references/readability-examples.md). Простая операция сохраняет простую форму; критерий — понятность чтения, а не число строк или комментариев.
+For authored or changed code and its review, require clear domain names, cohesive operations, visible decision order and effects, explicit contracts, and useful explanations of non-obvious reasons. Reuse a suitable project mechanism; add an abstraction or fallback only for a confirmed need. Preserve evaluation order and behavior during structural cleanup. Judge comprehension and maintenance cost, not line count.
 
-## Процедура
+Choose the simplest mechanism that satisfies the current task and contracts; assess it as a whole, including the states and handlers it introduces. Keep one owner for each changing domain rule. Derive values from source data; separate storage, effects or synchronization must serve a necessary function of the current scenario.
 
-**Когда:** требуется создать, изменить, проверить или отревьюить код, тесты либо техническую конфигурацию. Процедура проверки и найденный дефект не дают права править исходники: сначала установи режим и разрешённый write-set; reviewer не исправляет принимаемый результат.
+<a id="процедура"></a>
+## Procedure
 
-**Входы:** цель, границы изменений, фактические файлы области, применимые исходные требования пользователя и нормы проекта, доступные проверки. До зависимого изменения прочитай их по [Project requirements](../codex-orchestration-pact/SKILL.md#project-requirements); при простой локальной правке владелец читает сам. Если требование, контракт или среда неизвестны, сначала установи это чтением; неподтверждённое предположение пометь и не превращай в поведение.
+1. Read the relevant requirement, implementation, consumers and project rules. Resolve a material contract gap before dependent implementation; label any remaining assumption.
+2. Make the smallest coherent change at its responsible owner. Preserve unrelated work and required compatibility; update affected consumers and documentation when their contract changes.
+3. Inspect the diff and run the permitted existing checks that cover the changed behavior. Resolve concrete defects within scope and report unchecked criteria.
+4. Obtain independent acceptance for behavior-changing implementation and other criteria required by the task or core contract. A reviewer inspects source evidence and the actual diff without editing the result being accepted.
 
-**Действия:**
+## Conditional references
 
-1. Сверь требование с существующим контрактом, соседним кодом, тестами и относящимися проектными инструкциями.
-2. Выбери владельца ответственности и минимальное изменение в [границах одного проверяемого результата](../codex-orchestration-pact/SKILL.md#scope-and-profiles). Согласованную смену контракта и необходимость поддержки прежнего поведения оцени по [правилу изменения](references/development-pact.md#изменение). Оцени изменение API, данных, состояния и безопасности, только когда оно относится к работе.
-3. До зависимой реализации установи достаточность применимых требований по [Project requirements](../codex-orchestration-pact/SKILL.md#project-requirements). Сначала установи применимую общую норму; достаточную сохрани, изменяй её только при подтверждённой необходимости в разрешённой области. Затем обнови предметный целевой контракт, если это требуется. Обрезанный текст дочитай по [Context](../codex-orchestration-pact/SKILL.md#context).
-4. В режиме изменения реализуй подтверждённое поведение; при ревью/проверке оцени фактическую реализацию, сохраняя исходники. Применяй общий стандарт кода вместе с соглашениями проекта о размещении тестов, именах, комментариях и форматировании; разрешай расхождения по действующей иерархии и области норм. После изменения оцени затронутое решение и перечитай функции по [критериям приёмки](references/development-pact.md#приёмка-читаемости); устрани конкретную избыточность и препятствия пониманию в разрешённой области. Сверь фактическое описание затронутого контракта, поведения, настройки или существенного решения с результатом. Если задача включает создание, изменение или ревью документации, примени к ней [пакт документации](../codex-documentation-pact/SKILL.md). Готовое назначение не требует отдельного прохода decomposer; недостающий граф независимых работ готовится по [Parallel execution](../codex-orchestration-pact/references/parallel-execution.md), техническое решение остаётся у architect. Объединение изменений и разрешение конфликтов реализации выполняет назначенный developer.
-5. Выполни доступные существующие проверки, разрешённые текущим заданием; явно исключённые проверки оставь невыполненными с указанием причины. Прочитай diff и отдели проверенные результаты от непроверенных. Независимая приёмка подтверждает применимые требования по [Execution and acceptance](../codex-orchestration-pact/SKILL.md#execution-and-acceptance).
+| Condition | Read |
+|---|---|
+| A concrete readability issue or an explicit readability review | [C1–C6 and acceptance](references/development-pact.md#человекочитаемый-код) |
+| Several independent decision reasons or a disputed explanatory comment | [Examples](references/readability-examples.md) |
+| API, external input, persistent data or trust boundary changes | [Boundary checks](references/development-pact.md#условные-границы) |
+| Creating or reviewing tests within authorized scope | [Behavioral test criteria](references/development-pact.md#содержательность-тестов) |
+| Creating, updating or reviewing documentation or durable agent instructions | [Documentation pact](../codex-documentation-pact/SKILL.md) |
+| Explicit Crapper, Dryer or Mutator experiment | [Experimental tools](references/experimental-quality-tools.md) |
+| Explicit `dispatcher_only` | [Long orchestration](../codex-long-orchestration/SKILL.md) |
 
-Применяй общее [правило о проверочных средствах](../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means). Оно запрещает без прямого поручения создавать новые тесты, валидаторы, скрипты и иную проверочную автоматизацию, но разрешает существующие проверки и честный отчёт об их результате.
+## Result
 
-При работе с тестами применяй [критерий существенного поведения](references/development-pact.md#содержательность-тестов): проверяй доступный потребителю результат и способность теста обнаружить отсутствие этого поведения. По прямому запросу на Crapper, Dryer или Mutator либо при явном включении в правилах проекта используй [экспериментальную процедуру](references/experimental-quality-tools.md). Выбор инструментов не меняет полномочий на установку, запуск или исправление кода.
-
-Если изменение затрагивает долговременные агентские инструкции, профили, описания инструментов или маршрутизацию, примени [ограниченный аудит инструкций](../codex-documentation-pact/references/documentation-pact.md#аудит-агентских-инструкций) в рамках текущего авторства или ревью. Проверяй изменённую область и её зависимости; обычная правка продуктового кода без такого изменения не запускает аудит инструкций.
-
-В `dispatcher_only` предметные решения, diff и проверки выполняет назначенная роль; root не становится финальным техническим reviewer или fallback-исполнителем. Передача и разрешённый переход следуют [long-orchestration](../codex-long-orchestration/SKILL.md).
-
-**Результат:** разрешённое изменение либо вывод ревью/проверки с контрактом и доказательствами; неизвестности и остаточные риски названы отдельно.
-
-**Проверка:** независимо сверь результат с исходными требованиями, общим стандартом кода, применимыми нормами и инструкциями затронутых путей; изменение находится у владельца ответственности, выполняет подтверждённый контракт с учётом согласованных изменений и не затрагивает несвязанную работу. Конкретное нарушение простоты, единообразия или читаемости верни автору по тем же правилам приёмки, что и другие применимые нарушения. Непроверенный обязательный критерий обозначь явно.
-
-Дополнительные разделы [reference](references/development-pact.md) о внешних данных, совместимости и условных API/данных читай, когда они относятся к назначению; обязательное чтение стандарта кода задано выше.
+Return the change or review findings, decisive evidence, performed checks and material gaps. A finding identifies the location, violated contract or comprehension obstacle, consequence and sufficient correction.

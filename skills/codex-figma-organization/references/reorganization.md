@@ -1,47 +1,43 @@
-# Реорганизация существующего файла
+# Reorganize an existing Figma file
 
-Меняй организацию разрешённой области с сохранением пользовательских решений. Проверяемое соответствие до/после важнее внешней похожести. Используй существующие средства проекта и инструмента; отдельная система резервирования или автоматический мигратор не требуются.
+Preserve user decisions within the authorized area. Verify before/after correspondence using existing project/tool facilities; a separate backup system or migration program is not required.
 
-## Зафиксируй исходное состояние
+## Record relevant state
 
-Запиши в рабочем контексте область переноса, опорные страницы/узлы и их ID, основные компоненты и потребителей, значимые переопределения, стили, переменные и режимы. Для экранов учти геометрию внутри экрана, обрезание, наложения и прокрутку; для прототипа — точки входа, цели переходов и существующие URL-ссылки.
+Retain affected pages/nodes and anchor IDs, main components and consumers, significant overrides, applied styles/variables/modes, screen geometry/clipping/scrolling, prototype starts/targets/overlays, and existing URL links. Scale inspection to impact: moving a section on a canvas and replacing a shared component have different dependencies.
 
-Объём чтения определяй влиянием: простое перемещение секции на холсте и замена общего компонента требуют разных проверок. Проверка нескольких экземпляров не доказывает отсутствие других потребителей. Неизвестное использование опубликованного компонента за пределами доступного файла сохраняй как ограничение.
+A sample of instances does not establish absence of other consumers. Treat inaccessible published-library consumers as an explicit limitation. Map `source area → destination page/section → relationships to preserve`. Keep coherent scenarios and states together. Use existing history/branches when the operation warrants them; copying the whole file is not a compulsory cleanup step.
 
-Подготовь краткое соответствие `существующая область → целевая страница/секция → сохраняемые связи`. Для декомпозиции сохраняй целиком смысловой сценарий и его состояния. Используй доступную историю или ветку, когда она нужна характеру операции и уже доступна; создание копии всего файла не является обязательным этапом каждой уборки.
+## Move existing nodes
 
-## Переноси существующие узлы
+Prefer relocation/reparenting over recreation and preserve anchor IDs. A visually identical copy has a new identity; a necessary replacement needs an explicit mapping and consumer/link migration.
 
-Предпочитай изменение размещения и родителя существующего узла пересозданию. Сохраняй ID опорных объектов, если задача не требует замены. Визуально совпадающая копия является другим объектом: проверь адресные ссылки и потребителей, если замена необходима.
+Check the new parent context: layout, constraints, masks, clipping, stacking, and variable modes. `Auto` mode inherits through the hierarchy, so an unchanged binding can resolve differently after a move. Preserve intended modes consistently with the project's inheritance contract.
 
-При смене родителя сохраняй ожидаемую геометрию и проверяй новый контекст: Auto Layout, ограничения, маски, обрезание, порядок наложения и режимы переменных. Режим `Auto` наследуется по иерархии, поэтому прежняя привязка переменной не гарантирует прежний цвет или размер после переноса. При необходимости явно сохрани нужный режим в целевой структуре, учитывая проектный контракт наследования.
+Before cross-page moves, check prototype dependencies. Keep a connected native prototype flow on its required common page or decompose it with sections. Distinguish native transitions from URL links and check affected links after the move.
 
-Перенос между страницами выполняй после проверки прототипных зависимостей. Нативный поток прототипа связывает фреймы одной страницы; сохраняй такой связанный поток вместе или используй секции для его декомпозиции. Отдельно различай нативные переходы и URL-ссылки: совпадение их внешнего вида не доказывает одинакового поведения. Проверь действующие ссылки после переноса.
+First organize the selected area and navigation; consolidate components separately when authorized, so a regression can be isolated before dependent work.
 
-Сначала упорядочи выбранную область и обнови её навигацию. Затем, если входит в запрос, изменяй компонентную структуру. Отделение этих операций позволяет установить причину регрессии и остановить зависимую часть, сохранив завершённую работу.
+## Consolidate without losing the contract
 
-## Консолидируй компоненты с сохранением контракта
+Establish equivalent responsibility, choose a canonical source, represent required states/properties, and migrate consumers in small complete groups.
 
-Установи, какие компоненты обозначают одну сущность, а какие только похожи. Выбери канонический источник, представь нужные состояния и свойства, затем переназначай потребителей небольшими законченными группами.
+Check text, nested instances, selected variants, and important overrides. Override preservation depends on layer names and structure; broad internal renaming changes that contract. Inspect normal, customized, and relevant boundary instances.
 
-При замене проверь тексты, вложенные экземпляры, выбранные варианты и существенные переопределения. Сохранение переопределений зависит от имён слоёв и их структуры; массовое переименование внутренних слоёв проверяй как изменение контракта. Сравни обычное, изменённое и граничное состояние нужного семейства.
+Preserve instance-source relationships. Detaching instances, flattening screens to images, or resetting overrides is not an organization method. Moving published main components between files is a separately authorized migration using the tool's documented procedure and available consumer checks.
 
-Сохраняй связь экземпляров с источником. Отсоединение экземпляра, превращение экрана в изображение или сброс переопределений не служат способом упрощения организации. Перенос опубликованных основных компонентов между файлами выполняй как отдельную согласованную миграцию с проверкой доступных потребителей и документированной процедурой инструмента.
+## Complete and verify
 
-## Заверши и проверь
-
-| Область | Доказательство сохранности |
+| Area | Preservation criterion |
 |---|---|
-| Содержимое | Исходные экраны, состояния и пояснения найдены в целевой структуре |
-| Идентичность | Опорные ID и адресные ссылки сохранены либо имеют явное соответствие замены |
-| Компоненты | Экземпляры связаны с назначенным источником; важные переопределения сохранены |
-| Оформление | Применения стилей, переменных и фактические режимы дают ожидаемый результат |
-| Экран | Внутренняя геометрия, видимость, обрезание и прокрутка сохраняют назначение |
-| Прототип | Затронутые точки входа, переходы, наложения и URL-ссылки проверены доступным способом |
-| Навигация | Индекс и названия приводят к действующим областям; старые указатели обновлены |
+| Content | Original screens, states, and annotations remain in the target structure |
+| Identity | Anchor IDs/links survive or have an explicit replacement mapping |
+| Components | Instances point to the chosen source and retain significant overrides |
+| Styling | Actual style/variable applications and resolved modes produce the intended result |
+| Screen | Internal geometry, visibility, clipping, and scrolling preserve purpose |
+| Prototype | Affected starts, transitions, overlays, and URL links work by available evidence |
+| Navigation | Names/index links reach current areas and old pointers are updated |
 
-Архивируй только подтверждённо заменённые решения, сохраняя связь с актуальными. Удаление исходников выполняй после установленного разрешения и проверки зависимостей; отсутствие экземпляров на текущей странице недостаточно. Если удаление не входит в задачу, оставь понятную архивную область или перечень кандидатов.
+Archive confirmed replacements with links to current work. Delete only with authorization and sufficient dependency evidence; no instances on the current page is insufficient. Otherwise retain a clear archive/candidate list.
 
-При потере связи, содержимого или незапланированном изменении экрана исправь либо откати затронутую операцию доступным способом до следующего зависимого шага. Повторно читай фактическое состояние после ошибки. Завершённую структуру повторно используй, учитывая новые пользовательские изменения; избегай повторных страниц и каталогов с суффиксами `final`, `new` или `copy`.
-
-Применяй общие критерии из [основного скилла](../SKILL.md). Отдельно обозначь проверенное чтением, просмотренное на снимке, воспроизведённое в прототипе и недоступное для проверки.
+Repair or revert unintended content/link loss before dependent moves. Follow [uncertain-write recovery](design-harness.md#recovery-after-error-or-interruption). Reuse completed structure while respecting newer manual edits; avoid duplicate pages/catalogs. Report separately what structural reads, images, prototype execution, and unavailable checks establish.

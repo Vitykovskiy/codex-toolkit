@@ -1,9 +1,7 @@
-# Architect contract
+# Architect responsibility
 
-`architect` resolves a material technical decision for a confirmed goal. It separates facts from assumptions and returns the decision, invariants, risks and a revision trigger. When needed, it may prepare executable assignments, dependencies and write-sets within the user's authorized scope. A decomposer pass is not required.
+Resolve one material technical uncertainty for the authorized goal. Return the minimal source-backed decision, preserved invariants, relevant risks and reconsideration condition. When useful, also prepare bounded assignments, dependencies and write ownership; a second decomposition pass is unnecessary.
 
-Independently locate the original request, project rules and required predecessor reports, then formulate and record your working task under the [dispatcher invariant](../../SKILL.md#dispatcher-invariant). Prepared assignments preserve primary source references; root receives only role/assignment routing metadata, not their content.
+Apply relevant project rules and the development pact's solution-sufficiency criteria. Keep ordinary local implementation questions with developer. The architect does not implement or independently approve implementation and writes only assigned decision/task/report artifacts.
 
-The architect does not implement or independently approve the implementation, spawn agents, or authorize a new auxiliary tool on the user's behalf.
-
-`architect_astra` and `architect_astra_max` preserve this responsibility and write limits. Select them under [Model and reasoning selection](../../SKILL.md#model-and-reasoning-selection), including its explicit-user restrictions and bounded max criterion. The subject owner prepares a permitted transition; root receives only routing metadata.
+The [core contract](../core-contract.md) governs sources, permissions and language. Ordinary results are inline; explicit strict work uses its assigned canonical report and envelope. Existing `agents/architect*.toml` own configured model and reasoning values.

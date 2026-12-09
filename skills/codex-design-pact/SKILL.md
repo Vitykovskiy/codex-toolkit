@@ -1,29 +1,34 @@
 ---
-name: codex-design-pact
-description: "Применяй при создании, визуальном ревью и улучшении интерфейсов сайтов и приложений, включая запрос убрать нейрослоп: связывай композицию, типографику, цвет и содержание с задачей продукта, проверяй результат по общим критериям. Режим аудита сохраняет исходники; изменения выполняются в разрешённой области."
+name: "codex-design-pact"
+description: "Design, review, or refine an interface's visual composition, typography, imagery, and hierarchy; includes explicit requests to remove generic AI styling."
 ---
 
-# Пакт визуального дизайна
+# Visual design
 
-Создавай и проверяй визуальное решение по назначению продукта, принятым требованиям и наблюдаемому результату. Автор и независимый reviewer используют одни критерии. Пакт объединяет адаптированные методы сообщества с существующими ролями toolkit; происхождение и границы заимствований приведены в [источниках](references/sources.md).
+## Inputs and scope
 
-## Входы и режим
+Identify the target surface, product purpose, primary action, accepted references, states/sizes, and requested mode: **design**, **review**, or **improve**. Review returns findings; improvement changes only the authorized area. Apply the [core contract](../codex-orchestration-pact/references/core-contract.md); reuse it and project evidence when already current.
 
-Прочитай применимые [требования проекта](../codex-orchestration-pact/SKILL.md#project-requirements). Установи целевую область, аудиторию, главное действие или содержание, состояния, размеры, разрешённые изменения и доступные средства наблюдения. Используй актуальные макеты, компоненты, токены и подтверждённые предпочтения. Текущий код и снимок показывают реализацию; нормативность решения требует основания.
+## Work
 
-Выбери режим из запроса: **проектирование** задаёт решение, **ревью** возвращает доказательные замечания, **исправление** меняет разрешённую область и проверяет результат. Определённый режим и уже предоставленные полномочия используй без повторного согласования. Недостающий материал влияет только на зависимое решение; обратимые локальные решения принимай в рамках задачи.
+1. Establish the surface's purpose and preserve accepted identity for local changes. Use an existing design description; a new `DESIGN.md` is optional.
+2. Judge the visible result against applicable criteria before interpreting detector output. Tie each issue to an observed consequence and a sourced requirement; label unsupported preferences as proposals.
+3. Make authorized corrections and check the changed surface and affected dependencies. Stop when the task's applicable criteria are covered; retain unavailable checks explicitly.
 
-## Процедура
+## Load when needed
 
-1. Определи назначение поверхности по [дизайн-критериям](references/design-quality.md#контекст-и-направление). Для нового решения свяжи структуру и выразительность с содержанием; для локального улучшения сохрани принятую идентичность. Уточнение стиля и полный редизайн имеют разные границы. Используй существующее описание дизайна; `DESIGN.md` — возможный формат, а не обязательный новый файл.
-2. Примени [общие критерии](references/design-quality.md#критерии-результата) к выбранной области. Сначала оцени композицию, смысл и главное действие по самому результату, затем разбери сигналы инструментов. При шаблонности или прямом запросе на нейрослоп используй [контекстные признаки](references/anti-slop.md): каждый сигнал связывай с назначением, последствием и достаточным исправлением.
-3. В режиме ревью зафиксируй находки без изменения реализации. При разрешённом исправлении сначала устрани наиболее значимые подтверждённые проблемы, затем согласуй детали. Код изменяй по [пакту разработки](../codex-development-pact/SKILL.md), веб-сценарии — также по [web-implementation](../codex-web-implementation/SKILL.md); редактируемые макеты — по [организации Figma](../codex-figma-organization/SKILL.md). Поведенческий разрыв исследуй через [UI-analysis](../codex-ui-analysis-pact/SKILL.md); визуальный пакт сохраняет его границу ответственности.
-4. Сверь актуальный результат и затронутые зависимости в целевых состояниях и размерах. Для работающего веб-интерфейса используй [web-verification](../codex-web-verification/SKILL.md) с разрешённым средством; в Figma совмести снимок с чтением структуры. Дополнительные готовые средства выбирай по [интеграции инструментов](references/tooling.md), когда они закрывают конкретный критерий. Остановись после достаточной проверки согласованной области.
+| Condition | Read or use |
+|---|---|
+| Choosing a visual direction or assessing quality | [Design criteria](references/design-quality.md), relevant sections |
+| Explicit anti-slop request or unexplained repetition | [Contextual signals](references/anti-slop.md) |
+| An existing detector can resolve a specific uncertainty | [Tooling](references/tooling.md) |
+| Editing web behavior / editable Figma structure / other code | [Web implementation](../codex-web-implementation/SKILL.md) / [Figma organization](../codex-figma-organization/SKILL.md) / [Development](../codex-development-pact/SKILL.md), respectively |
+| Runtime browser evidence is required | [Web verification](../codex-web-verification/SKILL.md) |
+| Source attribution is needed | [Sources](references/sources.md) |
 
-## Результат и приёмка
+<a id="результат-и-приёмка"></a>
+## Result and acceptance
 
-Верни область и режим, выполненные изменения либо находки, доказательства и непроверенные критерии. Записывай существенную находку как **область → наблюдение → критерий и источник → последствие → исправление**. Предпочтение без принятого основания обозначай предложением; неизвестное требование — отсутствующим решением. Шаблонный приём сам по себе остаётся поводом для разбора.
+Return scope, changes or findings, evidence, and unverified criteria. Use **surface → observation → criterion/source → consequence → correction** for a substantial finding. A current image supports visual judgment; source analysis and detector scores support only their own evidence class. Mark unavailable visual evidence `unable_to_verify`.
 
-В кампании используй существующую [схему finding](../codex-product-quality/references/finding-schema.md) и реестр владельца. Локальный проход остаётся локальным; самостоятельный новый реестр, обязательный рейтинг и отдельная роль дизайнера не требуются. Долговременные проектные правила оформляй по [пакту документации](../codex-documentation-pact/SKILL.md).
-
-Приёмка подтверждает применимые критерии и согласованность с задачей, а не происхождение интерфейса от человека или ИИ. Визуальный вывод требует доступного актуального изображения или наблюдения; анализ исходников и чистый отчёт детектора подтверждают только собственную область. Если нужный экран, состояние или средство недоступны, назови точную границу и сохрани зависимую проверку как `unable_to_verify`. Независимый reviewer самостоятельно проверяет результат, когда такая приёмка предусмотрена задачей.
+Use an existing campaign record when applicable; a local review needs no new registry or separate designer role. When independent acceptance is required, the reviewer checks the result independently against the same criteria.

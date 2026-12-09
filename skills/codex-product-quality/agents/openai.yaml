@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex Product Quality"
-  short_description: "Кампания качества с малыми партиями и независимой приёмкой"
-  default_prompt: "Примени $codex-product-quality к кампании качества с root в dispatcher_only и сменяемым quality_owner."
+  short_description: "Run scoped quality campaigns in small batches"
+  default_prompt: "Use $codex-product-quality for the authorized campaign; complete one bounded batch and update existing state unless further batches are authorized."
 policy:
   allow_implicit_invocation: true

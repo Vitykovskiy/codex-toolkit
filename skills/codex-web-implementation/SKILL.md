@@ -1,30 +1,27 @@
 ---
-name: codex-web-implementation
-description: Применяйте при реализации или изменении пользовательского сценария веб-интерфейса, чтобы завершить взаимодействие по существующим контрактам; не подходит для анализа без правок или самостоятельной браузерной проверки.
+name: "codex-web-implementation"
+description: "Implement or change a web user interaction using established component and API contracts, including relevant states and responsive behavior."
 ---
 
-# Реализация веб-интерфейса
+# Web implementation
 
-## Когда применять
+## Inputs and work
 
-Применяйте для реализации или изменения пользовательского сценария в веб-интерфейсе. Анализ существующего экрана без правок выполняется отдельно, а самостоятельную приёмку работающего интерфейса ведёт `$codex-web-verification`, когда она требуется задачей.
+Identify the requested scenario, existing screen/design, actual stack, component/API contracts, allowed changes, and acceptance criteria. In a campaign use the accepted batch. Apply the [core contract](../codex-orchestration-pact/references/core-contract.md) and compact [development contract](../codex-development-pact/SKILL.md) to authored code, including its applicable boundary checks; reuse both when already current.
 
-## Входы
+1. Map the requirement to existing components, data, and consumers. Reuse the project's tokens, routing, localization, and request handling. Preserve public contracts unless their change is authorized.
+2. Implement the complete requested interaction, including applicable loading, empty, error, retry, input, and submission states. Use sourced API/business rules. If a new project's stack, design, or backend contract is undecided, finish independent work and identify the missing decision.
+3. Check the changed scenario's semantics, names/labels, focus, keyboard behavior, validation, content extremes, and target sizes as applicable. An explicitly requested mock confirms only that mode.
+4. Use sufficient existing permitted checks. A build or source review does not establish runtime UI correctness or server integration. Report missing runtime evidence explicitly.
 
-В кампании получите принятые критерии партии, expected с источником, состояния/размеры и разрешённые изменения; не назначайте себя владельцем кампании. Установите требование, существующий экран или проверенный дизайн, фактический стек и доступные компоненты, источники API-контрактов и критерии результата. Для нового проекта без стека, дизайна или серверного контракта не выбирайте их молча: выполните определённую часть и явно укажите, какое решение остаётся неизвестным. Если обязательный источник или инструмент недоступен, зафиксируйте влияние на сценарий и не выдавайте догадку за интеграцию.
+## Load when needed
 
-## Действия
+| Condition | Reference or procedure |
+|---|---|
+| Form, state, accessibility, or layout details need coverage | [UI checklist](references/ui-checklist.md) |
+| The change includes visual decisions | Applicable [design criteria](../codex-design-pact/references/design-quality.md); preserve accepted style and assets |
+| The task requires browser evidence | [Web verification](../codex-web-verification/SKILL.md) |
 
-Сопоставьте требование с экраном, данными и существующими потребителями. Примените [пакт разработки](../codex-development-pact/SKILL.md), затем переиспользуйте компоненты, дизайн-токены, маршрутизацию, локализацию и средства запросов, уже принятые проектом. Реализуйте завершённое взаимодействие; при применимости обработайте загрузку, отсутствие данных, ошибку, повтор, ввод и отправку. Сохраняйте существующие публичные компоненты и API, если изменение не разрешает их контракт.
+## Result
 
-Когда задача включает визуальное решение, примените [пакт визуального дизайна](../codex-design-pact/SKILL.md) в режиме проектирования или разрешённого исправления: используйте предоставленный образец и принятые изображения, типографику и токены, затем сверьте результат по общим критериям в целевых размерах. Отдельная генерация образцов, смена стиля и полный редизайн требуют соответствующей области задачи.
-
-Проверьте семантику элементов, доступные имена и подписи, фокус и клавиатурное управление, валидацию, длинный текст и целевые размеры экрана. API, бизнес-правила и демонстрационные данные используйте только с установленным происхождением. Макет или заглушка допустимы лишь как явно заданный режим и не заменяют рабочую интеграцию. Для детальной проверки затронутого сценария читайте [чек-лист UI](references/ui-checklist.md); он не требует полного перепроектирования приложения. Новые проверочные средства подчиняются общему [правилу](../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means).
-
-## Результат
-
-Верните реализованный сценарий, изменённые файлы, источники контрактов, выполненные существующие проверки и отдельный список пробелов. Если задача прямо требует проверки реального интерфейса, передайте её `$codex-web-verification`; успешная сборка сама по себе не доказывает корректность интерфейса.
-
-## Проверка
-
-Подтвердите проверки по риску: релевантные состояния, отправку и ошибочные исходы, доступность и целевые размеры. При недоступном браузерном средстве укажите, что браузерная приёмка не подтверждена, а не заменяйте её анализом кода.
+Return the implemented scenario, changed files, contract sources, checks actually performed, and remaining gaps. Verify changed states and dependencies by risk. Behavior-changing implementation requires one independent review; self-checking and independent acceptance remain separate facts. A local change does not expand into a redesign or audit of unrelated screens.

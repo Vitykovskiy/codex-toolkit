@@ -1,50 +1,50 @@
-# Контроль качества макета при работе через MCP
+# Editable-design checks
 
-Применяй эти правила при создании и изменении макета; при аудите используй те же критерии только для чтения. Проверяй соответствие исходной задаче, видимый результат и структуру редактируемого документа. Успешный ответ MCP сверяй с фактическим изменением и ожидаемым результатом.
+Use the relevant sections for creation/editing; audits apply the same result criteria through read-only observation. An MCP success response is not evidence that the expected document change occurred.
 
-## Граница и исходные данные
+## Scope and current state
 
-Определи из запроса требуемые экраны, содержимое, состояния, размеры и взаимодействия. Сохрани относящиеся к ним принятые решения в рабочем контексте. Дополнительные темы, адаптивные размеры и прототипирование включай по требованиям задачи; локальную правку выполняй в существующей системе.
+Identify required screens, content, states, sizes, and interactions from the task. Preserve accepted decisions and the existing system for local work. Additional themes, sizes, or prototypes enter scope only when required.
 
-До записи установи актуальные файл, страницу, целевые ID и нужное поддерево. Прочитай существующие компоненты, стили, переменные и их применения по [основному скиллу](../SKILL.md). Недоступную библиотеку или неполный ответ инструмента отличай от подтверждённого отсутствия подходящих ресурсов; обозначь ограничение и используй доступный согласованный источник.
+Before a write, establish the current file/page, target IDs, relevant subtree, component sources, styles/variables, and actual bindings. Distinguish unavailable libraries and incomplete tool responses from confirmed absence of resources.
 
-## Создание и изменение
+## Creation and editing
 
-- Сначала используй подходящие экземпляры и их свойства. Сохраняй нужные связи, вложенные компоненты и индивидуальные переопределения; новый основной компонент создавай по критерию повторного использования или самостоятельного контракта из основного скилла.
-- Представляй интерфейс редактируемыми текстовыми узлами, контейнерами и компонентами. Изображение используй как иллюстрацию, фотографию или другой предусмотренный растровый ресурс.
-- Выбирай компоновку, свойства компонентов и привязки по [правилам организации](organization.md). Для текста, видимости и замены иконки используй соответствующие свойства; варианты оставляй для нужных состояний, конфигураций и взаимодействий. Наличие переменных в файле подтверждай их фактическим применением к нужным свойствам.
-- Перед изменением текста проверь доступность предусмотренных гарнитур и начертаний через текущий инструмент; загрузи необходимые шрифты, когда это требует API. Сохраняй форматирование неизменяемых диапазонов. Недоступность шрифта обозначь как ограничение результата.
-- Правь существующие узлы в пределах задачи. При замене компонента, его дочерней структуры или родителя проверь затронутые экземпляры, переопределения и наследуемые режимы; для переносов применяй [процедуру реорганизации](reorganization.md).
-- Сверяй законченный изменяемый блок до его тиражирования на связанные экраны. Используй текущие наблюдения повторно, пока содержимое и зависимости не изменились.
+- Prefer suitable instances and properties. Preserve source links, nested components, and individual overrides; create a main component for demonstrated reuse or a distinct contract.
+- Keep text, containers, and components editable. Use images for intended raster content, not as a substitute for an editable screen.
+- Consult applicable [organization rules](organization.md) for layout/properties. Use text, visibility, and swap properties appropriately; reserve variants for meaningful states/configurations. Verify actual variable bindings.
+- Before changing text, check/load fonts through the tool as its API requires. Preserve unchanged ranges' mixed formatting. Report unavailable fonts as a limitation.
+- Edit existing nodes. For source-component, child-structure, or parent changes, check affected instances, overrides, and inherited modes; use [reorganization](reorganization.md) for moves.
+- Inspect a completed changed block before propagating it. Reuse observations while their contents/dependencies remain current.
 
-## Критерии результата
+<a id="критерии-результата"></a>
+## Result criteria
 
-Применяй [пакт визуального дизайна](../../codex-design-pact/SKILL.md) в режиме поручения. Содержание, полноту, иерархию, геометрию, типографику, цвет, изображения и согласованность оценивай по его [общим критериям](../../codex-design-pact/references/design-quality.md#критерии-результата). Таблица ниже дополняет их требованиями к документу Figma. Существующий дефект за пределами разрешённой области обозначь отдельно; он не расширяет поручение на редизайн.
+Use relevant [visual criteria](../../codex-design-pact/references/design-quality.md#result-criteria) when visual quality is in scope; reading them does not activate a full design workflow. These checks add Figma document invariants:
 
-| Область | Что установить и исправить |
+| Area | Required evidence |
 |---|---|
-| Комплект макетов | Требуемые экраны, вложенные элементы и состояния присутствуют и согласованы между собой по исходным материалам. |
-| Компоновка | Перенос текста, Hug/Fill/Fixed, ограничения и прокрутка обеспечивают предусмотренные задачей размеры и содержимое. |
-| Текстовые свойства | Смешанное форматирование, загруженные гарнитуры и начертания сохранены в нужных диапазонах и режимах. |
-| Связи оформления | Компоненты, стили, переменные и необходимые переопределения соответствуют принятым ролям; связи и наследуемые режимы сохранены. |
-| Редактируемость | Содержимое редактируется по элементам; значимые группы и имена помогают найти и изменить нужный блок. Структура не подменена цельным изображением или набором несвязанных копий. |
-| Прототип | Если интерактивность входит в результат или затронут существующий прототип, проверь реальные действия, цели переходов, наложения и точку старта. Копия экрана не должна сохранять переход к прежнему адресу вопреки сценарию. |
+| Completeness | Required screens, nested elements, and states exist and agree with source requirements |
+| Layout | Wrapping, Hug/Fill/Fixed, constraints, clipping, and scrolling support the required content/sizes |
+| Text | Required fonts/weights and mixed formatting survive in their intended ranges/modes |
+| Relationships | Instances, styles, variables, significant overrides, and resolved/inherited modes retain their accepted roles |
+| Editability | Meaningful elements remain editable, findable, and grouped; a flat image or disconnected copies do not replace the intended structure |
+| Prototype | When required or affected, actions, starts, transition targets, and overlays serve the scenario; copied screens do not retain obsolete targets |
 
-Абсолютное позиционирование, фиксированный размер и отсоединённый экземпляр оценивай по назначению и контракту редактирования. Число вариантов, слоёв и формальное наличие Auto Layout сами по себе не определяют качество; контекстные визуальные приёмы разбираются по design-pact.
+Evaluate fixed sizing, absolute positions, or an existing detached instance by the intended editing contract. Counts of layers/variants and formal Auto Layout presence do not establish quality. Organization work preserves existing appearance unless its alteration is authorized.
 
-## Восстановление после ошибки или перерыва
+<a id="восстановление-после-ошибки-или-перерыва"></a>
+## Recovery after error or interruption
 
-1. При ошибке или тайм-ауте записи установи, могла ли операция выполниться частично. Если инструмент явно сообщает о безопасном повторе без чтения, следуй его процедуре; при неопределённости сначала прочитай фактическое состояние затронутой области.
-2. Сопоставь уже созданные узлы с ожидаемым результатом по ID и структуре. Заверши недостающее в существующей области; повтор создания целого блока выполняй только при установленном отсутствии результата.
-3. После перерыва учти новые ручные изменения и действующие решения. После замены или отсоединения узла получи актуальные ID перед зависимыми операциями. Ограничивай очистку идентифицированными объектами в разрешённой области, а не совпадением общего имени.
-4. При потере содержимого или связи исправь либо откати затронутую операцию доступным способом, затем продолжи зависимую работу. Недоступные права, инструменты или данные назови конкретным ограничением; по такому ответу нельзя заключать, что изменение не произошло.
+1. Determine whether a failed/timed-out write may have partially succeeded. Follow an explicitly safe retry procedure supplied by the tool; otherwise read affected state before retrying.
+2. Match existing nodes to the intended result by ID and structure. Complete missing work in place; recreate a whole block only after establishing its absence.
+3. On resume, account for newer manual changes. After replacement/detachment obtain current IDs before dependent operations. Limit cleanup to identified authorized objects, not a shared generic name.
+4. Repair or revert lost content/relationships before dependent work. A permission/tool/data error establishes a limitation, not proof that no write occurred.
 
-## Проверка и завершение
+## Verification and completion
 
-Сопоставь фактическое состояние с исходной задачей. Снимок используй для геометрии, читаемости и визуальной иерархии; структурное чтение — для типов узлов, связей, свойств и режимов. Общий уменьшенный вид дополняй читаемым фрагментом там, где деталь влияет на вывод. Поведение прототипа проверяй доступным воспроизведением, когда оно входит в затронутый контракт.
+Compare actual state with the task. Images establish visibility, geometry, and readability; structural readback establishes node types, bindings, properties, IDs, and modes. Use readable details where an overview is insufficient. Execute affected prototype paths when the contract requires behavior evidence.
 
-После исправления перепроверь изменившийся результат и его зависимости. Достаточная проверка закрывает применимые критерии задачи; недоступную проверку и незавершённую часть назови явно. Используй существующие средства без отдельного стенда, обязательного журнала, числового рейтинга или нового этапа согласования.
+Recheck changed results and dependencies after corrections. Report unavailable checks and unfinished parts explicitly. A finding records **node → observation → criterion/source → consequence → correction**. Author and reviewer use the same criteria; completion matches only the observed scope. No new test rig, mandatory journal, numerical score, or additional approval step is implied.
 
-Автор и проверяющий применяют общие критерии design-pact и документные строки выше; находки оформляют по его [правилам результата](../../codex-design-pact/SKILL.md#результат-и-приёмка). Например: «В карточке товара при предусмотренном длинном названии обрезается вторая строка; настроить высоту по содержимому». Отчёт о готовности должен соответствовать реально выполненной области и названным ограничениям.
-
-Основания и границы источников приведены в [справочнике](sources.md#качество-макетов-и-операции-mcp).
+Attribution is preserved in [sources](sources.md#качество-макетов-и-операции-mcp).

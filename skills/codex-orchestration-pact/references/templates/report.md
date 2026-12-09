@@ -1,27 +1,27 @@
 # Assignment report
 
-Ordinary direct non-approval results are concise inline prose unless a report file is assigned. Dispatched subject results stay with their owners at accessible task locations; root receives only process metadata and artifact references under the [dispatcher invariant](../../SKILL.md#dispatcher-invariant). The receipts below are writing patterns, not replacement schemas. Formal approval uses the existing canonical report and acceptance correlation, even when returned inline. A strict workflow always writes the canonical file report and returns only its envelope. Do not emit a second full copy.
-
 ## Compact receipts
 
-- Source lookup / requirements collection: `rule or fact — source:section/line — scope and conditions.` State inspected scope, material unread sources, conflicts, gaps and known currency. A limited search is not proof of global absence. See [Project requirements](../../SKILL.md#project-requirements).
-- Implementation: state the outcome and material changes, then actual verification status and remaining risk. Do not paste the full patch or repeat the task.
-- Review finding: `path:line — severity; violated source/criterion; consequence; correction.` Keep independent primary-source evidence, affected-path rules, reviewed scope and material gaps. For acceptance coverage, follow [Execution and acceptance](../../SKILL.md#execution-and-acceptance): use existing `result.evidence` or other `result` fields for the primary rule, inspected area and supporting observation, and `checks` for actual permitted checks. Group homogeneous criteria only with their full scope explicit; name unverified items and justified nonapplicability. No findings does not establish verification that was not performed.
-- Decision: state the selected option, its decisive evidence, relevant trade-off and condition for reconsideration. Omit rejected alternatives that do not affect the decision.
+Ordinary direct and delegated work returns concise inline results unless the task needs a file. Independent review alone does not require the canonical schema.
 
-Use concise grammatical English for generated internal prose. Preserve exact quotes, identifiers, conditions and uncertainties. A word limit must not remove a necessary finding or qualification.
+| Result | Include |
+|---|---|
+| Source lookup | Fact/rule, primary location, relevant scope/conditions and material gaps. |
+| Implementation | Outcome, significant changes, actual verification and remaining risk. |
+| Review | Reviewed revision/scope, verdict, evidence and actionable findings: location, violated criterion, consequence and correction. |
+| Decision | Selected option, decisive evidence, relevant trade-off and reconsideration condition. |
 
-Before handing a result to a dependent subject owner, make its conclusion, supporting source locations, relevant snapshot and unchecked criteria clear in the existing fields. Keep bulky intermediate material addressable instead of copying it into every handoff. The recipient verifies identity, currency and coverage against its own primary requirements; a compact summary alone is not acceptance evidence. The dispatcher receives only the permitted process receipt and artifact references.
+Keep bulky material addressable instead of repeating it. A dependent owner checks the inputs needed for its decision. A reviewer independently checks original criteria and actual changes; an author's summary or passing lint is evidence only for what it establishes. Unverified required criteria prevent approval.
 
 ## User-facing files
 
-When a report, question or other Markdown file will communicate with the user, its author and any already-required independent reviewer apply the [user-facing Markdown contract](../../../codex-communication-pact/SKILL.md#user-facing-markdown). Write a self-contained explanation in the user's language, with evidence and a clear conclusion or requested decision. The compact receipts and canonical YAML below serve internal coordination; dumping their fields or concatenating agent reports does not produce a user-facing answer.
+Apply the [core language and output contract](../core-contract.md#output-and-language). Direct chat follows the user; authored files, documentation and inter-agent artifacts use concise English unless explicitly requested otherwise. Preserve original quotations and product locale. A file should explain its result, not dump an internal schema. Reuse suitable deliverables instead of duplicating reports.
 
-Keep canonical reporting and acceptance correlation intact. Reuse an existing suitable user-facing file or prepare the assigned deliverable; do not create a second full copy of the internal report or a document for every internal message. Retain the delivered file reference and applicable review evidence within existing `result` fields. In strict mode, expose a ready user-facing path through the optional `user_artifacts` references in the [envelope](../../../codex-long-orchestration/references/templates/envelope.md), leaving `artifact` pointed at the canonical report. The dispatcher receives references only.
+Only strict root forwards prepared `user_artifacts` references without reading their contents. Ordinary coordination may synthesize the final answer from inspected results and evidence.
 
 ## Canonical report
 
-This is the canonical full report. Envelope is a separate process notification.
+Use this full schema for explicitly formal acceptance, a requested structured report or strict work. A file is required only when assigned or in strict mode; otherwise a requested formal report can be inline.
 
 ```yaml
 status: completed
@@ -40,12 +40,14 @@ risks: []
 next_action: null
 ```
 
-Before dependent work, record your own source-grounded working task in the existing assignment or working context. In a canonical report, retain its formulation and primary source references under existing `result` fields; never replace the original request or add top-level keys.
+Retain exactly these six top-level keys. Put source references, coverage and material scope decisions in existing `result` fields. `assignment` identifies this report. Its `snapshot` is required for import, cross-tree transfer, parallel writing, release, security or an assignment that requires it.
 
-Exactly these six top-level keys are required. `approved` is only an independent reviewer or integration reviewer verdict. `paused`, `blocked`, and incomplete results are never accepted. `assignment` identifies this report; `snapshot` is required whenever import, cross-tree transfer, parallel writing, release, security, or the assignment requires it.
+Only an independent reviewer or integration reviewer may return `approved`; incomplete, `paused` or `blocked` results are not accepted. `completed` denotes implementation completion. Required unrun or unsupported criteria prevent `approved`.
 
-`result.accepts` is `null` outside approval. An approval uses either one legacy object with `assignment_id`, `attempt`, and `goal_version`, or a nonempty packet list of those objects. Every packet item also requires a nonblank `snapshot`. No item may repeat a result or refer to the reviewer itself. `approved` means every listed result passed the stated criteria; unchanged accepted evidence remains valid, while a fix needs checks for itself, dependencies, and regressions.
+`result.accepts` is null outside approval. Approval accepts either the existing single object with `assignment_id`, `attempt`, `goal_version` and `snapshot` when required, or a nonempty list of those objects. Every list item requires a nonblank `snapshot`. Each item identifies a distinct foreign result; none may accept the reviewer itself. Unchanged valid approval survives unrelated changes; corrections require checking the changed result and affected dependencies.
 
-Each check records a nonblank command, `execution_status: checked | not_run | unable_to_verify`, and `result: passed | failed | null`. An unrun check requires `result: null` and a nonblank reason. Keep applicable rule sources, scope, material gaps and primary evidence under existing `result` fields when relevant; do not add top-level keys or repeat the whole conversation.
+Each check records a nonblank command, `execution_status: checked | not_run | unable_to_verify`, and `result: passed | failed | null`. An unrun check has `result: null` and a nonblank reason. Preserve primary evidence and inspected scope under `result`; group homogeneous criteria only when coverage stays clear.
 
-In dispatcher mode the subject role writes this report atomically at its assigned `artifact_path` and returns only the linked envelope. The subject reviewer checks full-report correlation and required evidence; the dispatcher does not open this report. In ordinary direct work, use an inline receipt for non-approval work; use the canonical report for formal approval or an explicitly requested structured report. A report file is created only when assigned. `completed` is implementation completion, not independent approval. Unrun required checks prevent an unsupported `approved` verdict.
+Strict owners write the report atomically at the assigned `artifact_path` and return only its [envelope](../../../codex-long-orchestration/references/templates/envelope.md). The reviewer checks report/evidence correlation. Strict root validates routing metadata without opening this report. Do not emit a duplicate full copy.
+
+Completed strict reports are immutable. Put corrections in a new identified attempt and artifact, then obtain acceptance for that result; preserve previously accepted evidence at its original path. Current process and campaign state remain mutable under their own ownership rules.

@@ -1,6 +1,8 @@
-# Находка кампании
+# Campaign findings
 
-Следующая форма — незаполненный пример, не наблюдение продукта:
+For an ordinary campaign, use equivalent compact fields in its existing state document. Use the expanded YAML record when a structured shared registry is needed. Both formats require an observation, traceable evidence, separate expected/source, and honest uncertainty.
+
+This is an unfilled example, not a product observation:
 
 ```yaml
 id: F001
@@ -10,7 +12,7 @@ state: error
 viewport: null
 expected: null
 expected_source: null
-observed: "Наблюдение заполняется по проверенному источнику"
+observed: "Fill from a verified observation."
 evidence: []
 classification: unknown
 severity: null
@@ -19,17 +21,20 @@ decision_required: true
 recommended_next_role: analyst
 ```
 
-В реальной записи `id`, `surface`, `scenario`, `state` и `observed` — непустые строки. ID уникален в реестре. Обязательны наблюдение и его происхождение: `evidence` связывает запись с доступным артефактом/источником наблюдения. Пустой список в примере не разрешает выдавать шаблон за реальную находку.
+## Fields and classification
 
-- `classification`: строго `defect | stale_design | missing_decision | unknown`.
-- `severity`: строго `blocker | major | minor | null`; важность не заменяет подтверждённость.
-- `confidence`: строго `high | medium | low`; уверенность не заменяет тяжесть.
-- `expected` и `expected_source`: непустая строка либо `null` при нехватке основания. Источник содержит проверяемую ссылку/идентификатор требования и применимую область/ревизию.
-- `viewport`: `null` при неизвестности, иначе объект наблюдаемых `width`, `height` в CSS-пикселях и `dpr` (неизвестный DPR — `null`). Не выводи значения из PNG.
-- `decision_required`: boolean; `recommended_next_role`: точное имя подходящей доступной роли принятого маршрута. Рекомендация сама не создаёт назначение и не даёт root права придумать переход.
+In a YAML record, `id`, `surface`, `scenario`, `state`, and `observed` are nonempty strings; IDs are unique. `evidence` must link a real observation/source. Empty example fields do not establish a finding.
 
-`classification: defect` допустим только с ненулевыми `expected`, `expected_source` и наблюдаемыми `evidence`, показывающими расхождение с действующим критерием. Без основания сохраняй неизвестность/отсутствующее решение; устаревший дизайн не становится приказом отката функции.
+- `classification`: `defect | stale_design | missing_decision | unknown`.
+- `severity`: `blocker | major | minor | null`; `confidence`: `high | medium | low`. Severity and confidence answer different questions.
+- `expected` and `expected_source`: nonempty strings or `null` without sufficient authority. Identify the requirement and applicable scope/revision.
+- `viewport`: `null` or observed `width`, `height` in CSS pixels and `dpr` (`null` when unknown). Do not infer it from a PNG.
+- `decision_required`: boolean. When recommending a role, `recommended_next_role` names an available role in the applicable route; it does not itself create an assignment or grant permission.
 
-`evidence` — список проверяемых записей происхождения: ссылка на наблюдение/артефакт, сценарий и данные, код либо тест при наличии, время и проверяемая ревизия/отпечаток, насколько они доступны. Неизвестные метрики не заполняются выдуманными значениями; укажи неизвестность и её влияние. Ссылка на код или предположение о CSS сами по себе не доказывают наблюдение или причину. Причинный вывод требует отдельного доказательства. Независимый reviewer собирает своё наблюдение результата по критериям, а не повторяет оценку quality_owner.
+Use `defect` only with non-null expected/source and evidence of deviation from the current criterion. Unknown preferences remain undecided; stale designs do not authorize reverting a confirmed feature.
 
-Реестр принадлежит одному назначенному quality_owner. Связанные blockers остаются видимыми при смене партии и владельца; история/доказательства сохраняются по ссылкам. Долговременные предпочтения и критерии живут отдельно в [charter](templates/charter.md) и [preferences](templates/preferences.md).
+## Provenance and ownership
+
+Evidence identifies its observation/artifact, scenario/data, evidence class, revision/time, and relevant code/test where available. Preserve unknown values and their consequence. Code or a CSS hypothesis alone is not browser observation or causal proof. An independent reviewer obtains their own current evidence when required.
+
+One designated owner writes the campaign's record. Preserve linked blockers and evidence across batch/owner changes. Durable criteria/preferences may remain in the same compact document; use [charter](templates/charter.md) and [preferences](templates/preferences.md) only when separate records are useful.

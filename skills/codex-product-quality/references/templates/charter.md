@@ -1,15 +1,15 @@
-# Charter качества проекта
+# Project quality charter
 
-Шаблон; незаполненные поля не являются принятыми критериями. Храни заполненный документ в проекте, отдельно от отчётов итераций.
+Optional for a sustained campaign. Otherwise retain these fields in existing compact state. Unfilled fields are not accepted criteria.
 
-- Цель кампании дословно: <источник и текст>
-- Область и исключения: <потоки, состояния, ограничения>
-- Разрешение: <observe_only либо improve; источник и границы>
-- Явные ограничения ресурсов, если заданы: <источник; длительность/ресурсы; критерий остановки либо not_set; отдельное согласование бюджета не требуется>
-- Источник дизайна: <путь/идентификатор, ревизия, дата проверки актуальности, применимая область либо неизвестность>
+- Original campaign goal: <source and original wording>
+- Scope: <flows, states, allowed changes, exclusions>
+- Permission: <observe_only or improve; source and boundaries>
+- Explicit limits: <source, limit, stop condition; otherwise not_set>
+- Design source: <path/ID, revision, currency check, applicable scope or unknown>
 
-| Критерий / expected | Источник, ревизия и дата проверки | Область / состояния / размеры | Статус принятия и основание | Доказательство выполнения |
+| Criterion / expected | Source, revision, currency | States / sizes / scope | Acceptance status and authority | Evidence |
 |---|---|---|---|---|
-| <проверяемое поведение> | <подтверждённое требование> | <охват> | <предложен / принят / требует решения / устарел> | <наблюдение/проверка> |
+| <checkable behavior> | <confirmed requirement> | <scope> | <proposed / accepted / undecided / stale> | <observation/check> |
 
-Приоритеты критериев: <подтверждённый источник либо требуется решение>. Обязательные требования безопасности и доступности не отменяются эстетическим приоритетом. Текущая реализация, снимок и тест сами по себе не эталон. Конфликт источников и неизвестная актуальность требуют фиксации области неопределённости; макет не отменяет подтверждённую функцию автоматически.
+Record priority from a confirmed source or leave it undecided. Aesthetic preferences do not override applicable security/accessibility requirements. Implementation, screenshots, and tests are not automatic standards. Preserve source conflicts and unknown currency; an old design does not cancel a confirmed feature.

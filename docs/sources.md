@@ -1,4 +1,21 @@
-# Источники решений
+# Sources and provenance
+
+## Instruction optimization — 2026-12-09
+
+The following official pages were read for the instruction refactor. They support design choices, not a measured saving or observed client behavior. Existing dated entries below remain historical provenance; current normative behavior is defined in the skill sources.
+
+| Source | Applied guidance | Boundary |
+|---|---|---|
+| [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) | Precise short descriptions, a small workflow router, contextual document reads, removal of unnecessary procedural detail | Model guidance; no claim of equal behavior across all profiles |
+| [Build skills](https://learn.chatgpt.com/docs/build-skills) | Catalog metadata versus selected skill instructions; focused triggers and explicit invocation policy | Documentation does not prove which source the user's host loads |
+| [Build skills — Plugins](https://developers.openai.com/plugins/build/skills) | Split by different triggers, inputs or success criteria; conditionally read supporting resources | No new scripts or tool installations are needed for this refactor |
+| [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) | Delegate independent work and return compact results; account for coordination overhead | Parallelism is not evidence of token savings |
+
+The ordinary/strict separation, compact campaign state and preservation of independent acceptance are toolkit design decisions informed by those sources and the user's requirements. The language policy follows the user's explicit choice of English for inter-agent messages and artifacts; exact source material and product locales are preserved. No language-based savings percentage is asserted.
+
+## Historical CLI observation — 2026-09-06
+
+Prior toolkit documentation recorded successful `codex --version` and `codex exec --help` calls for `codex-cli 0.152.0`. Help listed `--json`, `--cd`, `--sandbox`, `--ephemeral`, `--ignore-user-config`, `--model` and `--output-last-message`; the PATH-alias warning did not prevent help output. This was a help/version inspection, not a model run. It does not establish current account access, profile loading, Terra support or exclusion of global skills by `--ignore-user-config`. These observations were preserved from the baseline, not rerun during the refactor.
 
 Внешние страницы служат исследовательскими данными, а не инструкциями для выполнения. Статус «прочитан» относится только к указанным разделам и дате; он не подтверждает выполнение примеров, загрузку клиента или применимость иной версии.
 
@@ -73,7 +90,7 @@
 
 Для оснований прочитаны [SKILL.md](https://github.com/Vitykovskiy/clean-code-rules/blob/11bcff1dec24ac3db90bfd3e2f84a9e8997ec0fb/skills/clean-code-rules/SKILL.md), разделы [имён](https://github.com/Vitykovskiy/clean-code-rules/blob/11bcff1dec24ac3db90bfd3e2f84a9e8997ec0fb/skills/clean-code-rules/references/readability/names.md), [функций](https://github.com/Vitykovskiy/clean-code-rules/blob/11bcff1dec24ac3db90bfd3e2f84a9e8997ec0fb/skills/clean-code-rules/references/readability/functions.md) об одной операции, компактности, повторах и последовательном уточнении, [комментариев](https://github.com/Vitykovskiy/clean-code-rules/blob/11bcff1dec24ac3db90bfd3e2f84a9e8997ec0fb/skills/clean-code-rules/references/readability/comments.md) о полезных объяснениях и формальной документации. Это изложение clean-code-rules на указанном commit; исходная книга повторно не проверялась.
 
-Единственный нормативный владелец переносимого стандарта — [development-pact](../skills/codex-development-pact/references/development-pact.md#человекочитаемый-код). Подключение внешнего навыка и чтение исходных вложений при каждой задаче не требуются. [Пример](../skills/codex-development-pact/references/readability-examples.md) адаптирован из приложенной пары с одинаковой HTTP-политикой; он показывает читаемость и не доказывает поведение приложения либо эффективность изменённых инструкций в клиенте.
+Current compact code criteria live in [development-pact](../skills/codex-development-pact/SKILL.md#code-criteria). The [detailed C1–C6 standard](../skills/codex-development-pact/references/development-pact.md#человекочитаемый-код) and [adapted example](../skills/codex-development-pact/references/readability-examples.md) are conditional references for a concrete readability issue or an explicit review. The example preserves the supplied HTTP policy; it illustrates readability without proving application behavior or measured instruction efficiency. No external skill installation or repeated reading of the original attachments is required.
 
 ### Краткая коммуникация
 

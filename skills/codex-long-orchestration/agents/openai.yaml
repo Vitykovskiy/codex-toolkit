@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex Long Orchestration"
-  short_description: "Строгая диспетчеризация и возобновление"
-  default_prompt: "Примени $codex-long-orchestration: сохрани dispatcher_only и передавай работу по принятому файловому маршруту."
+  short_description: "Explicit strict dispatch and durable continuation"
+  default_prompt: "Use $codex-long-orchestration for an explicitly requested or resumed dispatcher_only workflow."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

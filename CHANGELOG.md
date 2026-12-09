@@ -4,6 +4,18 @@
 
 ## Unreleased
 
+### Lean instruction workflows
+
+Follow-up review fixes retain the scoped instruction audit for authoring and assigned read-only review, including standalone profiles and consumer imports. Routine development and review keep unconditional criteria for the simplest sufficient whole mechanism, one owner per changing domain rule, and derived values unless separate state or synchronization serves a necessary function; detailed explanations remain conditional.
+
+Separate ordinary coordination from explicit/resumed `dispatcher_only`. Ordinary coordinators may assign bounded work, read concise results and material evidence, and synthesize outcomes while preserving original request references and independent acceptance. Replace mandatory progress accounting with outcome-based updates; keep weighted tracking and strict file protocols conditional.
+
+Use a short shared core contract, concise skill entrypoints and condition-based references. Keep detailed model selection, complex source discovery and evaluation methodology outside ordinary task instructions. Preserve 15 public skill names, 22 profile names, configured models/effort, domain-specific safeguards and existing strict schema keys. Product-quality starts without strict dispatch and selects subject procedures by phase; ordinary batches use one existing state document, with expanded registries reserved for continuing multi-owner work.
+
+New agent-to-agent prose and artifacts, including user deliverable files, documentation and comments, use concise English unless the user specifies another language. Direct user chat follows the user's language; original quotations, identifiers and required product locales remain exact.
+
+Consumer updates must reconcile copied AGENTS rules, ordinary/strict expectations and artifact-language policy; stable names do not imply an unchanged behavioral contract. Changes remain unreleased. Client installation, runtime task evaluation and measured savings are outside this source refactor.
+
 Добавлен `codex-design-pact` — положительные критерии создания, визуального ревью и разрешённого улучшения интерфейсов с контекстным разбором нейрослопа. Методы Impeccable и Anti AI Slop адаптированы с точными ревизиями и лицензиями; готовые детекторы описаны как дополнительные средства в подготовленном окружении. Общие визуальные критерии Figma перенесены в пакт, документные и MCP-требования сохранены. Web-implementation, UI-analysis, web-verification и product-quality подключают его в соответствующей визуальной области. Каталог содержит 15 скиллов и прежние 22 профиля. Для выборочного импорта Figma добавлена зависимость от design-pact; потребители должны обновить комплект согласованно. Изменения остаются в Unreleased, номер выпуска сохранён; установка в потребителей, внешние детекторы и runtime-поведение не проверялись.
 
 Добавлен `codex-architecture-pact` для проектирования и ревью архитектуры приложений и функций. Пакт связывает требования с выбором структуры, границами ответственности, контрактами, переходом и критериями проверки. Справочник содержит признаки дефектов, меры исправления, примеры и первичные источники. Каталог и документация подключения отражают состав из 14 скиллов.

@@ -1,30 +1,28 @@
 ---
-name: codex-ui-analysis-pact
-description: Применяйте при анализе или документировании наблюдаемого поведения интерфейса, чтобы описать состояния, переходы и разрывы с требованиями; не подходит для реализации экрана или браузерной приёмки.
+name: "codex-ui-analysis-pact"
+description: "Describe an interface's states and transitions or identify a sourced behavior gap. Use for analysis and documentation, not implementation or standalone browser acceptance."
 ---
 
-# Пакт UI-анализа
+# UI behavior analysis
 
-## Когда применять
+## Inputs and work
 
-Применяйте для экрана, области, компонента, элемента или состояния, когда нужно описать поведение либо выявить разрыв с требованием. Анализ не запускает изменение реализации; браузерная приёмка — отдельная задача.
+Identify the screen/component, analysis boundary, applicable requirements, available implementation, and observations. Apply the [core contract](../codex-orchestration-pact/references/core-contract.md); reuse it and evidence when already current.
 
-## Входы
+Describe relevant responsibility, data, user actions, states, transitions, visible results, and error/empty paths. Mark each substantive statement as **observed in browser**, **supported by code**, **required**, or **missing/unverified**, with its source. Current code, tests, and images do not establish intended behavior by themselves. Record absent focus/accessibility behavior as a gap when it is in scope.
 
-Установите границу анализа, доступные реализацию, тесты, требования и наблюдение в браузере. Если источник или инструмент недоступен, укажите, что именно нельзя подтвердить и какое утверждение от этого зависит; не подменяйте его догадкой.
+Analysis returns findings and does not authorize implementation changes.
 
-## Действия
+## Load when needed
 
-Для каждого релевантного поведения отдельно отметьте: **наблюдалось в браузере**, **подтверждено кодом**, **требуется**, **отсутствует или не проверено**. Опишите ответственность, данные, действия пользователя, состояния и переходы, видимый результат, ошибки и пустые состояния. При применимости включите форму и валидацию, фокус и клавиатуру, доступное имя, адаптивность и длинный либо пустой контент. Отсутствующее управление фокусом или доступность обозначайте как пробел, а не как реализованное поведение.
+| Condition | Reference |
+|---|---|
+| Complex screen, form, responsive behavior, or a shared record format | [Analysis checklist](references/ui-analysis-pact.md) |
+| Requested visual-quality assessment | Relevant [design criteria](../codex-design-pact/references/design-quality.md#result-criteria) |
+| Existing campaign needs a finding record | [Finding schema](../codex-product-quality/references/finding-schema.md); keep its designated state writer |
+| Writing durable project documentation | [Documentation pact](../codex-documentation-pact/SKILL.md) |
+| A separate browser acceptance is requested | [Web verification](../codex-web-verification/SKILL.md) |
 
-## Результат
+## Result
 
-Если поручение включает визуальное качество или разбор нейрослопа, примените [пакт визуального дизайна](../codex-design-pact/SKILL.md) в режиме ревью. Его критерии дополняют наблюдение; поведение, состояния и переходы описываются здесь, исправление по-прежнему требует разрешённого режима.
-
-Верните описание с источниками каждого важного утверждения и явно отделёнными расхождениями, требованиями и неизвестностями.
-
-## Проверка
-
-Сверьте, что из описания понятны сохранённые состояния и граничные случаи при изменении элемента. Общие требования к документации применяйте по [пакту документации](../codex-documentation-pact/SKILL.md). Примеры формы и подробный перечень критериев читайте при необходимости в [справочнике](references/ui-analysis-pact.md).
-
-В кампании используйте [каноническую схему finding](../codex-product-quality/references/finding-schema.md) и назначенный реестр quality_owner, не создавая конкурирующий. Обычный локальный анализ не обязан заполнять кампанийный шаблон и не запускает кампанию. Наблюдение реализации, теста или снимка не становится эталоном без источника требования; актуальность макета и происхождение предпочтения проверяются отдельно.
+Return a sourced behavior description, discrepancies, and unknowns. Make the states and boundaries needed to change the element understandable. Name any missing source/tool and the exact claim it prevents confirming. A local analysis needs no campaign, new registry, or full design workflow.

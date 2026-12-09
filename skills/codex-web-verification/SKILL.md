@@ -1,34 +1,30 @@
 ---
-name: codex-web-verification
-description: Применяйте для ручной проверки работающего веб-сценария агентом в браузере, чтобы подтвердить наблюдаемое поведение и зафиксировать доказательства; не подходит для правки обычного текста или серверной функции без интерфейсного эффекта.
+name: "codex-web-verification"
+description: "Check a running web scenario in a browser and report observed behavior, visual evidence, and gaps against sourced expectations."
 ---
 
-# Проверка веб-интерфейса
+# Browser verification
 
-## Когда применять
+## Inputs and tool
 
-Применяйте для наблюдения работающего пользовательского сценария, взаимодействия, адаптивности или визуального результата. Доступность проверяйте, только если она прямо включена в задачу и разрешена правилами проекта. Этот навык проверяет результат и не начинает реализацию или исправление приложения.
+Identify the scenario, current `expected` source, application environment, allowed data, and required states/sizes. Apply the [core contract](../codex-orchestration-pact/references/core-contract.md), reusing it when already current. This procedure observes the product; fixes require an authorized implementation task.
 
-## Входы и средство
+Use global `playwright-cli` with headless Chrome and a temporary profile by default. An explicit user/project browser, tool, or profile requirement takes precedence. Follow that choice throughout the check. Manual CLI interaction needs no new test/spec, configuration, or project automation. Installations and new checking tools require authorization for those actions.
 
-Установите сценарий, источник ожидаемого поведения, среду запуска и допустимые данные. Проверьте, доступны ли приложение, нужный браузер, авторизация и backend. В кампании используйте принятые критерии партии и затронутые состояния/размеры; независимый reviewer наблюдает результат самостоятельно. Эта проверка не назначает владельца кампании и не запускает полный аудит продукта.
+Establish application, browser/CLI, authentication, backend, and data availability. If a required prerequisite is unavailable, identify it and preserve `unable_to_verify`; another tool requires explicit user/project direction. Source analysis does not replace browser observation.
 
-Для ручной браузерной проверки агентом используйте глобальный `playwright-cli` как единственный выбор по умолчанию. Он работает headless и с временным профилем по умолчанию; браузер по умолчанию — Google Chrome. Не переключайтесь между CLI, MCP, DevTools и другими средствами по усмотрению агента. Явное требование пользователя или применимое правило проекта о браузере, средстве, профиле и способе проверки имеет приоритет. Интерактивные команды CLI не требуют заранее созданного `*.spec.ts` или Playwright Test. Не создавайте тесты, конфигурацию, скрипты или `.playwright` в проекте ради ручного прохода без отдельного поручения.
+## Work and references
 
-Если `playwright-cli`, Chrome, команда запуска, авторизация, backend или необходимые данные недоступны, установите точную причину. Установку CLI выполняйте лишь в рамках полномочий задачи; [официальная инструкция](https://playwright.dev/agent-cli/installation) отделяет CLI, браузер и навык агента. Не объявляйте сценарий пройденным по анализу кода. При отсутствии разрешённого средства, наблюдающего тот же критерий, статус браузерной проверки — `unable_to_verify`; иное средство выбирайте только по явному требованию пользователя или проекта.
+Read the [browser checklist](references/browser-checklist.md) when starting the scenario or collecting/comparing evidence. Start the app by its project instructions, use current snapshots for element references, and refresh them after navigation/state changes. Compare `expected` with `observed` at meaningful steps; include applicable success/error paths and target sizes.
 
-## Действия
+Inspect relevant console/network events, distinguish causally related failures from unrelated noise, retain evidence actually produced, and close the session. API mocks establish only their controlled scenario.
 
-Запустите приложение по правилам проекта. Откройте нужный URL через `playwright-cli`, получите снимок страницы и выполняйте действия по ссылкам из актуального снимка. После навигации и изменения состояния обновляйте снимок: старые ссылки элементов могут стать недействительными. На каждом существенном шаге сопоставляйте `expected` с реально наблюдаемым `observed`. Проверьте применимые успешный и ошибочный исходы и размеры окна. Не подменяйте реальную серверную интеграцию имитацией API.
+| Additional condition | Read or apply |
+|---|---|
+| Visual-quality judgment is requested | Applicable [design criteria](../codex-design-pact/references/design-quality.md#result-criteria) |
+| Accessibility is explicitly in scope and permitted by project rules | Keyboard, focus, roles, and accessible-name checks in the browser checklist |
+| Independent acceptance is required | Reviewer obtains their own current observation against the same criteria |
 
-Просмотрите относящиеся к сценарию сообщения консоли и сетевые запросы; отделяйте подтверждённый сбой сценария от постороннего события. Сохраняйте screenshot для визуального доказательства, а trace — когда он поможет разобрать сбой. Завершите браузерную сессию командой `close`. Команды и формат доказательств приведены в [чек-листе](references/browser-checklist.md); читайте его при браузерном запуске или визуальном сравнении.
+## Result
 
-## Результат
-
-Верните пройденные, проваленные и недоступные сценарии. Для каждого укажите условия, `expected`, `observed` и фактически полученное доказательство. Если проверка недоступна, назовите отсутствующую предпосылку точно. Не выдумывайте снимки, трассы или результаты.
-
-## Проверка
-
-Визуальное сравнение применяйте только при сопоставимых браузере, размере и данных; показатели производительности приводите только после измерения с указанной методикой.
-
-При оценке визуального качества используйте общие критерии [design-pact](../codex-design-pact/SKILL.md) в режиме ревью. Текущая процедура сохраняет выбор браузерного средства и требования к наблюдению; дополнительный детектор подтверждает лишь свою область и не заменяет приёмку сценария.
+Return `passed`, `failed`, or `unable_to_verify` per scenario with conditions, expected/source, observed, and actual evidence. Compare images only under comparable browser, viewport, and data conditions. Report performance numbers only after measurement with method and units; detector output covers only its own criterion.

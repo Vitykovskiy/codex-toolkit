@@ -1,89 +1,88 @@
-# Пакт разработки
+# Development reference
 
-## Основание решения
+Use the sections selected by the [entrypoint](../SKILL.md). Reuse the [core contract](../../codex-orchestration-pact/references/core-contract.md) and current project evidence.
 
-Перед зависимой технической правкой прочитай исходную задачу и применимые нормы проекта по [Project requirements](../../codex-orchestration-pact/SKILL.md#project-requirements), затем установи фактическое состояние области. Для простой локальной правки читай правила сам; готовое ТЗ не отменяет их. Существующий код, публичные контракты, тесты, конфигурация и относящиеся решения проекта — источники факта; задача пользователя и применимые проектные нормы — источники требований. Не подменяй неизвестный контракт догадкой. Конфликт норм сначала разрешай по области действия и иерархии инструкций; неразрешённую предметную неоднозначность передай по действующему маршруту.
+<a id="основание-решения"></a>
+## Decision basis
 
-Обнаружь применимый стек, версии и команды по манифестам, lock-файлам, конфигурации и существующим инструкциям проекта. Не выдумывай команду, версию или средство проверки, если источник их не подтверждает.
+Read the relevant user requirement and project rule before dependent implementation. Establish actual behavior from code, contracts, tests and configuration; infer commands and versions from project manifests and documented workflows. Resolve conflicting rules by priority and scope, and expose a material unresolved contract.
 
-Для достаточности требований и порядка «общая норма → предметный целевой контракт → реализация» используй [Project requirements](../../codex-orchestration-pact/SKILL.md#project-requirements). Границы связного результата определяет [Scope and profiles](../../codex-orchestration-pact/SKILL.md#scope-and-profiles); восстановление обрезанного чтения и контекста — [Context](../../codex-orchestration-pact/SKILL.md#context).
+<a id="изменение"></a>
+## Changes
 
-## Изменение
+Place logic at its responsible owner and make data ownership and dependency direction explicit. Implement an authorized contract change with affected consumers. Retain old paths, formats or fallbacks only for a confirmed compatibility requirement and known consumers. Check external consumers and stored data before removing a replaced path.
 
-Меняй только подтверждённую ответственность и располагай код там, где ею владеют. Явно установи владельца состояния и направление зависимостей в затронутой области. Поддерживай подтверждённый действующий контракт; согласованную смену реализуй целиком в разрешённой области, обновляя затронутых потребителей. Новая абстракция, настройка, обработка варианта или резервное поведение допустимы, когда их необходимость доказана текущей целью или подтверждённым контрактом. Иначе оставь границу явной.
+<a id="человекочитаемый-код"></a>
+## Readable code
 
-Для параллельной поддержки прежних интерфейсов, форматов, имён, обходных путей или резервных ветвей установи явное действующее требование задачи или проекта и круг потребителей, которым она нужна. При отсутствии такого требования реализуй один согласованный целевой контракт и убери заменённый путь в разрешённой области. Само наличие старого кода или предположение о возможном потребителе не создаёт требования совместимости. Влияние на подтверждённых внешних потребителей и сохранённые данные проверяй по [условным границам](#условные-границы).
+Use these details for a concrete readability issue or an explicit readability review. The compact criteria in SKILL.md govern routine changes.
 
-## Человекочитаемый код
+<a id="простота-и-единообразие"></a>
+### Simplicity and consistency
 
-Применяй этот стандарт к новому и изменяемому авторскому коду и его ревью. Цель — следующий разработчик понимает назначение, последовательность решений, входы, результат и значимые эффекты при чтении исходника. Явные нормы пользователя и проекта сохраняют свой приоритет; язык и стек определяют подходящий синтаксис. Соседний код служит контекстом, но сам по себе не отменяет стандарт. Улучшай затронутую связную область; нетронутый код не требует массовой миграции.
+Apply the [compact criteria](../SKILL.md#code-criteria) to technical design as well as implementation and review, within the assigned scope.
 
-### Простота и единообразие
+Choose the simplest implementation that meets the current contract. Reuse a suitable project mechanism; justify additional state, handlers, abstractions or dependencies by a concrete need. Give one owner to one changing domain rule. Combine similar code only when its meaning and reason to change are shared. Evaluate understanding and maintenance cost while preserving correctness and required safety.
 
-Выбирай простейшую реализацию, удовлетворяющую текущей задаче и действующим контрактам (KISS). Дополнительный механизм нужен, когда существующее прямое решение не обеспечивает требуемого поведения. Оценивай необходимость механизма целиком, включая состояния и обработчики, которые появляются вследствие его введения. Сложность оценивай по пониманию и сопровождению. Корректность, безопасность и проверяемость сохраняются при упрощении; число строк и краткость выражения не доказывают качество.
+<a id="c1-предметные-имена"></a>
+### C1. Domain names
 
-Для одинаковой ответственности используй существующую реализацию и принятый проектом способ решения, если они удовлетворяют текущей задаче и действующим контрактам. Новый подход выбирай при конкретном ограничении существующего. Одно изменяемое предметное правило имеет одного владельца (DRY). Перед объединением установи одинаковый смысл и причину изменения; одинаковые строки независимых сценариев этого не доказывают. Сохраняй явные границы ответственности и зависимостей. Интерфейс, общий механизм или новая иерархия нужны текущим потребителям и должны уменьшать сложность их работы.
+Name values by role and functions by action or condition. Expose meaningful effects, units and source/destination roles. Preserve required external API names and language conventions.
 
-### C1. Предметные имена
+<a id="c2-связные-функции"></a>
+### C2. Cohesive functions
 
-Называй значение по его роли, функцию — по действию или проверяемому условию. По вызову должны быть понятны назначение аргументов и существенные эффекты. Используй единый предметный словарь; уточняй общие `data`, `metadata`, `process`, если читателю приходится восстанавливать их смысл из тела. Различай роли вроде источника и назначения, единицы и точки отсчёта. Сохраняй обязательные имена внешнего API и принятые языковые соглашения.
+Keep a function at one coherent level of responsibility. Extract a helper for an independent domain step or repeated rule when it improves comprehension. Keep an obvious local action direct. Clarify ambiguous arguments at the call site; argument count alone does not require an object or hidden state.
 
-### C2. Связные функции
+<a id="c3-последовательность-решения"></a>
+### C3. Decision flow
 
-Функция выполняет одну связную операцию на уровне своего имени. Координатор может явно содержать несколько шагов одного сценария. Выделяй вспомогательную функцию для самостоятельного предметного шага, повторяемого правила или инварианта, когда это облегчает понимание. Простой очевидный шаг оставляй на месте: цепочка обёрток, требующая переходов ради восстановления одного действия, увеличивает сложность.
+Make independent rejection reasons and the main decision readable from top to bottom. Use domain names for opaque intermediate values and explicit alternatives where they clarify the rule. Preserve evaluation order, short-circuiting, calls and effects during restructuring. Keep a simple expression when its meaning is already clear; use the [examples](readability-examples.md) for a disputed case.
 
-Раскрывай смысл однотипных аргументов и режимов в месте вызова. Неясное `save(true)` требует предметного имени операции, именованного режима или связного объекта параметров; `setArchived(true)` уже выражает значение. Число аргументов само по себе не требует нового объекта или скрытого состояния.
+<a id="c4-явные-эффекты"></a>
+### C4. Explicit effects
 
-### C3. Последовательность решения
+Assign mutable state to an owner and derive values from their source unless separate storage serves a required function. Express requests, notifications, navigation and resource effects in commands and contracts. Keep preparation, completion, atomicity, cancellation, retries and freshness requirements visible.
 
-Организуй функцию для чтения сверху вниз. Когда решение зависит от нескольких самостоятельных оснований, покажи понятные ранние отказы, затем основной сценарий или выбор по предметному признаку. Раздели условие, если для одного решения приходится одновременно расшифровывать общий объект, несколько причин, промежуточный флаг и итоговое отрицание. Для выбора по одному признаку используй явные ветви или `switch`, когда так легче увидеть варианты.
+<a id="c5-понятные-контракты"></a>
+### C5. Clear contracts
 
-Непрозрачное вычисление разделяй на промежуточные значения с предметными именами рядом с использованием. Сохраняй простые ясные выражения, небольшую естественную вложенность и обычные операторы, если смысл виден непосредственно. Распределение условий по строкам не заменяет прояснение их роли. При перестройке сохраняй порядок проверок, короткое замыкание, вызовы и эффекты; изменение поведения имеет отдельное основание. [Пример](readability-examples.md) показывает требуемую форму решения и её границы.
+Express meaningful inputs, results, absence, errors, units and modes through types and domain names. Validate external data at the responsible boundary. Add a type or check for a real ambiguity or trust boundary; give fallbacks an established meaning.
 
-### C4. Явные эффекты
+<a id="c6-содержательные-пояснения"></a>
+### C6. Useful explanations
 
-Закрепляй изменяемые данные за определённым владельцем. Производные значения вычисляй из исходных данных; отдельное хранение, эффект или синхронизация должны выполнять необходимую функцию текущего сценария.
+First clarify names and structure. Explain non-obvious contracts, effects and domain reasons in the project's comment format. Keep comments current and describe the operating condition rather than the history of an edit. Obvious signatures need no paraphrase. Preserve legal notices and required tool syntax. New comments follow the core language policy.
 
-Выражай изменение состояния, запрос, уведомление, навигацию и потребление ресурса именем команды и контрактом владельца. Чистое преобразование явно возвращает результат. Обязательную подготовку, порядок вызовов и завершение ресурса делай видимыми в контракте существующего владельца. Сохраняй атомарность и действующие правила отмены, повторения и актуальности результата; удобство чтения не разрешает скрыть эффект или разделить неделимую операцию.
+<a id="приёмка-читаемости"></a>
+### Readability acceptance
 
-### C5. Понятные контракты
+Inspect affected functions and calls for concrete comprehension or maintenance obstacles. A finding names the file/symbol, criterion, obstacle or unnecessary mechanism, consequence and sufficient correction. A taste preference or missing extra measurement alone does not establish a defect.
 
-Выражай значимые входы, результат, допустимое отсутствие, ошибку, единицы и режимы средствами языка и предметными именами. Неочевидные предпосылки поясняй у контракта. Подтверждай внешние данные на ответственной границе, сохраняя явную причину ошибки; резервное значение требует установленного смысла. Очевидный локальный литерал допустим, скрытое предметное ограничение получает имя. Новый тип или дополнительная проверка нужны реальной неоднозначности или границе доверия.
+The author and required reviewer use the same criteria. A violated or unchecked required criterion blocks approval under the core contract. Formatting, lint or a claim to have read rules does not prove readability. Use the existing review and evidence; this standard adds no score, role or report.
 
-### C6. Содержательные пояснения
+<a id="условные-границы"></a>
+## Conditional boundaries
 
-Сначала проясни имена и структуру, затем добавь смысл, который из них не следует. В JSDoc, docstring или принятом формате документации объясни неочевидный контракт: откуда приходит аргумент, что означает отсутствие или необязательная функция, что выражает результат, какие ошибки и эффекты важны потребителю. Это относится и к внутренней функции с неочевидным контрактом. Очевидная функция не требует формального пересказа сигнатуры.
+- **Public API or external input:** check source, allowed values, server authorization/validation where applicable, request/response compatibility, boundary conversion and consumers. Reject invalid data with a meaningful contract error. A fallback needs a confirmed scenario.
+- **Persistent state:** check schema migration, deployment compatibility and recovery of stored data.
+- **Trust boundary:** assess relevant permissions, secrets, outbound URLs, files or tenant isolation with the assigned security owner or [security review](../../codex-security-review/SKILL.md).
 
-Рядом с ветвью объясни предметную причину решения: почему обработка принадлежит другому владельцу, почему результат уже неактуален или почему необходим этот порядок. Подробную политику держи у её владельца; локальное пояснение сохраняет нужный смысл и точную ссылку. Сверяй комментарий с кодом и обновляй при изменении описанного условия. Полезное объяснение сохраняй; построчный пересказ, устаревшее обещание и декоративную разметку удаляй в области изменения.
+Apply these only when the changed path reaches that boundary; avoid redundant validation at every internal conversion.
 
-Описывай действующее условие, ограничение или причину в настоящем времени так, чтобы пояснение было понятно без знания предыдущей версии. Историю выполненной правки сообщай в коммите или PR. Комментарий, единственный смысл которого — перенос, замена, удаление либо сохранение прежней реализации, удаляй; при наличии полезной технической причины оставляй только её. Сведения о прежнем запросе или состоянии, необходимые алгоритму, сохраняй как описание поведения. [Пример](readability-examples.md#комментарий-о-действующем-условии) показывает эту границу.
+<a id="проверка"></a>
+## Verification
 
-Язык комментариев задают пользователь и проект; при отсутствии отдельного правила используй язык пользователя. Правило краткой английской внутренней прозы относится к агентским отчётам, а не определяет язык комментариев. Обязательные юридические уведомления и формат действующего инструмента сохраняются.
+Use permitted existing project checks that cover the changed behavior. Check the actual diff against primary requirements, relevant path rules and affected documentation; remove temporary debugging behavior within scope. Separate implementation, executed checks and independent acceptance. New tests or verification automation require the authorization defined by the core contract.
 
-### Приёмка читаемости
+<a id="содержательность-тестов"></a>
+### Behavioral test criteria
 
-Автор перед передачей оценивает затронутое решение по [простоте и единообразию](#простота-и-единообразие), затем перечитывает функции и вызовы по C1–C6: можно ли по исходнику объяснить назначение, порядок решений, роли значений, результат и эффекты? Устраняй конкретные места, где это требует разгадывать выражение, восстанавливать скрытое условие или переходить по цепочке функций без самостоятельного смысла. Проверь, что комментарии объясняют действующие причины без рассказа о ходе правки и сохраняют существенные условия. Добавление общего комментария не завершает исправление, если сама структура остаётся непонятной.
+Test the result visible at the contract boundary: returned value, saved state, event, API response or UI behavior. Mocks may isolate dependencies; call assertions are meaningful when the call itself is the contract.
 
-Независимый reviewer применяет те же критерии простоты, единообразия и C1–C6 к фактическому изменению и необходимому контексту. Замечание содержит файл/символ, критерий, конкретную избыточность либо затруднение понимания или сопровождения и минимальное исправление. Например: «`shouldNotify`, C3: для решения о чтении нужно удерживать `isRead`, его отрицание и условия статуса; показать выбор по операции отдельными ветвями». Одно вкусовое предпочтение без последствия недостаточно.
+Identify the required behavior and ask whether its absence, an empty result or a skipped effect would still pass the test. A copied implementation or assertions only about configured mocks do not establish system behavior. Check this relationship by reading; execute mutations only in an authorized mode. Coverage alone does not prove a meaningful test.
 
-При замечании об избыточности укажи лишний механизм, его несоответствие текущей задаче или принятому способу проекта и более простое исправление, сохраняющее требуемое поведение. Например: «Компонент добавляет отложенную загрузку и связанные состояния; существующее синхронное подключение удовлетворяет тому же контракту. Применить существующий способ». Подтверждённая избыточность требует исправления и при корректном выполнении кода; рекомендация reviewer соответствует тем же требованиям простоты. Отсутствие отдельного обоснования, измерений или дополнительных тестов само по себе не доказывает избыточность.
+<a id="режим-и-разрешения"></a>
+## Mode and permissions
 
-Нарушенный или непроверенный применимый критерий блокирует одобрение по существующей [приёмке](../../codex-orchestration-pact/SKILL.md#execution-and-acceptance). Обоснованную неприменимость и проверенную область отражай в существующих полях отчёта. Lint, форматирование, сборка и заявление «правила прочитаны» не подтверждают человекочитаемость. Используй существующее ревью: отдельная роль, балльная оценка, лимит строк, новый отчёт или проверочный инструмент этим стандартом не вводятся.
-
-## Условные границы
-
-Когда меняется публичный API, данные извне или сохраняемое состояние, проверь серверную валидацию и авторизацию при их наличии, источник, допустимые значения, совместимость запросов и ответов, преобразование на границе и влияние на потребителей. Валидация выполняется в ответственном слое, а не механически на каждом промежуточном преобразовании. При недопустимых внешних данных верни явную ошибку нарушения контракта, а не угадывай значение. Резервное поведение допустимо для подтверждённого сценария с явной семантикой и проверенным результатом. Когда изменение затрагивает транзакцию или повторную обработку, проверь их границы и последствия повторения. Когда меняется хранение, проверь миграцию схемы, совместимость развёртывания и восстановление данных. Когда изменение затрагивает полномочия, секреты, внешние URL, файлы или изоляцию данных, выполни относящуюся оценку риска либо передай её назначенному владельцу. Не добавляй эти процедуры к чисто локальному изменению без такого входа.
-
-## Проверка
-
-Проект определяет применимые команды, размещение и стиль тестов. Используй существующие разрешённые проверки, которые действительно относятся к изменённому поведению; при отсутствии средства укажи точную причину. Новые тесты, скрипты и валидаторы подчиняются общему [правилу о проверочных средствах](../../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means): общий DoD не заменяет отдельного прямого поручения на создание средства. После реализации сверь фактическую документацию затронутого контракта, поведения, настройки или существенного решения с результатом; это не заменяет установление целевых требований до реализации. Затем независимо от пересказа разработчика сверь diff с первичными требованиями и инструкциями затронутых путей: он должен быть минимальным, не содержать временного отладочного поведения и не затрагивать чужие несвязанные изменения. Приёмка следует [Execution and acceptance](../../codex-orchestration-pact/SKILL.md#execution-and-acceptance); в отчёте отдели факты проверок от предположений и непроверенных обязательных критериев.
-
-### Содержательность тестов
-
-Оценивай тест по результату, доступному потребителю проверяемого контракта: возвращаемому значению, сохранённому состоянию, событию, ответу API или наблюдаемому UI. Вызывай код через соответствующую границу и проверяй значимый результат. Моки допустимы для изоляции зависимостей; проверка вызова имеет смысл, когда сам этот вызов составляет проверяемый контракт. Копия алгоритма реализации или проверка только настроенных моков не доказывает поведение системы.
-
-Установи, какое существенное поведение должен защищать тест и обнаружит ли он его отсутствие. Если удаление этого поведения, пустой результат или пропуск обязательного эффекта оставили бы тест успешным, такой тест недостаточен для данного требования. При ревью проверь эту связь чтением утверждений и пути выполнения; фактическую мутацию выполняй только в разрешённом режиме. Высокое покрытие строк само по себе не подтверждает содержательность тестов. Исправляй или создавай тесты лишь в разрешённой области по общему правилу о проверочных средствах.
-
-## Режим и разрешения
-
-Функциональное ревью и валидация используют те же критерии контрактов, но не разрешают изменения исходников без назначения. Исправление выполняет исполнитель, независимую приёмку — reviewer. В `dispatcher_only` общая обязанность завершить проверку относится к назначенным ролям; root не получает предметных полномочий.
+Review and verification preserve source files unless correction is authorized. An independent reviewer does not edit the implementation being accepted. Only explicit `dispatcher_only` adds the [long-orchestration](../../codex-long-orchestration/SKILL.md) separation of root and subject work.

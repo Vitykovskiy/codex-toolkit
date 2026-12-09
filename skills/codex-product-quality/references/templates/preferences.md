@@ -1,9 +1,9 @@
-# Предпочтения проекта и пользователя
+# Project and user preferences
 
-Шаблон; строки заполняются по подтверждённым источникам. Не переносить вкусовые правила другого проекта или предложения ассистента как предпочтения пользователя.
+Optional durable record; use existing campaign state when sufficient. Populate from confirmed sources, preserving original quotations and product locale.
 
-| Предпочтение | Источник / автор / дата | Область применения | Статус принятия и подтверждение | Ограничения / заменённое решение |
+| Preference | Source / author / date | Scope | Acceptance status and evidence | Limits / replaced decision |
 |---|---|---|---|---|
-| <формулировка> | <проверяемая реплика или проектное правило> | <экраны/сценарии> | <предложено / подтверждено / требует решения / отменено> | <если применимо> |
+| <statement> | <traceable source> | <screens/scenarios> | <proposed / confirmed / undecided / withdrawn> | <if applicable> |
 
-Неизвестное предпочтение отмечается как неизвестность. Новая эстетическая идея — предложение до подтверждения; старое предложение ассистента не доказывает принятие. Для обратимого решения используй действующие критерии и наблюдения в разрешённой области. Сохраняй историю изменения предпочтения по ссылке и явно указывай, какое правило действует сейчас. Рабочие находки и отчёты итераций ведутся отдельно.
+Unknown preferences stay unknown. An assistant proposal or another project's convention does not establish user acceptance. Make reversible decisions within authorized scope from accepted criteria and observations. Link superseded preferences and identify the current rule; separate working findings only when their lifecycle warrants it.

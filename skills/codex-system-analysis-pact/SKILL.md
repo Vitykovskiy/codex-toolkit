@@ -1,24 +1,37 @@
 ---
 name: codex-system-analysis-pact
-description: "Применяй при подготовке, пересмотре или проверке требований к приложению, когда нужно уточнить существенное предметное поведение или согласовать сценарии, данные, состояния, полномочия, внешние взаимодействия и критерии приёмки."
+description: "Resolve or review requirements that affect domain behavior, scenarios, data, permissions, external contracts, or acceptance criteria."
 ---
 
-# Пакт системного анализа
+# System analysis pact
 
-## Входы
+Apply the [core contract](../codex-orchestration-pact/references/core-contract.md). Use current requirements and primary evidence; distinguish observed behavior, required behavior, proposals and unknowns.
 
-Установи ожидаемый результат, затронутую часть системы, подтверждённые требования и доступные источники текущего состояния. Используй применимые спецификации, решения, код, схемы, тесты и документацию внешних систем. Порядок чтения норм проекта определяет [оркестрационный пакт](../codex-orchestration-pact/SKILL.md#project-requirements), правила работы с документом и источниками — [пакт документации](../codex-documentation-pact/SKILL.md).
+<a id="входы"></a>
+## Inputs
 
-## Процедура
+Identify the outcome, affected system boundary, actors and available specifications, decisions, code, schemas and external contracts. Reuse sufficient requirements.
 
-1. **Установи границы задачи.** Назови участников, результат и существенные изменения. Различай подтверждённое текущее поведение, целевые требования, предложения, допущения и открытые вопросы. Сопоставляй ожидание с фактом по их собственным источникам.
-2. **Выбери глубину анализа.** Переиспользуй достаточные требования. Добавляй сценарий, модель или критерий, если они помогают оценить существенный риск, принять решение или проверить поведение. Разрешай неизвестности по их влиянию на дальнейшую работу.
-3. **Опиши предметный контракт.** Проследи существенный сценарий от условия запуска и полномочий участника до видимого результата, изменений данных и внешних эффектов. Уточни применимые сущности, инварианты, переходы, границы ответственности и семантику взаимодействий.
-4. **Проверь согласованность.** Сверь термины и правила между сценариями, данными, переходами и интерфейсами. Для затронутых путей рассмотри ошибки, отмену, повторы, конкуренцию и частичное выполнение. Для внешнего контракта проверь версию и подтверждённые гарантии. Применимые критерии, признаки дефектов и примеры исправлений бери из [справочника](references/system-analysis-pact.md).
-5. **Свяжи контракт с приёмкой.** Для существенного правила укажи источник, исходные условия, действие и наблюдаемый результат. Проверь контрпример по исходной потребности, включая сохранённые данные и взаимодействия, если они затронуты. Укажи неизвестности, от которых ещё зависят реализация или приёмка.
+<a id="процедура"></a>
+## Procedure
 
-## Границы и результат
+1. Trace the material scenario from trigger and permission through state changes and external effects to an observable result.
+2. Resolve relevant terms, ownership, invariants and transitions. Include failure, cancellation, retries, concurrency or partial completion where they can change the outcome.
+3. Connect each material rule to its source, initial conditions, action and acceptance evidence. Use a counterexample to check that the criterion detects a real violation.
+4. Record only unresolved questions that affect implementation or acceptance, with the dependent decision and needed evidence.
 
-Применяй предметные критерии в пределах текущей роли. `analyst` исследует неопределённость, `architect` принимает техническое решение по подтверждённому поведению и ограничениям. Для детализации наблюдаемого поведения интерфейса используй [пакт UI-анализа](../codex-ui-analysis-pact/SKILL.md), а здесь прослеживай его связь с предметным правилом, данными и внешним результатом. Маршрутизацию и приёмку веди по [оркестрационному пакту](../codex-orchestration-pact/SKILL.md).
+## Conditional references
 
-Зафиксируй контракт в принятом проектом документе. Укажи существенные расхождения, их основания и открытые вопросы. Анализ достаточен, когда другой исполнитель может реализовать и проверить существенное поведение по документу, понимая ограничения и оставшиеся неизвестности. Если пробел препятствует этому, укажи, какой вывод зависит от него и какое подтверждение нужно.
+| Condition | Read |
+|---|---|
+| Conflicting, vague or unsupported requirements | [Requirements and boundaries](references/system-analysis-pact.md#требования-и-границы) |
+| State, lifecycle, retry or concurrency semantics | [Scenarios and data](references/system-analysis-pact.md#сценарии-состояния-и-данные) |
+| External integration, permissions or operational guarantees | [Interactions](references/system-analysis-pact.md#взаимодействия-и-эксплуатация) |
+| Weak acceptance criteria or competing rule sources | [Decisions and acceptance](references/system-analysis-pact.md#решения-и-приёмка) |
+| Detailed UI behavior is the requested output | [UI analysis](../codex-ui-analysis-pact/SKILL.md) |
+| Writing or restructuring a durable specification | [Documentation pact](../codex-documentation-pact/SKILL.md) |
+
+<a id="границы-и-результат"></a>
+## Result and acceptance
+
+Return the scoped contract in the requested format, with sources, discrepancies and unresolved decisions. It is sufficient when an implementer and reviewer can determine the required behavior and its limits. Technical choices belong to the assigned technical owner; analysis alone does not authorize implementation.

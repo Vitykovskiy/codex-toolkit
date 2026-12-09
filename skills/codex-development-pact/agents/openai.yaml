@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex Development Pact"
-  short_description: "Изменение, функциональное ревью и проверка технических артефактов"
-  default_prompt: "Примени $codex-development-pact к изменению, функциональному ревью или проверке технических артефактов в разрешённом режиме."
+  short_description: "Implement and review scoped technical changes"
+  default_prompt: "Use $codex-development-pact for this authorized code change or review."
 policy:
   allow_implicit_invocation: true
