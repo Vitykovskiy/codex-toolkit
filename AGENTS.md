@@ -8,7 +8,7 @@ Implement a ready instruction/profile specification as one connected task. Load 
 
 Ordinary coordination may assign bounded work, read concise results and supporting evidence, and synthesize the outcome. Preserve the original request and ordered corrections as authoritative sources. Apply the reference-only dispatcher boundary only to an explicitly requested or resumed `dispatcher_only` workflow.
 
-For changes to durable agent instructions, profiles, tool descriptions or routing, include the [scoped instruction audit](skills/codex-documentation-pact/references/documentation-pact.md#аудит-агентских-инструкций) in authoring and any already-required independent review. Preserve substantive requirements, role authority and acceptance criteria when simplifying their wording.
+For authoring or assigned review of durable agent instructions, profiles, tool descriptions or routing, apply the [scoped instruction audit](skills/codex-documentation-pact/references/documentation-pact.md#аудит-агентских-инструкций) within the existing role, including read-only review. Preserve substantive requirements, role authority and acceptance criteria when simplifying their wording.
 
 ## Repository boundaries
 

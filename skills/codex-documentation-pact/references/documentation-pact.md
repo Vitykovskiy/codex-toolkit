@@ -1,6 +1,6 @@
 # Documentation reference
 
-Use the relevant section for the current edit. Scope, source requirements, permissions and language follow the [core contract](../../codex-orchestration-pact/references/core-contract.md).
+Use the relevant section for the current authoring or review task. Scope, source requirements, permissions and language follow the [core contract](../../codex-orchestration-pact/references/core-contract.md).
 
 <a id="что-фиксирует-текст"></a>
 ## Current text
@@ -45,10 +45,10 @@ Keep accepted product criteria and preferences separate from reports and observa
 <a id="аудит-агентских-инструкций"></a>
 ## Scoped instruction audit
 
-Apply this during authoring or an already-required review of changed agent instructions, profiles, tool descriptions or routing.
+Apply this during authoring or assigned review of agent instructions, profiles, tool descriptions or routing, including read-only review of existing artifacts. Activate when these artifacts themselves are the subject of the work; limit the audit to that scope and its relevant dependencies. Use the existing author or reviewer and preserve the assigned write permissions.
 
 1. Identify the rule owner, observable trigger, actor, action, result and stopping condition.
-2. Check the change against user intent, instruction priority, permissions, available tools and affected dependencies.
+2. Check the instruction or change against user intent, instruction priority, permissions, available tools and affected dependencies.
 3. Resolve relevant duplication or contradictions at the authoritative owner. Keep exceptions that change behavior.
-4. For a changed trigger or boundary, inspect one applicable case and one nearby case that should not activate it. Record a material result in the existing review; add no separate role or journal.
+4. For each trigger or boundary in scope, inspect one applicable case and one nearby case that should not activate it. Record a material result in the existing review; add no separate role or journal.
 5. Separate textual consistency, client discovery and observed execution. Execute a real task only when authorized and necessary; otherwise state the remaining gap. New checks or infrastructure follow the core contract.

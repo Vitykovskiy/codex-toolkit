@@ -10,7 +10,9 @@ Apply the [core contract](../codex-orchestration-pact/references/core-contract.m
 <a id="обязательный-стандарт-кода"></a>
 ## Code criteria
 
-For authored or changed code, require clear domain names, cohesive operations, visible decision order and effects, explicit contracts, and useful explanations of non-obvious reasons. Reuse a suitable project mechanism; add an abstraction or fallback only for a confirmed need. Preserve evaluation order and behavior during structural cleanup. Judge comprehension and maintenance cost, not line count.
+For authored or changed code and its review, require clear domain names, cohesive operations, visible decision order and effects, explicit contracts, and useful explanations of non-obvious reasons. Reuse a suitable project mechanism; add an abstraction or fallback only for a confirmed need. Preserve evaluation order and behavior during structural cleanup. Judge comprehension and maintenance cost, not line count.
+
+Choose the simplest mechanism that satisfies the current task and contracts; assess it as a whole, including the states and handlers it introduces. Keep one owner for each changing domain rule. Derive values from source data; separate storage, effects or synchronization must serve a necessary function of the current scenario.
 
 <a id="процедура"></a>
 ## Procedure
@@ -28,7 +30,7 @@ For authored or changed code, require clear domain names, cohesive operations, v
 | Several independent decision reasons or a disputed explanatory comment | [Examples](references/readability-examples.md) |
 | API, external input, persistent data or trust boundary changes | [Boundary checks](references/development-pact.md#условные-границы) |
 | Creating or reviewing tests within authorized scope | [Behavioral test criteria](references/development-pact.md#содержательность-тестов) |
-| Editing documentation or durable agent instructions | [Documentation pact](../codex-documentation-pact/SKILL.md) |
+| Creating, updating or reviewing documentation or durable agent instructions | [Documentation pact](../codex-documentation-pact/SKILL.md) |
 | Explicit Crapper, Dryer or Mutator experiment | [Experimental tools](references/experimental-quality-tools.md) |
 | Explicit `dispatcher_only` | [Long orchestration](../codex-long-orchestration/SKILL.md) |
 

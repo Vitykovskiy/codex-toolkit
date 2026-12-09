@@ -9,7 +9,7 @@ Apply the [core contract](.agents/skills/codex-orchestration-pact/references/cor
 
 Direct chat follows the user's language. Newly authored inter-agent messages and artifacts, including deliverable files, documentation and comments, use concise English unless explicitly requested otherwise. Preserve source originals, quotations, identifiers and product locale; avoid duplicate translations.
 
-A ready local task stays with one owner. Use only the skill matching the actual task: development for authored code, documentation for documents/instructions, debugging for a defect, and the relevant UI/design/Figma/web procedure for that surface. Load optional references only for their stated condition. Skills do not activate one another merely because they are listed.
+A ready local task stays with one owner. Use only the skill matching the actual task: development for authored code and its review, documentation for authoring or reviewing documents/instructions, debugging for a defect, and the relevant UI/design/Figma/web procedure for that surface. Load optional references only for their stated condition. Skills do not activate one another merely because they are listed.
 
 For actual delegation or independent acceptance, use the [route table](.agents/skills/codex-orchestration-pact/SKILL.md#portable-route-table). Ordinary coordination may assign bounded work, inspect concise results and relevant evidence, and synthesize delivery. Behavior-changing implementation retains independent review. A ready specification needs no planning relay or formal reporting schema.
 

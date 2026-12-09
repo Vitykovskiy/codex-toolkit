@@ -29,7 +29,7 @@ Selective import is an advanced option, not a required user choice. Keep every s
 | Common scope, verification, language and source handling | `codex-orchestration-pact/references/core-contract.md` and its containing skill |
 | Ordinary coordination or profile selection | Orchestration router; model/source-discovery references only when needed |
 | Implementation or code acceptance | `codex-development-pact`; detailed readability examples only for a concrete readability issue |
-| Documentation or durable instruction authoring/review | `codex-documentation-pact`; scoped instruction-audit section for instruction changes |
+| Documentation or durable instruction authoring/review | `codex-documentation-pact`; scoped audit for authoring or assigned review of instructions, profiles, tool descriptions or routing |
 | A technical architecture decision | `codex-architecture-pact`; system analysis only for a material requirements gap |
 | Visual criteria in implementation, observation or Figma | `codex-design-pact/references/design-quality.md`; full design procedure only when actually designing/reviewing design |
 | Editable Figma structure | `codex-figma-organization`, its applicable references and design criteria |

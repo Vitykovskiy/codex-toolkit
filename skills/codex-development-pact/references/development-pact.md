@@ -20,6 +20,8 @@ Use these details for a concrete readability issue or an explicit readability re
 <a id="простота-и-единообразие"></a>
 ### Simplicity and consistency
 
+Apply the [compact criteria](../SKILL.md#code-criteria) to technical design as well as implementation and review, within the assigned scope.
+
 Choose the simplest implementation that meets the current contract. Reuse a suitable project mechanism; justify additional state, handlers, abstractions or dependencies by a concrete need. Give one owner to one changing domain rule. Combine similar code only when its meaning and reason to change are shared. Evaluate understanding and maintenance cost while preserving correctness and required safety.
 
 <a id="c1-предметные-имена"></a>

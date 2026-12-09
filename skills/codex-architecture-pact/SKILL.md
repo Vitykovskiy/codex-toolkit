@@ -16,7 +16,7 @@ Identify the required outcome, constraints, affected quality attributes and exis
 ## Procedure
 
 1. State the decision and the requirements that determine it. Resolve a fact that could change the choice or expose the dependent assumption.
-2. Compare viable options, including reuse of the current mechanism, against those requirements and maintenance cost. Record the decisive tradeoff and reconsideration condition.
+2. Compare viable options, including reuse of the current mechanism, against those requirements and maintenance cost. Apply the shared [solution-sufficiency criteria](../codex-development-pact/SKILL.md#code-criteria) within design scope. Record the decisive tradeoff and reconsideration condition.
 3. Trace critical scenarios across affected owners, data and dependency directions. Check retained guarantees, permissions, consistency and recovery where relevant.
 4. For a risky transition, describe intermediate states, consumers, migration order and recovery. Connect each material constraint to a decision and available acceptance evidence.
 

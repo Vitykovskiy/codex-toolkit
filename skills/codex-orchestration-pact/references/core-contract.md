@@ -8,6 +8,8 @@ Use the original user request, ordered corrections and applicable project rules 
 
 For authored code and its review, apply the compact [development contract](../../codex-development-pact/SKILL.md) within the assigned role's scope; reuse it when current. Read detailed boundary checks and examples only for their stated conditions.
 
+For authoring or assigned review of agent instructions, profiles, tool descriptions or routing, apply the [scoped instruction audit](../../codex-documentation-pact/references/documentation-pact.md#аудит-агентских-инструкций) to the artifact and its relevant dependencies. Keep read-only review within its granted authority; reuse current audit coverage.
+
 Keep delegated work bounded by an outcome, scope, source references, constraints and stopping condition. Preserve original wording or exact references separately from the assignment. Complete authorized steps within the role; preserve unrelated work. A missing capability does not expand authority. Custom subject profiles do not spawn agents; the coordinator handles delegation.
 
 Behavior-changing implementations require one independent review. Other work follows its task or risk-specific review contract. An author cannot approve its own result.
