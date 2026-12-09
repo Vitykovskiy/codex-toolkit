@@ -1,23 +1,37 @@
 ---
 name: codex-architecture-pact
-description: "Применяй при проектировании, пересмотре или ревью архитектуры приложения или отдельной функции, когда решение существенно влияет на границы компонентов, зависимости, владение данными, контракты или эксплуатационные гарантии."
+description: "Design or review a consequential change to component boundaries, dependencies, data ownership, contracts, or operational guarantees."
 ---
 
-# Архитектурный пакт
+# Architecture pact
 
-## Входы
+Apply the [core contract](../codex-orchestration-pact/references/core-contract.md); reuse current decisions and project evidence.
 
-Установи цель, подтверждённые требования, ограничения проекта и затронутые свойства качества. Для существующей системы прочитай принятые решения и проверь относящуюся реализацию, зависимости, контракты и данные. Различай подтверждённое текущее состояние, целевое решение и допущения. Применимые нормы проекта читай по [оркестрационному пакту](../codex-orchestration-pact/SKILL.md#project-requirements). Существенную неопределённость в предметном поведении прорабатывай по [пакту системного анализа](../codex-system-analysis-pact/SKILL.md).
+<a id="входы"></a>
+## Inputs
 
-## Процедура
+Identify the required outcome, constraints, affected quality attributes and existing owners, contracts and consumers. Separate current structure, target decisions and assumptions.
 
-1. **Определи решение.** Назови требования и ограничения, от которых зависит выбор. Для существенного свойства качества укажи сценарий и критерий. Если исходный факт способен изменить выбор, проверь его или явно укажи, какой вывод от него зависит.
-2. **Выбери достаточную структуру.** Найди действующих владельцев правил и данных, общие механизмы и места расширения. Сравни применимые варианты по определяющим требованиям и стоимости сопровождения, включая использование или расширение существующего решения, когда оно подходит. Применяй [критерии простоты и единообразия](../codex-development-pact/references/development-pact.md#простота-и-единообразие). Зафиксируй обоснование, компромиссы и условия пересмотра.
-3. **Проверь согласованность.** Назови владельцев ответственности и данных, разрешённые направления зависимостей и контракты на границах. Проследи критичные сценарии через все затронутые компоненты, включая потребителей и связи, которые сохраняются. Для применимых рисков проверь полномочия, согласованность данных, частичные отказы и восстановление. Признаки дефектов и способы проверки выбирай из [справочника](references/architecture-pact.md).
-4. **Проверь переход и критерии.** При изменении действующей системы укажи затронутых потребителей, данные и сохраняемые гарантии. Если переход несёт существенный риск, опиши его порядок и восстановление при сбое. Для каждого существенного ограничения свяжи источник требования, принятое решение и проверяемый критерий. Укажи доступное доказательство или недостающую проверку по [правилу выбора средств проверки](../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means).
+<a id="процедура"></a>
+## Procedure
 
-## Границы и результат
+1. State the decision and the requirements that determine it. Resolve a fact that could change the choice or expose the dependent assumption.
+2. Compare viable options, including reuse of the current mechanism, against those requirements and maintenance cost. Record the decisive tradeoff and reconsideration condition.
+3. Trace critical scenarios across affected owners, data and dependency directions. Check retained guarantees, permissions, consistency and recovery where relevant.
+4. For a risky transition, describe intermediate states, consumers, migration order and recovery. Connect each material constraint to a decision and available acceptance evidence.
 
-Применяй предметные критерии в пределах текущей роли. Архитектор разрешает техническую неопределённость. Маршрутизацию и приёмку определяет [оркестрационный пакт](../codex-orchestration-pact/SKILL.md#execution-and-acceptance).
+## Conditional references
 
-Зафиксируй решение в принятом проектом формате по [пакту документации](../codex-documentation-pact/SKILL.md). При ревью указывай конкретное несоответствие, основание, последствие и достаточное исправление. Решение достаточно, когда исполнитель может определить затронутые границы и реализовать изменение, а проверяющий может установить, соблюдены ли применимые ограничения и сохранены ли требуемые гарантии. Если существенный пробел мешает этому, укажи зависимый вывод и необходимое подтверждение.
+| Condition | Read |
+|---|---|
+| Weak rationale, unnecessary layers or pattern mismatch | [Decision basis](references/architecture-pact.md#основания-решений) |
+| Ownership, reuse, cycles or boundary violations | [Components and data](references/architecture-pact.md#компоненты-зависимости-и-данные) |
+| Compatibility, migration, failure or execution semantics | [Behavior and operations](references/architecture-pact.md#поведение-совместимость-и-эксплуатация) |
+| Structural acceptance or misleading metrics | [Artifacts and verification](references/architecture-pact.md#артефакты-и-проверка) |
+| Domain behavior remains materially uncertain | [System analysis](../codex-system-analysis-pact/SKILL.md) |
+| Creating or revising a durable decision document | [Documentation pact](../codex-documentation-pact/SKILL.md) |
+
+<a id="границы-и-результат"></a>
+## Result and acceptance
+
+Return the decision or scoped findings, affected boundaries, rationale, preserved guarantees and open risks. A finding names the violated constraint, scenario, consequence and sufficient correction. The result must support implementation and required independent review; choosing an architecture does not itself authorize execution.

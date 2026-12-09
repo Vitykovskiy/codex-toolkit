@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex Debugging"
-  short_description: "Диагностирует без правок либо исправляет дефект по запросу"
-  default_prompt: "Примени $codex-debugging в режиме диагностики без правок либо разрешённого исправления дефекта."
+  short_description: "Diagnose defects and implement authorized fixes"
+  default_prompt: "Use $codex-debugging to diagnose the reported defect and fix it if authorized."
 policy:
   allow_implicit_invocation: true

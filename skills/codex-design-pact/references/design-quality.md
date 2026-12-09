@@ -1,45 +1,46 @@
-# Критерии визуального качества
+# Visual design criteria
 
-Применяй к создаваемой, изменяемой или проверяемой области. Порядок работы находится в [пакте](../SKILL.md); источник каждой группы методов — в [карте заимствований](sources.md).
+Use the applicable criteria for the requested surface. Method attribution and adaptation boundaries remain in [sources](sources.md).
 
-## Контекст и направление
+<a id="контекст-и-направление"></a>
+## Context and direction
 
-Выбери назначение конкретной поверхности. Адаптация режимов Impeccable определяет приоритет, сохраняя условия задачи:
+Adapted from Impeccable's purpose-based modes:
 
-| Назначение | Критерий решения |
+| Surface purpose | Priority |
 |---|---|
-| Выполнение работы: форма, кабинет, редактор, панель данных | Пользователь быстро находит нужные сведения и выполняет действие; плотность и привычные элементы соответствуют работе |
-| Выбор и действие: посадочная страница, тарифы, кампания | Предложение понятно, доказательства конкретны, следующий шаг различим |
-| Чтение: документация, статья, справка | Структура и типографика поддерживают понимание и поиск |
-| Знакомство с работой: портфолио, галерея, демонстрация | Основное произведение или продукт задаёт композицию; оформление помогает его восприятию |
+| Work: form, editor, dashboard | Find information and complete actions; match density and familiar controls to the work |
+| Decision: landing page, pricing, campaign | Explain the offer with concrete evidence and a clear next action |
+| Reading: documentation, article, help | Support comprehension, scanning, and retrieval |
+| Presentation: portfolio, gallery, demo | Let the work/product determine composition; supporting decoration has a role |
 
-Зафиксируй в существующем рабочем контексте цель, главное действие, опорный контент, принятый стиль и необходимые состояния/размеры. Для нового направления выбирай палитру, типографику, композицию и изображения из предмета задачи и референсов. Для существующего экрана используй подтверждённую систему; отсутствие `DESIGN.md` не означает отсутствие дизайна. Образец оценивай по применимости к текущей задаче и его актуальности.
+Use the existing working context for purpose, primary action, real content, accepted identity, and target states/sizes. Establish a new direction from the subject and applicable references; preserve the confirmed system for an existing screen. Check reference currency. An absent `DESIGN.md` does not mean design rules are absent.
 
-## Критерии результата
+<a id="критерии-результата"></a>
+## Result criteria
 
-Выбирай применимые строки. Наблюдение за пределами порученной области сохраняй отдельно от разрешённого исправления.
-
-| Область | Положительный критерий |
+| Area | Criterion |
 |---|---|
-| Содержание и полнота | Требуемые сведения, элементы и состояния присутствуют; подписи, значения, суммы и шкалы согласованы. Каждый текстовый элемент сообщает нужное, помогает действию либо выполняет явное требование; необходимые подписи и состояния сохранены. Данные и утверждения имеют установленное происхождение; демонстрационный материал обозначен в предусмотренном задачей режиме. |
-| Структура | Композиция выражает отношения данных и порядок работы. Группы, карточки, таблицы, шаги и навигация соответствуют содержанию; действие имеет понятный результат. |
-| Иерархия | Приоритет сведений и действий различим по масштабу, расположению и акцентам. Выбранный пункт и текущее состояние узнаваемы; пустое пространство разделяет смысловые группы. |
-| Типографика | Гарнитуры и начертания поддерживают принятую идентичность; роли текста имеют последовательную шкалу. Переносы, длина строк и интервалы сохраняют чтение при целевом размере и реальном содержимом. |
-| Геометрия | Выравнивание, интервалы и плотность последовательны. Предусмотренный длинный, пустой и локализованный контент помещается без потери смысла; нужные элементы доступны в целевых размерах. |
-| Цвет и глубина | Цвет, фон, границы, тени и прозрачность поддерживают смысл и разделение слоёв. Текст и состояния различимы на фактическом фоне; применимые требования контраста проверены по источнику проекта. |
-| Изображения и иконки | Изображение связано с предметом, а символ обозначает нужное действие или состояние. Неоднозначность разрешена понятной подписью или принятым обозначением. Когда требуется завершённый макет, временные заглушки заменены подходящими ресурсами принятого общего набора; для каркаса интерфейса завершённость определяется его заданием. |
-| Согласованность | Одинаковые роли используют согласованные компоненты и токены. Отличия объясняются назначением или состоянием; фактические применения соответствуют принятым значениям. |
-| Состояния и движение | Нужные загрузка, ошибка, пустота, выбор и фокус визуально понятны. Анимация объясняет переход или обратную связь и учитывает применимые ограничения восприятия; поведенческие проверки выполняются соответствующей процедурой. |
+| Content and completeness | Required information, controls, labels, and states are present. Text contributes meaning, action, or an explicit requirement; values and scales agree. Data/claims have known provenance; examples use the authorized demonstration mode. |
+| Structure | Groups, tables, cards, steps, and navigation express information relationships and the user's work. An action has a comprehensible result. |
+| Hierarchy | Position, scale, and emphasis identify primary information/actions and current state. Spacing separates meaningful groups. |
+| Typography | Fonts and text roles support accepted identity. Wrapping, line length, and spacing remain readable at target sizes with real content. |
+| Geometry | Alignment, spacing, and density are coherent. Required long, empty, and localized content fits without losing meaning or access to actions. |
+| Color and depth | Colors, backgrounds, borders, transparency, and shadows communicate roles/layers. Text and states remain distinguishable; check applicable project contrast requirements. |
+| Images and icons | Imagery relates to the subject; symbols communicate an action/state with labels where needed. Completed designs use accepted finished assets; wireframe completeness follows its brief. |
+| Consistency | Equivalent roles use consistent components and tokens. Differences follow purpose/state, and actual applications match accepted values. |
+| States and motion | Required loading, error, empty, selected, and focus states are distinguishable. Motion supports feedback/transitions and applicable perception constraints. Behavioral evidence uses its corresponding procedure. |
 
-Обоснованность приёма проверяй по его функции. Градиент, карточка, системный шрифт, симметрия и фиксированный размер могут выполнять задачу. Самостоятельную узнаваемость создавай через содержание и согласованные решения; смена распространённого шрифта сама по себе качества не подтверждает.
+Judge techniques by function. Cards, gradients, symmetry, fixed sizes, and common fonts may fit the task. A detector's preference or an out-of-scope defect does not authorize redesign.
 
-## Визуальное ревью
+<a id="визуальное-ревью"></a>
+## Visual review
 
-Адаптация Impeccable `critique` сохраняет независимость визуального суждения от балла детектора:
+Adapted from Impeccable `critique`:
 
-1. Просмотри целевую поверхность целиком и существенные детали. Установи главное действие, порядок чтения и соответствие задаче до знакомства с автоматическими сигналами.
-2. Сверь применимые строки таблицы с реальными данными и нужными состояниями. Существующий удачный образец используй только при подтверждённой применимости; снимок не доказывает взаимодействие или редактируемую структуру.
-3. Разбери дополнительные сигналы детектора и сохрани ложные срабатывания отдельно от подтверждённых проблем. Важность определяй последствием для задачи; шкалы разных инструментов переводятся в принятую проектом классификацию по смыслу.
-4. Предложи достаточное исправление в существующей системе. После разрешённой правки сравни актуальный результат с критериями, сохранив непроверенные состояния явно.
+1. Inspect the whole surface and consequential details. Assess purpose, reading order, and primary action before detector signals.
+2. Check relevant criteria using actual content and required states. A screenshot does not establish interaction or editable structure.
+3. Interpret automated signals in context; separate false positives from defects and rank by user consequence. Different tool scores are not interchangeable acceptance scales.
+4. Propose a sufficient correction within the accepted system. After authorized edits, inspect the current result and preserve unverified states explicitly.
 
-Этот порядок не устанавливает собственный числовой допуск, обязательную пару субагентов или повторное согласование уже разрешённой правки. Независимую приёмку и полномочия задают действующие правила toolkit.
+Use the same criteria for author and reviewer. Independent acceptance follows the task/project requirement; this reference adds no compulsory rating, second agent, or approval step.

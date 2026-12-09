@@ -1,30 +1,36 @@
 ---
 name: codex-debugging
-description: Применяйте при воспроизводимом дефекте, падающем тесте, исключении, регрессии или несоответствии ожидаемому поведению, чтобы установить причину без правок либо исправить её по запросу; не подходит для запроса новой функции без дефекта.
+description: "Diagnose a defect, failing test, exception, or regression; implement a fix when the request authorizes changes."
 ---
 
-# Диагностика дефекта
+# Debugging
 
-## Когда применять
+Apply the [core contract](../codex-orchestration-pact/references/core-contract.md). Diagnosis and explanation preserve source files; a requested fix permits changes within its scope.
 
-Применяйте при дефекте, падающем тесте, исключении, регрессии или расхождении ожидаемого и фактического поведения. Запрос новой функциональности без подтверждённого дефекта не является диагностикой.
+<a id="когда-применять"></a>
+<a id="входы"></a>
+## Inputs
 
-## Входы
+Establish expected and actual behavior, reproduction steps, logs or tests, revision and environment. Investigate available evidence before asking for information; name any limit that prevents a causal check.
 
-Установите режим: диагностика/объяснение сохраняет исходники; запрос исправления разрешает реализацию в назначенной области. Найденный дефект сам по себе не расширяет полномочия. Установите ожидаемый и фактический результат, шаги воспроизведения, лог или тест, а также версию и окружение. Сначала исследуйте доступные данные; задавайте вопрос только если без него нельзя проверить следующую причинную связь. Если среда, данные или инструмент недоступны, документируйте предел воспроизводимости и его влияние.
+<a id="действия"></a>
+## Procedure
 
-## Действия
+1. Reproduce within authorized data and operations, or record why reproduction is unavailable. Before retrying a side effect, establish whether the previous attempt took effect.
+2. Trace the nearest causal chain and test the best-supported hypothesis. Separate observations from explanations; suppressing an error or adding retries does not establish a fix.
+3. For an authorized correction, use the [development pact](../codex-development-pact/SKILL.md) at the responsible owner.
+4. Repeat the original reproduction and relevant permitted checks. Retain uncertainty if the environment prevents confirmation.
 
-Воспроизведите дефект в разрешённом контексте либо зафиксируйте, почему воспроизведение недоступно. Перед воспроизведением с побочными эффектами проверьте полномочия на данные и действия; при повторе сначала установите, произошло ли предыдущее действие. Отделите наблюдения от гипотез: наблюдение имеет источник, гипотеза описывает проверяемое объяснение. Проследите ближайшую причинную цепочку и проверьте наиболее обоснованную гипотезу. В режиме диагностики/объяснения завершите выводом о причине либо проверяемой гипотезе и доказательствами, не изменяя исходники. В режиме исправления примените [пакт разработки](../codex-development-pact/SKILL.md) и измените ответственное место. Необходимое уточнение разрешённой области готовит architect при существенном техническом выборе; отдельный проход decomposer не обязателен.
+## Conditional references
 
-В режиме исправления повторите исходное воспроизведение и релевантные существующие проверки после изменения. Случайная перестройка, подавление ошибки или увеличение числа повторов не доказывают устранение причины. При недоступном воспроизведении не называйте вероятное объяснение подтверждённой причиной. Новые тесты и проверочный код подчиняются общему [правилу о проверочных средствах](../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means).
+| Condition | Read |
+|---|---|
+| A code correction is authorized | [Development pact](../codex-development-pact/SKILL.md) |
+| A technical choice materially changes boundaries | [Architecture pact](../codex-architecture-pact/SKILL.md) |
+| Explicit `dispatcher_only` | [Long orchestration](../codex-long-orchestration/SKILL.md) |
 
-## Результат
+<a id="результат"></a>
+<a id="проверка"></a>
+## Result and acceptance
 
-Для диагностики верните причину либо гипотезу, доказательства и остаточную неизвестность; для исправления дополнительно укажите изменение и проверки до/после. Явно разделите подтверждённую причину и вероятное объяснение.
-
-## Проверка
-
-Для диагностики проверьте, что причинный вывод следует из наблюдений, а гипотеза не названа доказанным фактом. Для исправления подтвердите, что исходный сценарий больше не воспроизводит дефект и что релевантные проверки не выявили регрессию. Если это невозможно, укажите точную границу непроверенного результата и причину.
-
-В `dispatcher_only` диагностику выполняет назначенная роль; root не исследует причину и не продолжает её работу при недоступности исполнителя. Отчёт и пересмотр назначения передаются по [long-orchestration](../codex-long-orchestration/SKILL.md).
+Return the supported cause or testable hypothesis and evidence. For a fix, add the change and before/after results. Call the cause confirmed only when observations establish it; call the fix verified only for the observed scenario and checked regressions.

@@ -1,5 +1,7 @@
 # Create a handoff
 
-Root creates a compact process handoff only for an active strict workflow that must continue in another session. Preserve one current state, the literal request/goal references, current assignment IDs/attempts and launch revisions, native handles, accepted report paths and snapshots, pending transitions with dependency gates, resource reservations, blockers, and known cost increments. Keep full subject reports at their artifact paths; root reads no subject artifact, excerpt or summary. Copy only process fields and unchanged original source references from root's own state under the [dispatcher invariant](../../SKILL.md#dispatcher-invariant); subject snapshot/manifests stay referenced. Use the existing state fields from [Parallel execution](../parallel-execution.md), without creating another queue or budget agreement.
+Use the existing context/state for ordinary continuity: original goal and corrections, confirmed work, remaining work, execution limits, blockers and next action. Link bulky evidence; a separate handoff file is useful only when needed for another session or owner.
 
-The handoff records facts and unknowns, never a new technical decision. A stale report, unsafe path, unknown runtime sender, or missing required capability is a checkpoint with the exact limitation. Do not call accepted work incomplete just to recreate it.
+For an active strict workflow, root records only its own process state and unchanged source references under [strict continuity](../../../codex-long-orchestration/references/continuity.md). Preserve assignment identities/attempts, native activity, accepted results, dependency snapshots, queued transitions and resource reservations. Keep subject reports referenced, without reading their contents. Optional progress and known cost remain optional.
+
+A handoff records confirmed facts and exact unknowns; it does not grant new authority or invalidate accepted work merely to recreate it.

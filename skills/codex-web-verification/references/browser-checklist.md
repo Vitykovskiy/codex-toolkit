@@ -1,10 +1,10 @@
-# Чек-лист браузерной проверки
+# Browser verification checklist
 
-Читайте этот чек-лист при браузерном сценарии, сборе артефактов или визуальном сравнении. Правила выбора средства и границы задачи находятся в [SKILL.md](../SKILL.md).
+Use for a browser scenario, evidence capture, or visual comparison. Tool selection and permission boundaries are in [SKILL.md](../SKILL.md).
 
-## Ручной проход через CLI
+## Manual CLI session
 
-Запустите приложение по инструкции проекта и подставьте его URL. CLI запускается headless с временным профилем и Google Chrome по умолчанию. Если проект требует другой браузер или профиль, следуйте его правилу. Команды выполняются последовательно в одной сессии; `eN` берётся из последнего снимка, а не копируется буквально:
+Start the application using project instructions. Default to headless Chrome with a temporary profile unless the user/project specifies otherwise. Substitute the actual URL and use `eN` only as a placeholder for a reference from the latest snapshot. Run commands sequentially in one session:
 
 ```bash
 playwright-cli -s=web-check open http://localhost:4200
@@ -17,32 +17,23 @@ playwright-cli -s=web-check screenshot
 playwright-cli -s=web-check close
 ```
 
-После навигации или изменения страницы прочитайте новый снимок перед следующим действием. Для поля ввода используйте `fill <ref> <text>`, для нужного размера — `resize <width> <height>`. Screenshot сохраняйте, если он нужен для визуального результата; trace начинайте до воспроизведения сбоя (`tracing-start`) и завершайте после (`tracing-stop`). Сверяйте доступные аргументы с `playwright-cli --help <command>` и [официальным справочником](https://playwright.dev/agent-cli/capabilities). Создание Playwright Test/spec для такого прохода не требуется.
+Refresh the snapshot after navigation/state changes. Use `fill <ref> <text>` for input and `resize <width> <height>` for a required size. Capture screenshots when visual evidence matters. Start a useful failure trace before reproduction with `tracing-start`, then finish with `tracing-stop`. Confirm actual-version syntax through `playwright-cli --help <command>` or the [official capabilities](https://playwright.dev/agent-cli/capabilities). A manual session does not require new Playwright Test/spec files.
 
-## Доказательство сценария
+## Scenario evidence
 
-Для каждого сценария зафиксируйте:
+Record the actual launch method/URL, browser/viewport when known, allowed test data, and critical steps. For each scenario give `expected` with its source, `observed`, and `passed | failed | unable_to_verify`. Name the missing prerequisite precisely. Link only screenshots, traces, or other evidence actually created.
 
-- команду или способ запуска, URL, браузер и размер окна, если они известны;
-- изолированные тестовые данные и критические шаги;
-- `expected` — ожидаемое поведение и источник критерия;
-- `observed` — фактическое наблюдение;
-- результат: `passed`, `failed` или `unable_to_verify` с точной причиной;
-- фактический путь к снимку, трассе или другому созданному артефакту, если он есть.
+Keep code evidence separate from runtime observation. A campaign additionally records current revision/time where available; an independent reviewer obtains their own observation when required.
 
-Не указывайте путь к несуществующему артефакту и не заменяйте наблюдение предположением по коду.
+## Applicable checks
 
-## Применимые проверки
+- Relevant successful and failed outcomes.
+- Keyboard, focus order/visibility, roles, and accessible names only when accessibility is explicitly included and permitted by project rules.
+- Console/network events classified as path-related evidence, confirmed scenario failure, or unrelated noise. An unrelated event does not establish a scenario defect.
+- API mocks labeled as controlled scenarios rather than backend integration evidence.
 
-- Пройдите успешный путь и относящийся к нему ошибочный исход.
-- Проверьте клавиатуру, порядок и видимость фокуса и доступное имя, только если доступность включена в задачу и разрешена проектом.
-- Отдельно отметьте события консоли и сети: связанное с путём событие, подтверждённый дефект или постороннее событие. Постороннее событие само по себе не доказывает дефект сценария.
-- Имитация API не доказывает серверную интеграцию.
+## Visual and measured results
 
-## Визуальные и измеримые результаты
+Compare images only with comparable browser, viewport, data, and state. For exact geometry record CSS-pixel viewport and DPR; PNG dimensions or filenames do not establish them. Preserve unknowns and unestablished comparability.
 
-Визуальное сравнение имеет смысл только при одинаковых или сопоставимых браузере, размере окна и данных. Числа производительности сообщайте только после измерения с указанной методикой, условиями и единицами.
-
-Для кампании указывайте источник принятого expected, проверяемую ревизию/отпечаток и время наблюдения, насколько они доступны. Независимый reviewer собирает собственное наблюдение результата.
-
-Для точной геометрии сохраняйте viewport в CSS-пикселях, DPR, сценарий и данные; размер PNG и имя файла не доказывают CSS viewport. Неизвестные параметры остаются неизвестными, сопоставимость не предполагается.
+Report performance numbers only after measurement, with method, conditions, and units. A visual detector does not replace the scenario observation or prove criteria it cannot observe.

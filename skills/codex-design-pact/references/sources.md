@@ -35,3 +35,7 @@
 | [Juice Slop-Off](https://tryjuice.ai/slop-off) | Страница проверена как источник обсуждавшегося утверждения. | Читаемая воспроизводимая методика и лицензия недоступны. Проценты из новости не приняты как подтверждённая метрика и не включены в процедуру. |
 
 При обновлении заимствования прочитай изменившиеся разделы и лицензию, зафиксируй новый SHA, затем проверь затронутые критерии и адаптер. Обновление внешнего пакета не меняет правила toolkit автоматически. Установка, запуск детекторов, поведение агентов в клиенте и сравнительная эффективность этого пакта в рамках его добавления не проверялись.
+
+## Adaptation update — 2026-12-09
+
+The active instructions and adapted method references were compressed and translated into English. The Russian-language adaptation described above records the earlier revision. Source attributions, pinned revisions, license texts, and reuse boundaries are preserved; this update makes no new upstream validation or comparative-effectiveness claim.

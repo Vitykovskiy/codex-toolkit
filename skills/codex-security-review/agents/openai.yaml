@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex Security Review"
-  short_description: "Проверяет границы доверия и подтверждает достижимые риски"
-  default_prompt: "Примени $codex-security-review к проверке безопасности."
+  short_description: "Review reachable risks at trust boundaries"
+  default_prompt: "Use $codex-security-review to assess the requested security scope."
 policy:
   allow_implicit_invocation: true

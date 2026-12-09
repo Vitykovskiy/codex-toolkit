@@ -1,27 +1,21 @@
 # Codex toolkit
 
-Use [communication](skills/codex-communication-pact/SKILL.md) for user-facing and internal messages. User-facing output follows the user's language; internal agent prose uses concise English.
+Use the short [core contract](skills/codex-orchestration-pact/references/core-contract.md) for scope, original sources, verification and language. Reuse it when already read and current. User chat follows the user's language; newly authored artifacts and agent-to-agent messages use concise English, with original quotations and required product locales preserved.
 
-## Delivery
+## Work selection
 
-The [portable route table](skills/codex-orchestration-pact/SKILL.md#portable-route-table) owns routing. Existing `agents/*.toml` own configured model and reasoning values. Keep this file as navigation and repository boundaries, not another route or model table.
+Implement a ready instruction/profile specification as one connected task. Load only the skill and reference sections needed for the current action. The [route table](skills/codex-orchestration-pact/SKILL.md#portable-route-table) owns coordination; `agents/*.toml` own configured model and reasoning values.
 
-Apply a ready instruction/profile specification as one connected editing task. File count, the word "optimization", and an iteration number do not require planning agents or strict dispatch. Use only the pacts relevant to the requested artifact.
+Ordinary coordination may assign bounded work, read concise results and supporting evidence, and synthesize the outcome. Preserve the original request and ordered corrections as authoritative sources. Apply the reference-only dispatcher boundary only to an explicitly requested or resumed `dispatcher_only` workflow.
 
-For changes to durable agent instructions, profiles, tool descriptions or routing, apply the [documentation pact's scoped instruction audit](skills/codex-documentation-pact/references/documentation-pact.md#аудит-агентских-инструкций) as part of authoring and any already-required review. Ordinary product changes do not trigger an audit of the toolkit.
-
-Subject owners read applicable user and project rules before dependent work, including direct work without delegation; use [Project requirements](skills/codex-orchestration-pact/SKILL.md#project-requirements). This reading does not activate strict dispatch. When dispatching, follow the [mandatory dispatcher invariant](skills/codex-orchestration-pact/SKILL.md#dispatcher-invariant): original text/references and routing metadata only; no subject file/report reading or task reformulation. Each subject agent locates its sources/dependencies and records its own working task.
-
-Use existing tools. Creating auxiliary automation or measurement infrastructure requires a separate direct user request for that deliverable. An agent-created assignment, forecast saving, or unavailable check does not grant that permission. Ordinary implementation code within a requested product change is not auxiliary process infrastructure.
+For changes to durable agent instructions, profiles, tool descriptions or routing, include the [scoped instruction audit](skills/codex-documentation-pact/references/documentation-pact.md#аудит-агентских-инструкций) in authoring and any already-required independent review. Preserve substantive requirements, role authority and acceptance criteria when simplifying their wording.
 
 ## Repository boundaries
 
-`skills/` and `agents/` are canonical sources. Preserve public names, paths, unrelated edits and `backup/**`. The only release number lives in [CHANGELOG](CHANGELOG.md); [versioning](docs/versioning.md) describes how to read it.
+`skills/` and `agents/` are canonical sources. Preserve public names, paths, unrelated edits, license/provenance records and `backup/**`. Keep the release number only in [CHANGELOG](CHANGELOG.md); follow [versioning](docs/versioning.md).
 
-Installations, dependencies, hooks, external services, consumer-repository changes, commits, tags, pushes and PRs need their applicable user authorization. An instruction edit does not authorize installing or exercising the edited procedures.
+Use session authorization for installations, dependencies, hooks, services, consumer-repository changes, commits, pushes, PRs and releases. Editing an instruction alone does not authorize installing or exercising it. New auxiliary validation or measurement infrastructure requires a direct request for that deliverable; existing permitted checks and normal source inspection remain available.
 
-## Verification status
+## Completion
 
-Follow the task's explicit execution limits. Use existing permitted checks and ordinary reading; when excluded or unavailable, leave them unrun and report that boundary. The common verification-means rule is in the [orchestration pact](skills/codex-orchestration-pact/SKILL.md#general-rule-for-verification-means).
-
-Implementation, independent approval and runtime observation are different facts. Never mark an unperformed check as passed or implementation completion as independent approval.
+Check the changed instructions and applicable references for consistency. Distinguish implementation, independent acceptance and observed runtime behavior. Report omitted or unavailable checks accurately; source validation establishes no measured token saving or successful client loading.

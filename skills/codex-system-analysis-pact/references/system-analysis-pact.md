@@ -1,83 +1,89 @@
-# Справочник системного анализа
+# System analysis reference
 
-Выбирай разделы по существенным рискам задачи. Диагностические признаки могут проявляться совместно.
+Select the sections that address a material uncertainty; the tables are diagnostic aids, not mandatory artifacts.
 
-- [Предметный контракт](#предметный-контракт)
-- [Требования и границы](#требования-и-границы)
-- [Сценарии, состояния и данные](#сценарии-состояния-и-данные)
-- [Взаимодействия и эксплуатация](#взаимодействия-и-эксплуатация)
-- [Решения и приёмка](#решения-и-приёмка)
-- [Примеры исправлений](#примеры-исправлений)
-- [Источники](#источники)
+- [Domain contract](#предметный-контракт)
+- [Requirements](#требования-и-границы)
+- [Scenarios and data](#сценарии-состояния-и-данные)
+- [Interactions](#взаимодействия-и-эксплуатация)
+- [Decisions and acceptance](#решения-и-приёмка)
+- [Examples](#примеры-исправлений)
+- [Sources](#источники)
 
-## Предметный контракт
+<a id="предметный-контракт"></a>
+## Domain contract
 
-Для существенного сценария проследи цепочку «потребность → правило → действие → состояние и внешние эффекты → критерий приёмки». Сопоставь сквозной результат с теми же понятиями и идентификаторами в модели, интерфейсе и хранилище. Для системы без пользовательского интерфейса наблюдаемым результатом может быть ответ, событие, изменённое состояние или выходной артефакт.
+Trace need → rule → action → state and external effects → acceptance. Use the same concepts and identifiers across model, interface and storage. An observable result may be a response, event, saved state or artifact.
 
-При расхождении укажи, какие положения или факты конфликтуют, при каких условиях и чему это мешает. Неизвестность, влияющую на существенное правило, оформи как открытый вопрос с источником или владельцем решения. Для обратимой части укажи рабочее допущение и условие пересмотра, если это позволяет продолжить работу.
+For a discrepancy, identify the conflicting rules or facts, conditions and consequence. Give a material unknown an owner or required source; use an explicit reversible assumption only where it allows independent progress.
 
-## Требования и границы
+<a id="требования-и-границы"></a>
+## Requirements and boundaries
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Выдуманные требования | Агент выдаёт предложенные роли, правила и ограничения за согласованные. | Для существенного положения укажи основание и статус. Неподтверждённое положение обозначь как предложение, допущение или открытый вопрос. |
-| Типовой продукт вместо задачи | Функции появляются по аналогии с другими приложениями. | Свяжи существенную функцию с подтверждённой потребностью, участником и ожидаемым результатом. |
-| Смешение текущего и целевого | Наблюдаемая реализация выдаётся за требование или повторно включается в объём работ. | Сверь текущее поведение по реализации и целевое по действующему требованию. Укажи конкретное изменение. |
-| Требования-прилагательные | «Быстро» и «надёжно» допускают разные реализации и приёмку. | Задай операцию, условия, наблюдаемую величину и подтверждённый предел. Если предел открыт, укажи, от чего зависит его выбор. |
-| Ложная точность | Число выглядит измеренным или согласованным без основания. | Укажи, что перед тобой: норматив, измерение или оценка. Для оценки приведи исходные данные, диапазон и существенные допущения. |
-| Противоречивые требования | Два правила невыполнимы в одном сценарии. | Найди условия пересечения, назови оба правила и зафиксируй подтверждённое разрешение или вопрос. |
-| Несогласованный словарь | Одинаковое имя скрывает разные сущности или полномочия. | Уточни понятия, идентичность и отношения. Используй их в одном смысле в сценариях, данных, интерфейсах и правилах доступа. |
+| Symptom | Required clarification |
+|---|---|
+| Invented roles, rules or features | Link the behavior to a confirmed need and actor; label proposals, assumptions and questions. |
+| Current behavior presented as a target | Establish current behavior from implementation and the target from its authoritative requirement. State the actual change. |
+| Adjectives such as fast or reliable | Define operation, conditions, observable measure and supported limit; expose an unresolved target and its dependent choice. |
+| Unsupported precision | Distinguish a requirement, measurement and estimate; give an estimate its inputs, range and assumptions. |
+| Conflicting requirements | Identify overlapping conditions and both rules; record the confirmed resolution or the necessary question. |
+| Ambiguous vocabulary | Define identity, relationships and permissions consistently across scenarios, data and interfaces. |
 
-## Сценарии, состояния и данные
+<a id="сценарии-состояния-и-данные"></a>
+## Scenarios, state and data
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Каталог экранов без сценариев | Список форм не показывает, как участник достигает цели. | Проследи исходное состояние, действие, обработку, сохранённое состояние и конечный результат. |
-| Только успешный сценарий | Отказ, отмена и прерывание оставляют результат неопределённым. | Для применимой альтернативы укажи итоговое состояние, сообщение или сигнал и доступное следующее действие. |
-| Статусы без переходов | Список состояний не определяет, кто и при каких условиях меняет статус. | Задай исходное состояние, инициатора, событие, условие, новое состояние и эффекты. Опиши поведение при недопустимом переходе. |
-| Сущности без инвариантов | Структура данных не выражает допустимые бизнес-состояния. | Определи, что сохраняется при любой затронутой операции. Приведи допустимый случай и контрпример. |
-| Повторы и конкуренция без правил | Повтор после потери ответа или одновременно начатые изменения дают неопределённый результат. | Задай семантику повтора, разрешение конфликтов, границы атомарности и ожидаемый итог при частичном выполнении. |
-| Данные без жизненного цикла | Определены создание и чтение, но не изменение, удаление или совместимость. | Укажи владельца и авторитетный источник. При применимости опиши хранение, удаление, синхронизацию, миграцию и конфликт копий. |
+| Symptom | Required clarification |
+|---|---|
+| Screens without a scenario | Trace initial state, actor action, processing, saved state and final result. |
+| Success path only | Define relevant failure, cancellation and interruption outcomes and available next actions. |
+| Statuses without transitions | Specify source state, actor/event, guard, target state, effects and invalid-transition behavior. |
+| Entities without invariants | State what each affected operation preserves, with a valid case and counterexample. |
+| Undefined retries or concurrency | Specify retry semantics, conflict resolution, atomicity and partial-completion outcomes. |
+| Incomplete data lifecycle | Identify the owner and authoritative source; cover relevant update, retention, deletion, synchronization, migration and copy conflicts. |
 
-## Взаимодействия и эксплуатация
+<a id="взаимодействия-и-эксплуатация"></a>
+## Interactions and operations
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Каталог API без семантики | Адрес и пример сообщения оставляют обязательность, ошибки и эффекты неясными. | Задай предусловия, смысл полей и их отсутствия, результат, отказ и внешние эффекты. Сверь с действующей схемой и версией. |
-| Диаграмма без ответственности | Блоки и стрелки не обозначают владельцев правил, состояния и зависимости. | Укажи ответственность, контракт связи и границу системы. При применимости обозначь границы доверия. |
-| Воображаемая возможность интеграции | Метод, событие или гарантия предполагается по аналогии. | Сверь версию, ограничение и гарантию с первичным источником. Критическую неизвестность закрой доступным доказательством либо явно укажи её влияние. |
-| Безопасность списком терминов | Перечень ролей и механизмов оставляет права на конкретный объект неясными. | Укажи субъект, действие, объект и условия доступа. Предусмотри отказ для чужого объекта или организации, если действует изоляция. |
-| Эксплуатация вне модели | Контракт обрывается при отказе или обновлении. | Определи наблюдаемый сигнал, допустимые последствия и ожидаемое восстановление для существенного отказа. |
+| Symptom | Required clarification |
+|---|---|
+| API examples without semantics | Define preconditions, field meaning and absence, result, failures and effects against the current schema/version. |
+| Diagram without responsibility | Name rule and state owners, boundary contracts and relevant trust boundaries. |
+| Assumed integration capability | Verify the actual method, event, limitation and guarantee from the primary source; expose a decisive unknown. |
+| Security vocabulary without access rules | Specify subject, action, resource and conditions; cover foreign users or tenants where isolation applies. |
+| Failure or upgrade outside the model | Define the observable signal, acceptable effects and expected recovery for the material failure. |
 
-## Решения и приёмка
+<a id="решения-и-приёмка"></a>
+## Decisions and acceptance
 
-| Наименование | В чем суть | Как бороться |
-|---|---|---|
-| Техническое решение под видом требования | Предложенный механизм закрепляется до выяснения требуемого поведения. | Установи потребность и обязательные ограничения. Выбор механизма передай владельцу технического решения с существенными неизвестностями. |
-| Избыточная архитектура | Дополнительные механизмы не имеют установленного потребителя или ограничения. | Укажи, какое подтверждённое условие требует механизма, и стоимость сопровождения. Сравни с простейшим достаточным вариантом. |
-| Декоративное сравнение вариантов | Критерии подбираются под выбранное решение. | До сравнения задай критерии из требований. Сопоставь жизнеспособные варианты, компромиссы и условие пересмотра. |
-| Критерий повторяет требование | Критерий не определяет, как обнаружить нарушение. | Укажи исходное состояние, действие и наблюдаемые эффекты. Для существенного правила добавь контрпример. |
-| Самоподтверждающаяся проверка | Контракт и проверка выводятся из одной неподтверждённой предпосылки. | Сопоставь ожидаемый результат с исходной потребностью и предметными примерами. Проверь, обнаружит ли критерий нарушение правила. |
-| Согласие агентов как доказательство | Повтор одной предпосылки выглядит независимым подтверждением. | Проверь происхождение доводов. Опирайся на первичное подтверждение или независимое наблюдение, если оно доступно. |
-| Требования без прослеживаемости | Непонятно, какой контракт и проверку меняет требование. | Свяжи правило с источником, сценарием, затронутым контрактом и критерием. Проверь их согласованность. |
-| Подгонка спецификации под реализацию | Расхождение исчезает из документа, хотя цель не пересмотрена. | Сохрани расхождение с источником ожидаемого поведения. Изменение цели фиксируй как принятое решение с основанием и последствиями. |
-| Конкурирующие версии правил | Разные документы предписывают разные варианты одного поведения. | Укажи действующий источник правила. Свяжи остальные материалы ссылками и уточни статус заменённых решений. |
-| Шаблонная полнота | Заполненные разделы скрывают неизвестность, важную для решения. | Свяжи каждый артефакт с риском, решением или проверкой. Для оставшихся пробелов назови последствия и требуемое подтверждение. |
+| Symptom | Required clarification |
+|---|---|
+| Mechanism presented as a requirement | Establish the need and mandatory constraints; leave technical choice with its owner. |
+| Extra mechanism without a current consumer | State the condition requiring it and maintenance cost; compare the simplest sufficient option. |
+| Comparison tailored to a chosen answer | Derive criteria from requirements before comparing viable alternatives and tradeoffs. |
+| Acceptance repeats the requirement | State initial conditions, action and observable effects, plus a counterexample for a material rule. |
+| Check and implementation share an unverified premise | Compare the expected result with the original need and domain examples. |
+| Agent agreement treated as independent evidence | Trace the claims to primary evidence or an independent observation. |
+| Missing traceability | Link requirement, source, scenario, affected contract and acceptance criterion. |
+| Specification adjusted to hide a defect | Preserve the discrepancy; record a changed goal only as a supported accepted decision. |
+| Competing versions of a rule | Identify its authoritative source, link dependents and label superseded decisions. |
+| Filled templates hide uncertainty | Keep artifacts that support a decision, risk or check; name remaining gaps and required evidence. |
 
-## Примеры исправлений
+<a id="примеры-исправлений"></a>
+## Examples
 
-Условия ниже иллюстрируют форму контракта. Конкретные полномочия, гарантию повтора и источник правила определяет проект.
+These illustrate contract form; the project defines actual permissions and retry guarantees.
 
-- **«Система сохраняет согласование».** При открытой заявке и наличии полномочия согласующий подтверждает её. Заявка получает состояние «согласована», а история содержит принятую запись с участником. Если полномочия отсутствуют, система отказывает без изменения заявки и истории решений.
-- **«При ошибке можно повторить отправку».** Система приняла заявку, но ответ был потерян. Повтор с тем же идентификатором и теми же данными возвращает идентификатор принятой заявки. В хранилище остаётся одна заявка, внешний получатель получает одно событие создания. Запрос с тем же идентификатором и другими данными возвращает описанный конфликт.
-- **«Отчёт строится быстро».** Уточни вид отчёта, объём входных данных, параллельную нагрузку, начало и конец измерения и допустимый предел. До согласования предела укажи, какой выбор от него зависит.
+- **Approval:** an authorized actor approves an open request. Its state and history change together. An unauthorized actor receives a refusal and neither record changes.
+- **Lost response:** retrying an accepted request with the same identity and payload returns its existing identity, with one stored request and one creation event. Reusing the identity with different data produces the defined conflict.
+- **Fast report:** specify report type, input volume, concurrent load, measurement boundaries and target. If the target is unresolved, identify the choice depending on it.
 
-## Источники
+<a id="источники"></a>
+## Sources
 
-Таблица обобщает практики системного анализа и разработки с агентами. Источники поясняют отдельные критерии. Их применение зависит от задачи и действующих правил проекта.
+These sources support individual techniques; apply them within the task and project constraints.
 
-- Kiro описывает межтребовательную проверку противоречий, неоднозначностей, допущений и граничных случаев. [Analyze Requirements](https://kiro.dev/docs/specs/analyze-requirements/)
-- GitHub Spec Kit разделяет спецификацию поведения и техническое планирование, затем сверяет спецификацию, план и задачи. [Spec-Driven Development Quickstart](https://github.github.com/spec-kit/quickstart)
-- Anthropic описывает оценку результатов агентной работы по явным критериям и состоянию рабочей среды. [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
-- AWS разбирает семантическую эквивалентность ответа при повторном запросе и роль идентификатора запроса. [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
-- OWASP описывает проверку полномочий на уровне объекта. [Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/)
+- [Kiro: Analyze Requirements](https://kiro.dev/docs/specs/analyze-requirements/) — contradictions, ambiguity, assumptions and edge cases.
+- [GitHub Spec Kit: Quickstart](https://github.github.com/spec-kit/quickstart) — behavioral specification, technical planning and consistency.
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) — explicit criteria and workspace outcomes; this reference does not authorize an evaluation project.
+- [AWS: Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) — request identity and retry semantics.
+- [OWASP: Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) — object-level access decisions.

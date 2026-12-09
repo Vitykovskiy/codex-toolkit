@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex Web Verification"
-  short_description: "Проверяет работающий веб-сценарий и фиксирует наблюдаемые доказательства"
-  default_prompt: "Примени $codex-web-verification к проверке веб-сценария."
+  short_description: "Verify web scenarios with current browser evidence"
+  default_prompt: "Use $codex-web-verification to check the requested running scenario and report observed evidence against sourced expectations."
 policy:
   allow_implicit_invocation: true

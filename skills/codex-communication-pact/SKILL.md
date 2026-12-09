@@ -1,30 +1,26 @@
 ---
 name: codex-communication-pact
-description: Write concise messages and readable user-facing Markdown questions, reports and deliverables, with evidence and explicit uncertainty.
+description: "Prepare or revise a user-facing report, decision, question, or Markdown deliverable when its structure or clarity needs explicit attention."
 ---
 
 # Communication pact
 
 ## Audience and language
 
-Use the user's language for replies, questions and progress messages. Match the requested language and detail of user deliverables, documentation, code comments and external messages.
-
-Use concise English for internal assignments, agent messages, process notes, handoffs and internal report prose. A file intended for the user follows the user's language and requested detail, even when an internal role writes it. Keep source requirements and quotations in their original language. Preserve code, identifiers, paths, commands, errors, schema keys, enum values, numbers and units exactly. Do not produce bilingual copies of the same internal content.
+Apply the [core contract](../codex-orchestration-pact/references/core-contract.md); reuse it while current. Chat follows the user's language. Newly authored agent messages and artifact files, including user deliverables, documentation and code comments, use concise English unless the user explicitly requests another language. Preserve source quotations, original requirements, identifiers and product locales.
 
 ## User-facing Markdown
 
-Before authoring, reviewing or handing off a Markdown file for communication with the user, read and apply the [user-facing Markdown contract](references/communication-pact.md#пользовательские-markdown-файлы). It covers questions, blockers, progress updates, reports, decisions and final answers in direct, ordinary and strict workflows, regardless of author or path. A working artifact promoted to user communication meets the same contract.
+Make the requested document self-contained: outcome or decision first, necessary evidence, material limits and a next action only when needed. Use headings, lists or tables in proportion to its content. Check the actual file and links before handing it over; an already-required reviewer checks the delivered version. A short question needs no separate report or review role.
 
-Make the document self-contained, correctly formatted and proportionately structured, with sufficient evidence and one clear conclusion or requested decision. The subject author checks the actual file before returning its reference; required independent review includes that file. The dispatcher forwards ready references and process facts without reading or rewriting their content. Internal report schemas remain unchanged; their compact receipts are not a user-facing writing template.
+Read the [document guidance](references/communication-pact.md#пользовательские-markdown-файлы) for a substantial report, a document with several decisions, or a concrete formatting problem. Routine replies use the core contract without loading templates.
 
 ## Compression
 
-State the outcome first and each fact once. Use short grammatical sentences and stable technical terms. Omit praise, filler, repeated plans, tool narration and a retelling of the assignment. Do not invent abbreviations or use broken grammar to appear shorter.
+State each fact once. Preserve conditions, negation, ordering, uncertainty and evidence. Remove repeated plans, tool narration and procedural fields that do not help the reader decide.
 
-Preserve negation, conditions, ordering, evidence, uncertainty and material risks. Separate facts, requirements, inferences and unknowns. Expand wherever compression would obscure a decision or a safety boundary. Do not shorten a requested artifact by deleting required content.
+Ordinary delegation may return concise findings inline and let root synthesize them. Only explicit `dispatcher_only` uses [strict file handoff](references/communication-pact.md#строгая-файловая-передача).
 
-Subject results contain the outcome, useful evidence, verification status and a blocker or next action only when needed. Write the final answer for its intended reader as a self-contained result; do not rely on progress updates or carry internal working shorthand into it. Match the user's requested brevity without dropping material limitations. In dispatched workflows, keep those results in accessible owner artifacts; messages to root carry only process metadata and references under the [dispatcher invariant](../codex-orchestration-pact/SKILL.md#dispatcher-invariant). Role-specific receipt patterns live in the [report template](../codex-orchestration-pact/references/templates/report.md); read it when the report contract requires it, not before every message.
+## Result
 
-Report meaningful progress or a real blocker, not repeated waiting messages. Follow any higher-priority update requirements.
-
-Whenever root dispatches, communicate only process facts and links to role-owned deliverables or prepared questions. Root reads no subject artifact or report and does not rewrite a task, outcome or question. Forward user input verbatim or by exact source reference at every stage. A skipped check remains unrun, not passed.
+Return the requested message or document with enough context to act. Distinguish a proposed change from an executed change and an unrun check from a successful check.

@@ -1,28 +1,24 @@
-# Применение готовых средств
+# Existing design tools
 
-Пакт содержит адаптированную процедуру; внешние пакеты остаются дополнительными средствами. Их происхождение, версии и прочитанные разделы указаны в [источниках](sources.md). Выбирай средство для конкретного непроверенного критерия, учитывая действующие полномочия и правила проекта.
+Choose an available tool only for a specific unresolved criterion. [Sources](sources.md) records attribution and the versions used for adaptation; verify command syntax against the installed version before execution.
 
-## Подготовленное окружение
+## Availability and permission
 
-Проверь, какие навыки и исполняемые файлы уже доступны; уточни их фактические версии, цель проверки и побочные действия команды. Используй уже подготовленное средство, если его запуск разрешён задачей. Установку, обновление, загрузку бинарников, hooks, CI и подключение удалённого сервиса выполняй только при соответствующем поручении. Это относится и к оболочке, которая скачивает бинарник при первом запуске: наличие файла launcher не подтверждает готовность окружения.
+Establish the tool's availability, version, target, and side effects. A launcher that downloads binaries is not a prepared environment. Installation, updates, downloads, hooks, CI, or remote services require applicable authorization; use the [common verification rule](../../codex-orchestration-pact/references/core-contract.md) when its boundary is unresolved.
 
-Если нужного средства нет, продолжай независимое визуальное ревью и обозначь, какая дополнительная проверка не выполнена. Для обязательного критерия без доступного разрешённого средства сохрани `unable_to_verify`. Исходники пакта сами по себе ничего не устанавливают.
+If a tool is missing, continue independent visual review. Keep its uncovered criterion explicit, using `unable_to_verify` when required. The toolkit instructions install nothing.
 
-## Адаптеры
+## Adapters
 
-| Готовое средство | Как использовать в этой процедуре | Граница результата |
+| Existing tool | Use | Evidence boundary |
 |---|---|---|
-| Impeccable | Основные режимы и разделение визуального суждения/детектора уже адаптированы в [критериях](design-quality.md). Если среда отдельно подготовлена, встроенный `impeccable detect --json <target>` может дать дополнительные сигналы по целевому исходнику. Точный путь к бинарнику и поддерживаемую цель установи по локальной версии. | Разбирай конкретные правила и места срабатывания. Полный upstream `critique` управляет subagents, сохранением снимка и вопросами по своим условиям и исключениям; его вызов не является частью пакта. Детектор не подтверждает вид экрана и поведение. |
-| slop-detect | В подготовленной среде локальный `slop-detect <url>` проверяет доступную веб-страницу. При наличии принятого `DESIGN.md` используй поддерживаемый локальной версией `--design-md <path>` для учёта токенов. Сохрани версию определений и выбранный режим вместе с сигналами. | DOM-эвристики относятся к конкретной странице, состоянию и размеру. Баллы разных осей имеют разный смысл; они не устанавливают приёмку. Удалённый режим требует отдельно разрешённой передачи данных. |
-| Design Slop Cop | При уже принятом проектом окружении используй существующий сканер по его документации и разбери сработавшие правила. Это альтернативный источник сигналов; повтор того же наблюдения вторым сканером нужен только для конкретного спорного вывода. | Автор описывает ложные срабатывания. Балл не устанавливает качество и происхождение интерфейса. Скрипты и набор правил в toolkit не копируются. |
-| DESIGN.md | Прочитай существующий документ как источник принятых ролей, токенов и мотивов решений; проверь его актуальность и статус требования. При расхождении установи, какая сторона устарела. | Файл описывает систему. Его наличие не подтверждает соблюдение системы, а отсутствие не разрешает редизайн или создание обязательной документации. Формат upstream имеет статус alpha. |
+| Impeccable | Its purpose modes and visual/detector separation are already adapted in [criteria](design-quality.md). In a prepared environment, `impeccable detect --json <target>` can supply source-level signals; confirm local target support. | Inspect individual rules/locations. Full upstream `critique` adds its own orchestration and is not required here. Detection does not establish rendered appearance or behavior. |
+| slop-detect | Local `slop-detect <url>` can inspect the target page. Use `--design-md <path>` only if supported locally and an accepted design document exists. Record definition version and mode. | DOM heuristics apply to that page/state/size. Scores are not acceptance. Remote operation requires authorized data transfer. |
+| Design Slop Cop | Use a project-adopted scanner according to its documentation for a specific uncertainty. | False positives need interpretation. A second scanner is useful only for an unresolved criterion; scripts/rules are not copied into this toolkit. |
+| DESIGN.md | Read an existing document for accepted roles, tokens, and rationale; check currency and authority. | Presence does not prove compliance; absence does not authorize redesign or require a new file. The referenced upstream format is alpha. |
 
-Команды выше описывают локальный запуск уже подготовленных средств, а не процедуру установки. Перед выполнением проверь документацию фактической версии; закреплённые в карте источники фиксируют основу адаптации, но не управляют окружением потребителя.
+## Interpret evidence
 
-## Сопоставление доказательств
+Inspect the result against [visual criteria](design-quality.md#visual-review) first. For a material signal retain rule, location, observation, context, and disposition: defect, justified decision, or insufficient evidence. Compare numerical results only with matching versions, settings, states, and sizes.
 
-Сначала оцени изображение по задаче и [критериям](design-quality.md#визуальное-ревью), затем разбери автоматические сигналы. Для существенного сигнала запиши правило, область, наблюдение, контекст и решение: подтверждённая проблема, обоснованное решение либо недостаточно данных. Общий балл оставляй справочным; сравнивай числа только при одинаковых версии, настройках, состоянии и размере.
-
-Проверку работающего веб-сценария выполняй по [web-verification](../../codex-web-verification/SKILL.md). Детектор с собственным браузером не заменяет предусмотренное там средство и самостоятельное наблюдение reviewer. Для нативного приложения или макета Figma применяй доступное визуальное и структурное наблюдение; DOM-сканер не покрывает такую цель.
-
-Расширяй проверку только для конкретного оставшегося риска. Новые сканеры, тесты и проверочная инфраструктура регулируются [общим правилом toolkit](../../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means).
+Use [web verification](../../codex-web-verification/SKILL.md) only when runtime browser evidence is required; a detector's browser does not replace its authorized tool or an independent reviewer's observation. Native/Figma targets need suitable visual and structural evidence, not a DOM scanner. Expand checking only to resolve a remaining risk or required criterion.

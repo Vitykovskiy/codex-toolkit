@@ -1,5 +1,7 @@
 # Проверка эффективности Toolkit
 
+This is an optional, separately requested evaluation procedure. It is not a prerequisite for instruction edits or ordinary product work. Source refactoring does not authorize running this external benchmark or creating measurement infrastructure.
+
 Изменение инструкций становится кандидатом на улучшение. Подтверждение требует повторяемой задачи, проверки результата и сопоставимых полных попыток; число субагентов само по себе не является показателем качества.
 
 ## Отдельный стенд
@@ -25,7 +27,7 @@
 | `report.json` | Исходные значения, идентификаторы попытки и ревизий для сравнения |
 | `changes.patch` | Фактический результат работы для воспроизведения и независимой проверки |
 
-Отчёт стенда не заменяет шестиполевой отчёт Toolkit и не доказывает независимое одобрение агента. Публичные функциональные проверки не являются скрытым контролем; для независимой перепроверки используются исходный проверяющий код и сохранённый результат из отдельного чистого окружения.
+A benchmark report does not establish independent approval. Use the toolkit's canonical report only when the formal or strict acceptance contract requires it. Публичные функциональные проверки не являются скрытым контролем; для независимой перепроверки используются исходный проверяющий код и сохранённый результат из отдельного чистого окружения.
 
 ## Сравнение двух версий
 
@@ -55,6 +57,14 @@ python3 bench.py matrix --toolkit /path/to/codex-toolkit --toolkit-ref <SHA> --m
 
 Лимит означает доступные субагентские потоки без основного, а не обязательное число исполнителей. Фактический пик отдельно не измеряется. Сценарии и критерии сравниваются раздельно; ухудшение качества одной задачи не компенсируется успехом другой. Результат не является полной изолированной оценкой отдельного пакта.
 
-Токены только главной сессии не представляют суммарную стоимость с субагентами. Неполное покрытие остаётся неизвестным; API-цены, расход лимита подписки и сырые токены не подменяют друг друга. Используйте [метрику полного цикла](../skills/codex-orchestration-pact/SKILL.md#efficiency-per-accepted-task) с одинаковым уровнем приёмки в обоих вариантах. При отсутствии полного учёта токенов основная наблюдаемая мера — время вместе с долей успешных попыток и вмешательствами пользователя.
+Токены только главной сессии не представляют суммарную стоимость с субагентами. Неполное покрытие остаётся неизвестным; API-цены, расход лимита подписки и сырые токены не подменяют друг друга. Используйте [метрику полного цикла](#efficiency-per-accepted-task) с одинаковым уровнем приёмки в обоих вариантах. При отсутствии полного учёта токенов основная наблюдаемая мера — время вместе с долей успешных попыток и вмешательствами пользователя.
 
 Даже несколько сценариев не покрывают все маршруты и аудит инструкций. Небольшая серия не доказывает универсальное преимущество; при смешанном результате сохраните статус «эффект не подтверждён» и конкретные регрессии. Запуск стенда — отдельная разрешённая работа при изменении Toolkit, без обязательного повторения на каждой продуктовой правке.
+
+## Efficiency per accepted task
+
+Compare equivalent task cohorts with the same scenarios, inputs, environment and acceptance criteria. Include observable work across intake, coordination, implementation, review, repairs and recovery, including failed or abandoned attempts. Divide the whole cohort's observed token total by the number of independently accepted tasks and show the accepted fraction of attempts; zero accepted tasks has no finite accepted-task cost.
+
+Keep raw tokens, subscription-allowance observations, user interventions, human time, elapsed time and repair rounds separate. API prices do not establish subscription cost, and equal tokens do not establish equal quota consumption. Mark incomplete usage coverage unknown; avoid counting reasoning twice when it is included in output.
+
+Use existing native records and the evaluator's existing artifacts. This methodology does not add mandatory fields, logs, meters, benchmarks or telemetry to ordinary workflows. Preserve required acceptance and relevant checks; reduce only work that cannot change the decision. The user controls when and how evaluation is performed.

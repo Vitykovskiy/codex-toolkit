@@ -1,30 +1,35 @@
 ---
 name: codex-security-review
-description: Применяйте по явному запросу проверки безопасности или при изменении границы доверия, чтобы выявить достижимые риски с доказательствами; не подходит для полного аудита после изолированной правки оформления.
+description: "Review security on explicit request or when a change affects authorization, untrusted input, sessions, secrets, files, outbound requests, or data isolation."
 ---
 
-# Проверка безопасности
+# Security review
 
-## Когда применять
+Apply the [core contract](../codex-orchestration-pact/references/core-contract.md). Scope the review to the requested or changed trust boundary.
 
-Применяйте при явном запросе безопасности либо при значимой границе доверия: пользовательском вводе, разрешениях, сессии, внешнем запросе, загрузке файла, секрете или доступе к данным. Изолированное изменение оформления интерфейса не запускает общий аудит. Если меняется реальная граница доверия, не скрывайте её под видом оформления: проверьте относящийся путь в разрешённой области.
+<a id="когда-применять"></a>
+<a id="входы"></a>
+## Inputs
 
-## Входы
+Identify the protected resource, actor, input, trust boundary, server-side access decision and available controls. Use the verified version of a standard such as OWASP ASVS; cite a requirement ID only after reading that requirement.
 
-Установите область, поток данных, защищаемый ресурс, предполагаемого субъекта и существующие механизмы контроля. Определите границы доверия и серверные точки, где принимается решение о доступе. Обнаружьте доступные локальные средства анализа и их конфигурацию. При необходимости сопоставления с OWASP ASVS используйте доступную проверенную версию; номер требования указывайте только после чтения самого требования.
+<a id="действия"></a>
+## Procedure
 
-Если область, поток, механизм контроля или нужное средство недоступны, выполните ручной анализ доступных источников и явно обозначьте непроверенный путь. Проверку, зависящую от отсутствующего средства, верните как `unable_to_verify` с причиной; отсутствие запуска не означает отсутствия проблем. Не получайте внешние секреты и не включайте секретные значения в заметки или доказательства.
+1. Trace the relevant server-side authorization and data path. Select applicable checks for validation, output encoding, sessions/CSRF, tenant isolation, secrets, uploads, outbound URLs and dependencies.
+2. Establish reachability, prerequisites and impact for each finding. Keep unsupported risks separate from confirmed defects.
+3. Use permitted local analysis and redact sensitive evidence. Active testing of external systems, access changes and fixes require applicable authorization; a review alone does not grant it.
+4. If a source or tool is unavailable, finish independent analysis and name the unresolved path and affected conclusion.
 
-## Действия
+## Conditional references
 
-Проследите серверную авторизацию и поток данных для затронутого пути. Условно проверяйте только относящиеся пункты: валидацию входа, кодирование вывода, сессию, CSRF, изоляцию пользователей и организаций, секреты, загрузки, внешние URL и зависимости. Для каждого пункта укажите, почему он относится к пути или почему не применим.
+| Condition | Read |
+|---|---|
+| Assessing a trust boundary or preparing a finding | [Security checklist](references/security-checklist.md) |
+| A separate correction is authorized | [Development pact](../codex-development-pact/SKILL.md) |
 
-Отделяйте подтверждённую достижимую проблему от гипотетического риска. Локальные анализаторы запускайте только в разрешённом контексте. Не выполняйте активные проверки чужих систем, не меняйте доступ и не исправляйте код, если это не разрешено отдельной задачей. Формат замечания и границы доказательства находятся в [чек-листе безопасности](references/security-checklist.md).
+<a id="результат"></a>
+<a id="проверка"></a>
+## Result and acceptance
 
-## Результат
-
-Верните ранжированные подтверждённые замечания и отдельный список непроверенных вопросов. Отсутствие замечаний относится только к обследованной области, а не ко всему приложению. Каждое замечание содержит доказательство достижимости без секретных данных.
-
-## Проверка
-
-Подтвердите вывод расположением, инвариантом, предусловием, достижимым сценарием и наблюдаемым влиянием. Укажите минимальную меру и способ проверить исправление, не выдавая рекомендацию за выполненное исправление.
+Return ranked confirmed findings and material unverified questions. Each finding identifies location, violated invariant, prerequisites, reachable scenario, impact, redacted evidence, minimal mitigation and a way to verify it. A clean review applies only to the examined scope. A required unavailable check remains `unable_to_verify`; a recommendation is not an executed fix.

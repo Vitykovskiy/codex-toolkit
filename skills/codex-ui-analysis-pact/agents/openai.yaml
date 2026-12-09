@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex UI Analysis Pact"
-  short_description: "Документирует наблюдаемое поведение и разрывы UI"
-  default_prompt: "$codex-ui-analysis-pact"
+  short_description: "Describe sourced UI behavior and requirement gaps"
+  default_prompt: "Use $codex-ui-analysis-pact to describe the requested interface behavior, sources, gaps, and unknowns."
 policy:
   allow_implicit_invocation: true

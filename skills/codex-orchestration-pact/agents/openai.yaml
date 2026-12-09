@@ -1,6 +1,6 @@
 interface:
   display_name: "Codex Orchestration Pact"
-  short_description: "Координация доказательных назначений"
-  default_prompt: "Примени $codex-orchestration-pact для соразмерной координации и независимой приёмки; длительный dispatcher_only веди через codex-long-orchestration."
+  short_description: "Minimal coordination and independent acceptance"
+  default_prompt: "Use $codex-orchestration-pact for actual coordination; keep ready work direct and use strict dispatch only when explicitly requested."
 policy:
   allow_implicit_invocation: true

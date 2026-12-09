@@ -1,30 +1,30 @@
 ---
 name: codex-documentation-pact
-description: "Применяй при изменении документации и долговременных инструкций, включая агентские инструкции, профили, описания инструментов и маршрутизацию: проверяй актуальность, условия применения и согласованность изменённой области; не применяй для правки продуктового кода без таких изменений."
+description: "Create, update, review, or restructure documentation and durable instructions, including agent profiles, tool descriptions, and routing rules."
 ---
 
-# Пакт документации
+# Documentation pact
 
-## Процедура
+Apply the [core contract](../codex-orchestration-pact/references/core-contract.md); reuse sources already read and still current.
 
-**Когда:** создаётся, изменяется, проверяется или реструктурируется документация, инструкция либо долговременная запись решения.
+<a id="процедура"></a>
+## Procedure
 
-**Входы:** цель текста, исходные требования пользователя, применимые нормы проекта, изменяемые факты, их первичные источники и существующие ссылки. Перед зависимой правкой прочитай их по [Project requirements](../codex-orchestration-pact/SKILL.md#project-requirements), включая правила затронутых каталогов; простую локальную правку владелец изучает сам. Если факт, источник или ссылка недоступны, обозначь это как неизвестность вместо утверждения.
+1. Establish the requested document or fragment, its audience and purpose. Separate current behavior, target requirements, accepted decisions and historical records.
+2. Verify changed factual claims against their primary sources. Keep one owner for each detailed rule and link to it; retain material reasons, limits and uncertainties.
+3. Write the current contract clearly. Preserve a correct `description` unless the purpose, scope or skill trigger changes.
+4. Check the actual text, affected links and consistency with the request. A local edit checks its dependencies; an explicit whole-set refactor covers the requested set. Use an independent reviewer only where already required.
 
-**Действия:**
+## Conditional references
 
-1. Установи назначение текста и область работы: локальный фрагмент либо весь заданный набор документов. Запрос привести существующую документацию к требованиям выполняй по [процедуре рефакторинга](references/documentation-pact.md#рефакторинг-существующей-документации). Раздели текущий факт реализации, требование к будущему состоянию, решение и историческую запись.
-2. Описывай действующее назначение, контракт и необходимые причины решений по [правилам актуального текста](references/documentation-pact.md#что-фиксирует-текст). Подробное правило держи в одном основном источнике и ссылайся на него. Долговременные правила продукта отделяй от отчётов итераций; AGENTS сохраняй короткой навигацией и инвариантами.
-3. Для каждого добавленного или изменённого факта прочитай источник; проверь относящиеся зависимости и ссылки.
-4. Сверь `description` с [назначением документа](references/documentation-pact.md#description-и-назначение); корректное описание сохраняй при неизменном назначении и области.
-5. Сверь diff и охват работы с целью по [критериям проверки](references/documentation-pact.md#проверка). Выполненные проверки и непроверенные критерии укажи в отчёте раздельно.
+| Condition | Read |
+|---|---|
+| Confusion between current behavior and change history | [Current text](references/documentation-pact.md#что-фиксирует-текст) |
+| Changing a document purpose or skill trigger | [Descriptions](references/documentation-pact.md#description-и-назначение) |
+| Refactoring a whole document set | [Refactoring](references/documentation-pact.md#рефакторинг-существующей-документации) |
+| Editing agent instructions, profiles, tools or routing | [Scoped instruction audit](references/documentation-pact.md#аудит-агентских-инструкций) |
+| A substantial user deliverable or formatting problem | [Communication guidance](../codex-communication-pact/SKILL.md#user-facing-markdown) |
 
-При изменении агентских инструкций, профилей, описаний инструментов или маршрутизации автор и уже необходимый reviewer применяют [аудит инструкций](references/documentation-pact.md#аудит-агентских-инструкций) к изменённой области и связанным правилам. Это часть текущей работы, без отдельного вызова навыка пользователем или дополнительной роли.
+## Result and acceptance
 
-При явном исключении проверок пользователем зафиксируй их невыполнение; редактирование документа само по себе не требует запуска отдельного проверяющего агента.
-
-**Результат:** самостоятельный актуальный текст с источниками проверяемых утверждений и явно указанными границами знания. Подготовка правил, ТЗ или условий готовности заканчивается запрошенным текстом. Создание линтера, оценщика, генератора, валидатора, измерителя или автоматического применения правил требует отдельного прямого поручения пользователя на этот инструмент. Агентская цель, план или оценка будущей полезности такого разрешения не создают.
-
-**Проверка:** назначение и `description` согласованы; текущий текст самодостаточен, действующие контракты и границы знания сохранены; факты и зависимости проверены в требуемой области, ссылки разрешаются, а целевое состояние не выдано за текущую реализацию. При рефакторинге набора проверен полный заявленный охват.
-
-Для подробных критериев актуальности, источников и истории читай [reference](references/documentation-pact.md), когда они относятся к документу.
+Deliver the requested text, with supported claims, working references and explicit material gaps. A proposed rule is not an implemented capability. Authoring instructions ends with those instructions; creating enforcement, evaluation or process automation remains a separate deliverable under the core contract.

@@ -1,32 +1,32 @@
-# Разбор признаков нейрослопа
+# Contextual anti-slop review
 
-Используй при прямом запросе убрать нейрослоп или при заметной шаблонности результата. Признаки помогают найти необоснованные решения; качество оценивай по [положительным критериям](design-quality.md#критерии-результата). Происхождение методов и справочников — в [источниках](sources.md).
+Use for an explicit anti-slop request or unexplained template repetition. These signals identify decisions to investigate; acceptance uses [positive criteria](design-quality.md#result-criteria). See [sources](sources.md) for attribution.
 
-## Две проверки контекста
+## Context checks
 
-Из Anti AI Slop адаптированы две проверки:
+Adapted from Anti AI Slop:
 
-- **Назначение:** объясни, какую задачу продукта решает приём. Основанием служат реальные содержание, сценарий или принятая идентичность.
-- **Повторение:** сопоставь похожие области. Одинаковое решение обоснованно для одинаковых ролей; повтор на несвязанных поверхностях требует проверки смысла.
+- **Purpose:** identify the product task, real content, scenario, or accepted identity served by the technique.
+- **Repetition:** compare related surfaces. Equivalent roles can share a treatment; unrelated roles need a reason for identical structure.
 
-При наличии основания сохрани решение. При подтверждённом ущербе предложи локальное исправление. При нехватке основания обозначь вопрос дизайна или предложение, сохранив отличие от дефекта. Совокупность сигналов полезнее отдельного совпадения, но и она не устанавливает автора интерфейса.
+Preserve a justified decision. Propose a correction for a confirmed consequence. Missing rationale is a design question, not proof of a defect or AI authorship.
 
-## Признак и действие
+## Signals and responses
 
-| Наблюдение | Что установить | Достаточное направление исправления |
+| Observation | Investigate | Sufficient response |
 |---|---|---|
-| Каждая секция повторяет заголовок, надпись и одинаковую сетку карточек | Соответствует ли структура отношениям данных; добавляет ли каждый уровень смысл | Выразить сравнение таблицей, процесс последовательностью, связанные сведения одной группой — по содержанию |
-| Одновременно конкурируют крупный заголовок, свечение, градиент и множество акцентов | Находится ли главное действие; какие акценты имеют роль | Установить приоритет и согласовать акценты с ним |
-| Вложенные поверхности, капсулы и одинаковые тени заполняют экран | Какие границы действительно разделяют задачи или состояния | Сохранить смысловые контейнеры, уточнить группировку и интервалы |
-| Общие лозунги и подписи подходят любому продукту | Понятны ли предмет, действие, ограничение и результат | Заменить неопределённость конкретным описанием из доступных материалов |
-| Показатели, отзывы и логотипы создают впечатление доказательств | Известен ли источник и разрешён ли демонстрационный режим | Использовать подтверждённые сведения либо явно обозначенный пример; недоступный факт оставить неизвестным |
-| Форма, таблица или панель красивы только с идеальными данными | Читаются ли единицы, категории, ошибки, пустота и длинные значения | Проверить предусмотренные состояния и согласовать плотность с рабочей задачей |
-| Анимация, иконки или изображения повторяются без связи с содержанием | Объясняют ли они предмет, состояние или переход | Подобрать содержательный ресурс или упростить представление |
+| Every section repeats title, caption, card grid | Whether structure reflects data relationships and each level adds meaning | Use a table for comparison, steps for a process, or a coherent group when the content warrants it |
+| Headline, glow, gradient, and accents compete | Whether the primary action and each accent's role are clear | Establish priority and align emphasis |
+| Nested panels, pills, and shadows fill the surface | Which boundaries separate tasks or states | Keep meaningful containers and refine grouping/spacing |
+| Generic slogans fit any product | Whether subject, action, constraints, and outcome are concrete | Use specific information from available sources |
+| Metrics, testimonials, or logos imply proof | Provenance and permitted demonstration mode | Use verified material or an explicitly authorized example |
+| A form/table works only with ideal data | Units, categories, errors, empty/long values | Cover required states at suitable density |
+| Motion, icons, or imagery lack a content role | Whether they explain subject, state, or transition | Use relevant assets or simplify |
 
-Пункты адаптируют методы Impeccable и предметные разделы Anti AI Slop. Signs of AI Design и каталоги детекторов служат дополнительными справочниками при разборе спорного сигнала; их меняющиеся эвристики не заменяют критерии проекта.
+The table adapts Impeccable and Anti AI Slop. Signs of AI Design and detector catalogs are optional references for disputed signals; their heuristics do not override project criteria.
 
-## Пример разбора
+## Example
 
-В интерфейсе сравнения тарифов признаки «три карточки» и «Inter» не устанавливают дефект. Если важные различия находятся в разных местах и их трудно сопоставить, находка относится к структуре сравнения: выровнять свойства и выделить различия. Если действующая дизайн-система задаёт Inter, смена гарнитуры ради балла детектора не устраняет эту проблему.
+Three pricing cards and the Inter font do not establish a defect. If corresponding features are hard to compare, align the features and expose meaningful differences. Replacing a project-approved font to improve a detector score would not address that consequence.
 
-Для каждого исправления укажи наблюдение и ожидаемый эффект, затем проверь изменённую область. Сохранённое обоснованное решение можно отразить узким исключением в уже используемом инструменте, если изменение его настроек входит в поручение.
+Record the observation and intended effect, then inspect the changed area. A narrow detector exception is appropriate only when its configuration change is authorized and the design decision is justified.

@@ -1,6 +1,7 @@
-# Предметное состояние; единственный писатель — назначенный quality_owner.
-# Все пути ниже относительны task_root; отдельный файл бюджета не требуется.
-# Пример не подтверждает существование файлов или начало реальной кампании.
+# Optional expanded subject state for a sustained or multi-owner campaign.
+# Ordinary campaigns use one existing compact state document.
+# One designated quality_owner writes this state; paths are relative to task_root.
+# Placeholder paths do not prove that artifacts exist or a campaign has started.
 version: 1
 campaign_id: example-campaign
 iteration: 0
@@ -12,4 +13,4 @@ decisions_path: quality/decisions.md
 evidence_path: quality/evidence
 expected: null
 unresolved_questions: []
-next_step: "Наблюдать разрешённый сценарий и установить источники критериев."
+next_step: "Observe the authorized scenario and establish current criterion sources."

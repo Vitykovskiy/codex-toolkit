@@ -1,40 +1,35 @@
 ---
-name: codex-product-quality
-description: "Применяй для кампании шлифовки приложения, согласованности интерфейса или самостоятельного выбора следующих малых партий улучшений; разовая проверка известного сценария и локальная опечатка не запускают кампанию."
+name: "codex-product-quality"
+description: "Run an explicitly requested product-quality campaign or authorized selection of subsequent improvement batches. Generic optimization and a known local fix use their task-specific workflow."
 ---
 
-# Кампания продуктового качества
+# Product-quality campaign
 
-## Когда и с чем применять
+## Entry and inputs
 
-Эта процедура применяется только к прямо порученной кампании продуктового качества или прямо разрешённому самостоятельному выбору следующих партий. Слова «оптимизация», «улучшение» и «итерация» в готовом ТЗ сами по себе кампанию не запускают. Кампания не даёт отдельного разрешения создавать инфраструктуру наблюдения или измерения. Новая служебная проза назначений, состояния и отчётов пишется кратко по-английски; исходные пользовательские требования и машинные значения сохраняются.
+Activate for an explicit campaign request or permission to select subsequent batches, including ordinary natural-language requests. Establish the original goal, scope, `observe_only` or `improve`, sourced acceptance criteria, available product/design evidence, existing state, and any explicit limits. Apply the [core contract](../codex-orchestration-pact/references/core-contract.md); reuse it and requirements when already current.
 
-Кампания всегда включает [базовую оркестрацию](../codex-orchestration-pact/SKILL.md). [Long-orchestration](../codex-long-orchestration/SKILL.md) и `dispatcher_only` применяются только по прямому strict-запросу или при продолжении уже активной строгой кампании. Обязательные предметные зависимости — [UI-analysis](../codex-ui-analysis-pact/SKILL.md) и [web-verification](../codex-web-verification/SKILL.md); документирование использует транзитивную зависимость UI-analysis от documentation. Читай необходимые локальные источники, не подменяй отсутствующий импорт глобальным одноимённым навыком.
+An open campaign defaults to **one bounded batch and a checkpoint**. Continue multiple batches when already authorized. A ready specification, file count, or the word "improve" does not require a campaign or strict dispatch.
 
-## Входы
+## Ordinary flow
 
-Для партии визуального качества или устранения нейрослопа применяй [design-pact](../codex-design-pact/SKILL.md) в разрешённом режиме. Он задаёт общие критерии автора и reviewer; классификация находок и единый реестр остаются у текущей кампании.
+1. Observe enough of the authorized surface to identify consequential gaps. Keep `expected` and its current source separate from `observed` and evidence. A stale design is not authority to remove a confirmed feature; unknown preferences remain proposals.
+2. Select one coherent batch with scope, criteria, affected states/sizes, and verification evidence. Preserve related blockers. `observe_only` produces analysis; `improve` permits changes within the granted scope.
+3. Execute directly or delegate only useful independent work under the [ordinary route](../codex-orchestration-pact/SKILL.md#portable-route-table). Root may read subject files and results. One designated state owner writes the existing compact campaign document; no separate quality-owner agent or registry set is required for a small campaign.
+4. Verify applicable criteria. Every completed improvement batch needs one independent acceptance; for observation-only work follow the task/project acceptance criteria. The author/state owner cannot independently approve their own work. One sufficient acceptance covers its criteria. Recheck only results affected by new inputs or corrections.
+5. Update that document with goal, permission, batch, findings/decisions, evidence, done/remaining work, limitations, and next step. Distinguish accepted batch, completed implementation, and unfinished campaign.
 
-Получи дословную цель, применимые требования проекта по [Project requirements](../codex-orchestration-pact/SKILL.md#project-requirements), разрешение `observe_only` или `improve`, охват, ограничения, критерии, charter/preferences, доступное приложение, источник дизайна с проверенной актуальностью и прошлую контрольную точку. Учти явно заданные ограничения длительности или ресурсов, если они есть; отдельный бюджет не является обязательным входом или вопросом пользователю. [Шаблоны charter](references/templates/charter.md) и [preferences](references/templates/preferences.md) заполняются по проектным источникам, а не по универсальному вкусу.
+## Load when needed
 
-## Действия и полномочия
+| Condition | Reference or procedure |
+|---|---|
+| Selecting a batch, resolving evidence, or resuming state | [Quality loop](references/quality-loop.md), relevant section |
+| Recording findings | [Finding schema](references/finding-schema.md); use the existing record |
+| Describing behavior / editing web behavior / browser acceptance | [UI analysis](../codex-ui-analysis-pact/SKILL.md) / [Web implementation](../codex-web-implementation/SKILL.md) / [Web verification](../codex-web-verification/SKILL.md), respectively |
+| Assessing visual quality | Applicable [design criteria](../codex-design-pact/references/design-quality.md#result-criteria) |
+| Sustained or multi-owner campaign needs separate records | [Expanded state](references/quality-loop.md#expanded-state) and its templates |
+| Explicit strict request or resumed `dispatcher_only` campaign | [Strict mode](references/quality-loop.md#strict-mode); only this route loads long orchestration |
 
-1. В строгой кампании сохраняй `dispatcher_only`: root организует процесс и запускает роли по принятому маршруту. В обычной кампании используй минимальный маршрут базовой оркестрации. При диспетчеризации в обоих режимах действует [обязательный инвариант](../codex-orchestration-pact/SKILL.md#dispatcher-invariant): root передаёт дословный исходный текст или точную ссылку, роль, базовую инструкцию и IDs; не читает предметные файлы, назначения, отчёты, фрагменты или пересказы. Самостоятельную формулировку задачи, состав партии и её изменение выполняет предметный владелец и фиксирует в своих артефактах. Пересказ диспетчером запускает накопление искажений; правило сохраняется на каждом этапе.
-2. Один сменяемый `quality_owner` выполняет одну фазу либо небольшую итерацию: выбирает достаточное наблюдение, проверяет источники и применимые нормы проекта, ведёт инвентаризацию и [findings](references/finding-schema.md), формулирует ожидаемый результат и следующую партию. Повторный scout для уже актуальных норм не требуется. Он не реализует приложение, не запускает подагентов и не выдаёт независимое одобрение собственной работы.
-3. Используй цикл из [справочника](references/quality-loop.md): наблюдение → инвентаризация → проверка причин/неизвестностей → малая партия с критериями → техническое решение и подготовка назначений при необходимости → исполнение → независимая проверка, когда она требуется критериями → межчастевая приёмка при необходимости → новое наблюдение и сохранение состояния. Пропускай ненужные этапы без запуска ролей ради перечня.
-4. `observe_only` разрешает наблюдение и назначенные артефакты анализа, сохраняя исходники. `improve` допускает исполнителями принятую партию в пределах разрешений. Готовые назначения используются сразу; при существенном техническом выборе их может подготовить architect. Недостающий граф независимых назначений и владение записью готовит decomposer по [Parallel execution](../codex-orchestration-pact/references/parallel-execution.md); готовый граф не требует повторного планирования. Параллельность действует внутри разрешённой партии и не расширяет кампанию. Предметный владелец возвращает разрешённые дескрипторы ролей, IDs, ссылок, зависимостей и ресурсов; root запускает готовые назначения без чтения файлов. Следующий субагент сам находит исходную задачу и отчёты зависимостей, формулирует и фиксирует свою рабочую задачу. Новая функция, удаление функции, публичный API, бизнес-смысл, необратимость или существенный риск требуют соответствующего разрешения пользователя.
-5. До реализации закрепи `expected`, его источник, состояния/размеры, допустимые изменения и доказательство результата. Текущая реализация, тест и снимок — наблюдения, не автоматический эталон; неизвестное предпочтение — предложение, не воля пользователя. Связанный blocker сохраняется при лимите партии.
-6. Только в строгой кампании каждый экземпляр роли атомарно пишет собственный [канонический шестиполевой отчёт](../codex-orchestration-pact/references/templates/report.md) по назначенному `artifact_path`; root получает [envelope](../codex-long-orchestration/references/templates/envelope.md) с подготовленными разрешёнными переходами и ведёт их очередь. В обычной диспетчеризуемой кампании роль сохраняет необходимые преемникам материалы в доступных артефактах и возвращает root только процессные поля и ссылки, а quality_owner сохраняет в существующем месте актуальную цель, сделанное, остаток, ограничения и следующий шаг. Общий реестр и [состояние качества](references/templates/quality-state.yaml) пишет один назначенный quality_owner; процессное состояние strict-кампании пишет только root. Завершённая зависимость открывает свои следующие назначения без ожидания остальных веток.
-7. В обоих режимах соблюдай явно заданные пользовательские ограничения и фактическую ёмкость клиента; не вводи бюджет или его согласование при отсутствии такого требования. Строгая кампания сохраняет известные лимиты по [контракту long-orchestration](../codex-long-orchestration/references/dispatcher-mode.md), обычная — в существующем контексте. Без заданной длительности стандарт toolkit — одна принятая партия и checkpoint, а не обещание совершенства. При нескольких разрешённых партиях quality_owner выбирает следующую самостоятельно. Достижение заданного лимита сохраняет достигнутое, неизвестное и следующий предметный шаг; непроверенное не получает `approved`.
+## Completion or blockage
 
-Новые тесты, сценарии, наблюдатели и иные проверочные средства подчиняются общему [правилу](../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means).
-
-Применяй [Progress and efficiency](../codex-orchestration-pact/SKILL.md#progress-and-efficiency) в обоих режимах: показывай примерный процент выполнения согласованного объёма, отслеживай избыточные проверки и смещение к обслуживанию процесса, возвращай коррекцию текущему владельцу. Для открытой кампании оценка относится к разрешённой партии и checkpoint; явно обозначай эту область, сохраняя различие между приёмкой партии и завершением кампании.
-
-## Результат и проверка
-
-В строгой кампании верни файловые наблюдения, критерии с происхождением, ограниченную партию либо доказанный блокер, актуальное состояние и один следующий предметный шаг. В обычной кампании верни краткий результат и сохрани актуальные цель, сделанное, остаток, ограничения и следующий шаг в существующем состоянии. Независимый reviewer проверяет результат по критериям, когда это требуется; мнение владельца и завершение исполнителя не равны приёмке. Одна достаточная независимая приёмка покрывает заданные критерии; integration_reviewer заменяет обычного reviewer для названного межчастевого или защитного критерия. Дополнительная приёмка требуется только для конкретного критерия, ещё не покрытого предыдущей. Сохраняй отпечатки существенных входов/выходов и ссылки на прошлые итерации; изменение связанного входа требует оценки влияния и перепроверки по базовой оркестрации.
-
-## При недоступности
-
-Укажи конкретный отсутствующий источник, зависимость, браузер, данные, разрешение или роль и затронутый критерий. Браузерная проверка без браузера — `unable_to_verify`, её `result: null`; статический анализ и mock не заменяют наблюдение приложения или серверную интеграцию. Продолжай разрешённую независимую работу; вопрос или пересмотр передай по предусмотренному маршруту. В строгой кампании при остановке сохраняй checkpoint по [continuity](../codex-long-orchestration/references/continuity.md); в обычной — кратко обнови существующее состояние цели, сделанного, остатка, ограничений и следующего шага. Неполноту не выдавай за завершение кампании.
+Return the batch outcome, evidence, remaining criteria, and next step. Name the exact missing source, tool, data, or permission. Unavailable browser evidence stays `unable_to_verify` with `result: null`; source review or mocks do not establish runtime/server integration. Continue independent authorized work and preserve state when a limit, decision, or blocker stops the dependent part.

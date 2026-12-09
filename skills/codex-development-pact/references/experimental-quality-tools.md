@@ -1,48 +1,57 @@
-# Эксперимент: Crapper, Dryer и Mutator
+# Crapper, Dryer and Mutator experiment
 
-Используй эту процедуру по прямому запросу на инструменты или при явном включении эксперимента в правилах проекта. Владелец изменения выбирает один небольшой модуль либо файл и вопрос, который нужно проверить; reviewer оценивает результаты в рамках своей уже назначенной приёмки. Сохраняй разрешённый режим и write-set. Обычная правка кода сама по себе эксперимент не включает.
+Use only for an explicit tool experiment or an explicit project rule enabling it. Choose one small module/file and a question. Keep the current authorized scope; an already-required reviewer assesses the results. Routine coding does not activate this procedure.
 
-## Назначение
+- [Purpose](#назначение)
+- [Preparation](#подготовка)
+- [First run](#команды-первого-прогона)
+- [Completion](#завершение-и-отключение)
+- [Pinned sources](#источники)
 
-| Инструмент | Наблюдение | Следующее решение |
+<a id="назначение"></a>
+## Purpose
+
+| Tool | Observation | Decision |
 |---|---|---|
-| Crapper | Сложность функции, покрытие и `CRAP = CC² × (1 − coverage)³ + CC` | Найди причину риска: ветвление, непроверенное поведение или оба фактора. |
-| Dryer | Пары структурно похожих фрагментов | Установи, выражают ли они одно правило с одной причиной изменения. |
-| Mutator | Реакция тестов на временные изменения операций в коде | Разбери выполненные, выжившие и непокрытые мутации. |
+| Crapper | Complexity, coverage and `CRAP = CC² × (1 − coverage)³ + CC` | Identify branching, unchecked behavior or both. |
+| Dryer | Structurally similar fragment pairs | Establish a shared domain rule and reason to change. |
+| Mutator | Test response to temporary code mutations | Inspect executed, surviving and uncovered mutations. |
 
-Инструменты дают измерения и отчёты. Постоянное изменение структуры выполняет разработчик в разрешённой области по [стандарту читаемости](development-pact.md#человекочитаемый-код). Дробление функции и объединение похожего кода требуют предметного основания; числовой порог сам по себе такого основания не создаёт.
+Metrics alone do not justify splitting a function or merging responsibilities. Any permanent change follows the [code criteria](development-pact.md#человекочитаемый-код).
 
-## Подготовка
+<a id="подготовка"></a>
+## Preparation
 
-1. Установи поддерживаемый язык, конкретные существующие пути, команды тестов и способ получения покрытия из проекта. На проверенных версиях все три инструмента поддерживают Clojure, Java, Go, TypeScript, Rust и Python. Crapper и Mutator также принимают JavaScript; у Dryer расширения `.js`, `.jsx`, `.mjs`, `.cjs` отсутствуют. Markdown, YAML и TOML toolkit не образуют подходящий тестовый проект для этих инструментов.
-2. Используй уже подготовленные инструменты либо действующее разрешение на их установку. Проверенные версии требуют Python 3.11+, `tree-sitter` и `tree-sitter-language-pack`. Upstream launcher при первом запуске, включая `--help`, создаёт собственную `.venv` и устанавливает зависимости. Для Mutator нужен также Crapper: установленный в его Python-среде либо соседний checkout `../crapper`. Изменение этой инструкции не устанавливает инструменты в потребителей.
-3. Подготовь грамматики tree-sitter для выбранного языка. Crapper и Dryer вызывают `download([language])` перед получением парсера; Mutator использует Crapper. Даже подготовленный executable при анализе, включая `--no-coverage` или `--scan`, может потребовать сетевую загрузку отсутствующей грамматики и запись кеша. Используй уже доступные парсеры либо действующее разрешение на загрузку и место кеша; при недоступности зафиксируй причину и оставь зависимый прогон невыполненным.
-4. Зафиксируй ревизии инструментов и проекта в существующем отчёте. Проверенные исходные ревизии приведены в [источниках](#источники); при другой версии сверь её CLI и побочные эффекты. Для первого прогона выбери отдельную рабочую копию без чужих незакоммиченных изменений и параллельных писателей.
-5. До мутаций проверь обычные тесты без изменений и пригодность тестовой среды. Тесты должны читать код из текущей рабочей копии; абсолютные пути к исходному проекту, установленный вместо локального пакет или старый build могут обойти мутант. Для `--test-command` проверь доступность executable из worker: каталоги `.venv` и `venv` туда не переносятся, поэтому относительный `.venv/bin/python` там отсутствует. Можно использовать абсолютный путь к интерпретатору, сохранив загрузку исходников относительно worker. Устрани такую неоднозначность до прогона. Внешние записи и общие ресурсы тестов должны входить в уже разрешённую область.
+1. Identify actual source paths, language, test command and coverage workflow. At the pinned revisions, all three support Clojure, Java, Go, TypeScript, Rust and Python. Crapper and Mutator also accept JavaScript; Dryer omits `.js`, `.jsx`, `.mjs` and `.cjs`. This toolkit's Markdown, YAML and TOML are not a suitable test project.
+2. Use prepared tools or applicable installation authority. The pinned versions require Python 3.11+, `tree-sitter` and `tree-sitter-language-pack`. A launcher first run, including `--help`, creates its `.venv` and installs dependencies. Mutator also needs Crapper in its environment or an adjacent `../crapper` checkout.
+3. Confirm prepared tree-sitter grammars. Crapper and Dryer call `download([language])`; Mutator uses Crapper. Even `--no-coverage` or `--scan` can need network access and cache writes. Use available parsers or applicable download/cache permission; otherwise leave the dependent run unperformed.
+4. Record tool and project revisions in the existing result. For a different version, inspect its CLI and side effects. Use a separate working copy without unrelated uncommitted changes or concurrent writers.
+5. Before mutation, establish a passing baseline and a test command that reads worker-local source. An installed package, stale build or absolute source path can bypass the mutation. Workers omit `.venv` and `venv`: use an available interpreter, such as its absolute path, while keeping source imports relative to the worker. Include external test writes and shared resources within authorized scope.
 
-Начинай с явных существующих путей. У всех трёх `--changed` выбирает изменения из `git status`, включая untracked, а не diff закоммиченного PR с его базой. У Dryer этот режим сравнивает только выбранные изменённые файлы между собой. Для сравнения с соседним кодом укажи оба пути. Несуществующий позиционный аргумент трактуется как текстовый фильтр и может дать пустую выборку.
+Use explicit existing paths. In all three tools, `--changed` selects `git status` changes, including untracked files, not a committed PR diff. Dryer compares those selected files with each other; include both paths to compare with neighboring code. A nonexistent positional path can be treated as a text filter and yield an empty selection.
 
-## Команды первого прогона
+<a id="команды-первого-прогона"></a>
+## First run
 
-Запускай из корня выбранного проекта. Ниже `CRAPPER`, `DRYER`, `MUTATOR` — абсолютные пути к подготовленным launcher-файлам или установленным executable; `SOURCE_FILE` — существующий исходный файл, `SOURCE_DIR` и `RELATED_DIR` — существующие связанные каталоги, `TEST_COMMAND` — подтверждённая команда тестов из корня проекта. Подставь фактические значения до запуска. Команды используют имеющееся покрытие, чтобы отдельно контролировать его получение и результат тестов.
+Run from the target project root. Replace `CRAPPER`, `DRYER` and `MUTATOR` with absolute prepared executable paths; `SOURCE_FILE`, `SOURCE_DIR` and `RELATED_DIR` with existing paths; and `TEST_COMMAND` with the confirmed project command. Existing coverage keeps collection and test success independently visible.
 
 ### Crapper
 
-Сначала получи свежий отчёт покрытия существующей разрешённой командой проекта. Сверь, что он относится к текущим исходникам, выбранным тестам и ожидаемым путям. Затем выполни:
+Generate fresh coverage with the permitted existing project command and confirm its source revision, test scope and paths.
 
 ```bash
 "$CRAPPER" --use-existing-coverage "$SOURCE_FILE"
 ```
 
-Читай таблицу и `.metrics/crap.edn`. Для первого эксперимента используй CRAP 10 как ориентир для разбора функций; обязательный порог задаёт проект. Флаг `--threshold 10` возвращает ошибку только при значении **выше** 10, поэтому не реализует строгое правило «меньше 10» из ub-mode. Исправление может состоять в проверке существенного поведения или в прояснении структуры; сохраняй обоснованное ветвление.
+Inspect stdout and `.metrics/crap.edn`. CRAP 10 is an experimental triage guide, not a universal quality gate. `--threshold 10` fails only above 10 and does not enforce a strict less-than-10 rule.
 
-Если покрытие недоступно, разрешён отдельный ограниченный замер:
+If coverage is unavailable, a limited complexity-only run is:
 
 ```bash
 "$CRAPPER" --no-coverage "$SOURCE_FILE"
 ```
 
-В этом режиме доступны только показатели сложности: покрытие и CRAP имеют значение N/A. Отсутствующий отчёт при `--use-existing-coverage` может выглядеть как 0%, что не доказывает выполненный тест. Обычный запуск Crapper без этих флагов способен пересоздать отчёты, запустить тесты и автоматически установить дополнительные coverage-пакеты. Используй его только при применимом разрешении на эти действия. Код завершения Crapper не доказывает успешность тестов: проверяй их собственный результат отдельно.
+Coverage and CRAP are N/A in that mode. Missing existing coverage can appear as 0% without any executed test. A default run without these flags can recreate reports, run tests and automatically install coverage packages; use it only with authority for those actions. Check test results separately from Crapper's exit status.
 
 ### Dryer
 
@@ -50,54 +59,58 @@
 "$DRYER" --threshold 0.8 "$SOURCE_DIR" "$RELATED_DIR"
 ```
 
-Читай пары в stdout и `.metrics/dry.edn`. Порог 0.8 взят как экспериментальный ориентир ub-mode; CLI по умолчанию использует 0.82. Также действуют фильтры размера: минимум 4 строки и 20 нормализованных синтаксических узлов. Отсутствие пары не доказывает отсутствие любых повторов.
+Inspect stdout and `.metrics/dry.edn`. The 0.8 experimental guide comes from ub-mode; the pinned CLI default is 0.82. Filters require at least 4 lines and 20 normalized syntax nodes, so an empty report does not prove an absence of repetition. Exit 0 can include duplicate findings.
 
-Похожие формы — кандидаты для разбора. Сверь предметный смысл и причины изменения по действующему DRY-правилу; сохрани разные ответственности и понятные границы. Exit 0 означает сформированный отчёт и возможен при найденных дублях.
+Treat pairs as investigation candidates. Confirm shared meaning and change ownership before consolidating code.
 
 ### Mutator
 
-Сначала посмотри объём выбранной работы:
+First inspect the selected work:
 
 ```bash
 "$MUTATOR" --scan --no-coverage "$SOURCE_FILE"
 ```
 
-`--scan` выводит места мутаций без тестов и записи метрик. `--no-coverage` без `--scan` **разрешает выполнение мутаций без фильтра покрытия**; этот флаг сам по себе не является пробным запуском.
+`--scan` lists mutation sites without tests or metric writes. Without `--scan`, `--no-coverage` permits executing mutations without the coverage filter; it is not a dry run.
 
-Перед выполнением проверь `target/mutator-backup/`: обычный запуск восстанавливает оставленные старой версией backup-файлы в исходники. При таких остатках останови этот прогон и сохрани рабочие данные; выясни их происхождение перед восстановлением. Worker-каталоги в `target/mutation-workers` содержат отдельную копию мутируемого файла и ссылки на часть проекта. Это не изоляция внешних сервисов или побочных эффектов тестов.
+Inspect `target/mutator-backup/` before execution: an ordinary run restores backup files left by an older version into source. If remnants exist, preserve work and establish their origin before restoration. Workers in `target/mutation-workers` copy the mutated file and link parts of the project; they do not isolate external services or test side effects.
 
-При успешной исходной проверке тестов и свежем покрытии выполни ограниченный прогон:
+With a passing baseline and fresh coverage:
 
 ```bash
 "$MUTATOR" --use-existing-coverage --mutate-all --max-workers 1 \
   --test-command "$TEST_COMMAND" "$SOURCE_FILE"
 ```
 
-Начни с одного файла; при большом числе мест сузь выборку поддерживаемым `--lines`. `--max-workers 1` ограничивает параллелизм. `--mutate-all` повторяет ранее убитые мутанты: обычный кеш учитывает текст функции и может сохранить старые результаты после изменения только тестов. Команда тестов выполняется из корня проекта, затем из соответствующего worker; она должна фактически загружать изменённый файл.
+Start with one file; narrow a large selection using supported `--lines`. `--max-workers 1` bounds concurrency. `--mutate-all` reruns previously killed mutants: the ordinary cache can retain results when only tests changed because it keys on function text. The test command runs first from the project root, then the corresponding worker; verify it loads the changed file.
 
-Разбери `.metrics/mutate/<namespace>.edn` вместе с выводом и исходным результатом тестов:
+Interpret `.metrics/mutate/<namespace>.edn` together with stdout and the baseline:
 
-- `killed`: тест упал или истёк таймаут. Ошибка импорта, окружения или некомпилируемый мутант также могут дать этот статус; сам он не устанавливает причину падения.
-- `survived`: тесты прошли. Установи, меняет ли мутация требуемое поведение на допустимых входах. Исправляй содержательный пробел только в разрешённой области; эквивалентный мутант требует объяснения, а не теста ради числа.
-- `uncovered`: место не покрыто и обычно не выполнялось. Процент `killed / (killed + survived)` исключает такие места, поэтому высокий процент не закрывает их.
-
-Эта ревизия Mutator не сохраняет и не выводит сообщения о падении тестов отдельных мутантов; `--verbose` показывает команды и мутации. Исходные тесты проверяются в реальном дереве проекта, поэтому их успех не исключает ошибку только внутри worker. Устанавливай причину `killed` доступным уже разрешённым способом диагностики; если её подтвердить нельзя, укажи непроверенную причину, сохранив фактический статус инструмента. По одному отчёту не объявляй содержательность теста доказанной.
-
-Exit 3 сообщает о выживших мутантах; exit 2 может означать сбой исходных тестов или отсутствие Crapper. Exit 0 возможен при нулевой выполненной работе. Всегда укажи число выбранных и реально выполненных мутаций, пропуски, непокрытые места и состояние исходных тестов. При отсутствии мест мутаций исходные тесты могут вообще не запускаться. Ошибка среды, пустая выборка и только кешированные результаты не подтверждают новый успешный прогон.
-
-## Завершение и отключение
-
-Сохрани в существующем отчёте область, ревизии, команды и фактические результаты, свежесть покрытия, существенные находки и ограничения. Для разрешённых исправлений используй [критерий содержательности тестов](development-pact.md#содержательность-тестов); новые тесты и автоматизация требуют полномочий по [общему правилу](../../codex-orchestration-pact/SKILL.md#general-rule-for-verification-means). После мутаций сверь рабочие изменения: ожидаемые отчёты не должны скрывать изменение исходников.
-
-Остановись после выбранного прогона и решения по его находкам. Недоступный executable, неподдерживаемый язык, отсутствие пригодного покрытия или неуспешные исходные тесты обозначь точной причиной; продолжай независимые разрешённые проверки. Не превращай эксперимент в непрерывное исправление всего проекта или обязательный CI-gate. Чтобы отключить его, убери явное включение из правил проекта либо прекрати вызывать эту процедуру; общий критерий содержательности тестов продолжает действовать.
-
-## Источники
-
-Контракты прочитаны 2026-10-28; номера версий пакетов не заменяют эти точные ревизии. Ссылки фиксируют основу команд и ограничений, а не подтверждают запуск в конкретном потребителе.
-
-| Источник | Прочитанный контракт |
+| Status | Interpretation |
 |---|---|
-| [ub-mode](https://github.com/unclebob/ub-mode/blob/57a8bdd28e45ed41900ace0bafa2ff76dd9ed70f/SKILL.md) | Проверка результата потребителя; Crapper, Dryer, Mutator и исходные ориентиры. |
-| [Crapper](https://github.com/unclebob/crapper/tree/6fd92c4c9bcc56efb64a2f8743d5a2993bcfd42d) | README, `crapper`, `pyproject.toml`, `src/crapper/cli.py`, `discover.py`, `runners.py`, `languages/treesitter.py`: запуск, coverage, выборка, загрузка грамматик и коды завершения. |
-| [Dryer](https://github.com/unclebob/dryer/tree/66ff6d21a42c04afcad89c78a80066176d1294b0) | README, `dryer`, `pyproject.toml`, `src/dryer/cli.py`, `discover.py`, `scan.py`, `treesitter.py`: язык, пороги, выборка, загрузка грамматик и отчёт. |
-| [Mutator](https://github.com/unclebob/mutator/tree/a5a0cb803b66e0cdb8bf471b3b08af701d424a41) | README, `mutator`, `pyproject.toml`, `src/mutator/cli.py`, `engine.py`, `runner.py`, `workers.py`, `crapper_link.py`: baseline, кеш, изоляция и восстановление. |
+| `killed` | A test failed or timed out. Import/environment failures and uncompilable mutants can also produce it; establish the cause. |
+| `survived` | Tests passed. Check whether the mutation changes required behavior on valid inputs before proposing a test. Explain an equivalent mutant. |
+| `uncovered` | The site is not covered and usually was not executed. The `killed / (killed + survived)` ratio excludes it. |
+
+This pinned version does not retain or display individual mutant failure messages; `--verbose` shows commands and mutations. A passing baseline in the real project does not exclude worker-only failures. Diagnose with available permitted means or retain the actual tool status and label its cause unverified.
+
+Exit 3 reports surviving mutants; exit 2 can mean a failed baseline or missing Crapper. Exit 0 can mean no work. Report selected and executed counts, skips, uncovered sites and baseline status. With no sites, baseline tests may never run. An environment failure, empty selection or cached-only result is not a newly successful execution.
+
+<a id="завершение-и-отключение"></a>
+## Completion
+
+Record scope, revisions, commands, actual results, coverage freshness, material findings and limits in the existing report. Apply [behavioral test criteria](development-pact.md#содержательность-тестов) to authorized corrections; new tests or automation follow the [core contract](../../codex-orchestration-pact/references/core-contract.md). Inspect the working changes after mutations, including source files.
+
+Stop after the selected run and its decision. Name an unavailable executable, unsupported language, unsuitable coverage or failing baseline precisely; continue independent authorized work. Enabling this experiment does not create a permanent CI gate or an open-ended cleanup. Disable it by removing the project opt-in or ceasing explicit invocation.
+
+<a id="источники"></a>
+## Pinned sources
+
+The toolkit recorded these contract reviews on 2026-10-28. They establish the documented snapshot, not execution in a consumer project; package version numbers do not replace the revisions.
+
+| Source | Reviewed contract |
+|---|---|
+| [ub-mode](https://github.com/unclebob/ub-mode/blob/57a8bdd28e45ed41900ace0bafa2ff76dd9ed70f/SKILL.md) | Consumer behavior; Crapper, Dryer, Mutator and initial guides. |
+| [Crapper](https://github.com/unclebob/crapper/tree/6fd92c4c9bcc56efb64a2f8743d5a2993bcfd42d) | README, `crapper`, `pyproject.toml`, `src/crapper/cli.py`, `discover.py`, `runners.py`, `languages/treesitter.py`: execution, coverage, selection, downloads and exit codes. |
+| [Dryer](https://github.com/unclebob/dryer/tree/66ff6d21a42c04afcad89c78a80066176d1294b0) | README, `dryer`, `pyproject.toml`, `src/dryer/cli.py`, `discover.py`, `scan.py`, `treesitter.py`: languages, thresholds, selection, downloads and reports. |
+| [Mutator](https://github.com/unclebob/mutator/tree/a5a0cb803b66e0cdb8bf471b3b08af701d424a41) | README, `mutator`, `pyproject.toml`, `src/mutator/cli.py`, `engine.py`, `runner.py`, `workers.py`, `crapper_link.py`: baseline, cache, isolation and recovery. |

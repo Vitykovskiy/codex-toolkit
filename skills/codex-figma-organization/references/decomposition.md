@@ -1,47 +1,39 @@
-# Декомпозиция страниц
+# Page decomposition
 
-Выбирай границу по самостоятельной функции или связной области работы. Общее название сущности либо пункт меню приложения не обязывает хранить на одной странице все функции, доступные из этой сущности.
+Split by an independent function or coherent area of work. An entity name or application menu item does not require every related function to occupy one page.
 
-## Выбери уровень
+## Choose the boundary
 
-| Уровень | Ответственность |
+| Level | Responsibility |
 |---|---|
-| Обзор области | Краткая карта функций, их статусы и ссылки; полезен при нескольких функциональных страницах |
-| Страница функции | Самостоятельная задача или связная область, которую можно понять, изменить и принять отдельно |
-| Секция сценария | Вход, шаги, условия и исходы конкретной пользовательской задачи |
-| Экран/состояние | Определённое состояние сценария и нужный размер представления |
-| Блок/компонент | Внутренняя структура экрана или повторно используемая сущность |
+| Area overview | Function map, statuses, and links when several function pages exist |
+| Function page | A task or coherent area that can be understood, changed, and accepted independently |
+| Scenario section | Entry, steps, conditions, and outcomes of one user task |
+| Screen/state | A scenario state at a required display size |
+| Block/component | Internal screen structure or a reusable entity |
 
-Это рабочая модель, а не обязательное количество уровней. В небольшом проекте несколько связанных задач помещаются на одной обозримой странице. Для связанного нативного прототипа сохраняй технически необходимую общую страницу и обозначай границы секциями.
+Use only useful levels. A small project can keep related tasks on one readable page. Keep a connected native prototype on its required common page and use sections for logical boundaries.
 
-## Определи самостоятельную функцию
+## Identify independent functions
 
-Прочитай содержимое крупных групп, а не только их названия. Выдели действия пользователя, входные условия, результат, состояния, правила и зависимости. Проверь, может ли группа иметь собственное понятное название и отдельный предмет обсуждения.
+Read content, not just group names. Establish actions, inputs, outcomes, states, rules, and dependencies. Consider another page when an area has independent entry points, multiple scenarios, its own rules, or a separate change lifecycle.
 
-Рассмотри отдельную страницу, когда область приобрела собственные точки входа и несколько сценариев, самостоятельные правила или жизненный цикл изменений. Особенно проверь группы, внутри которых уже приходится выбирать между независимыми функциями и их вложенными сценариями.
+Justify splitting through a consequence: hidden function, unrelated scenarios obstructing review, detached annotations, or changes lost among other functions. Canvas size, node count, and nesting only identify candidates. Distinguish hidden/archived nodes, nested instances, and repeated viewport variants.
 
-Подтверди проблему конкретным следствием: нужная функция скрыта под общим названием; для её проверки нужно просматривать посторонние сценарии; пояснения и состояния трудно соотнести; изменение одной функции теряется среди других. Размер холста, число экранов, глубина дерева и доля узлов помогают найти такую область, но не заменяют смысловой разбор. Отдельно учитывай скрытые и архивные узлы, вложенные экземпляры и повторение размеров экрана.
+Keep normal/error/loading/empty states, permission variants, intermediate steps, and sizes of one scenario together. Their count is not a count of independent functions.
 
-Сохраняй вместе обычное состояние, ошибки, загрузку, пустое состояние, варианты прав, промежуточные шаги и размеры одного сценария. Их число не равно числу самостоятельных функций. Внутри функциональной страницы выделяй разные задачи секциями; новую страницу создавай, когда это улучшает независимое понимание и сопровождение.
+## Map the split
 
-## Составь карту разбиения
+1. Reuse existing destination pages and shared-resource catalogs.
+2. Give each function one canonical location; link to it from other areas rather than creating competing copies.
+3. Map source groups to destination pages/sections, preserving each scenario's steps and outcomes.
+4. Check incoming/outgoing links, prototype starts/transitions/overlays, shared components, and inherited modes. Perform moves using [reorganization](reorganization.md).
+5. Update navigation, names, and ordering. Keep related regions compact and inspect isolated visible blocks.
 
-1. Найди уже существующие страницы, подходящие для выделенных функций и общих ресурсов.
-2. Установи каноническое место каждой функции; переход к ней из другого экрана обозначь ссылкой или коротким контекстным примером.
-3. Сопоставь исходные группы с целевыми страницами и секциями, сохраняя шаги и исходы каждого сценария.
-4. Проверь входящие и исходящие ссылки, нативные переходы, точки запуска, наложения, общие компоненты и наследуемые режимы. Перенос выполняй по процедуре реорганизации из основного скилла.
-5. Обнови обзор и указатели. Согласуй порядок и названия страниц; расположи области компактно и проверь изолированные видимые блоки.
+Distinguish component definitions, usage examples, and complete screens by actual node type and dependencies. Keep contextual examples with their function. Preserve layout wrappers that own layout, clipping, reuse, or meaning; nesting alone is not a defect.
 
-Различай канонические определения компонентов, примеры их применения и полноценные экраны. Область с названием «Общие компоненты» может содержать экземпляры или примеры: проверь типы и зависимости перед переносом. Общие определения размести в существующем каталоге; контекстные примеры оставь у соответствующей функции.
+## Example and completion
 
-Сохраняй оправданные контейнеры компоновки. Цепочку обёрток для колонки, ряда и предпросмотра сокращай только после проверки их ответственности и влияния на экран. Удобная цель — быстрый переход от смысловой секции к экрану; формального предела вложенности нет.
+A catalog page containing search, item editing, bulk import, and approval may benefit from `Catalog · Records`, `Catalog · Import`, and `Catalog · Approval` if those are independent tasks. Keep each task's errors and sizes together and reuse shared components.
 
-## Обобщённый пример
-
-На странице «Каталог» могут накопиться поиск, карточка записи, массовый импорт, согласование и служебные образцы. Сначала установи, являются ли импорт и согласование самостоятельными задачами. При подтверждении выдели `Каталог · Реестр и карточка`, `Каталог · Импорт`, `Каталог · Согласование`; внутри каждой страницы сохрани связанные шаги, ошибки и размеры. Общие поля и таблицы используй из каталога компонентов.
-
-Если тот же файл содержит лишь один короткий сценарий создания записи с двумя размерами и ошибкой, достаточно одной страницы с секциями. Разделение по каждому размеру или каждому диалогу ухудшит сопоставление состояний.
-
-## Критерий достаточности
-
-Проверь, что участник проекта может по навигации найти функцию, понять её вход и результат, сравнить состояния и перейти к общим зависимостям без просмотра несвязанных функций. Убедись, что разбиение не разорвало прототип и не создало конкурирующих копий одного решения. Остановись, когда эта граница достигнута; универсального максимума страниц, слоёв, экранов или пикселей скилл не задаёт.
+One short record-creation flow with two sizes and an error can remain on one page. Stop when navigation exposes each function and its states/dependencies without breaking prototypes or duplicating canonical solutions. This procedure imposes no universal maximum page, node, or pixel count.

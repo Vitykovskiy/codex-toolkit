@@ -1,6 +1,6 @@
 interface:
-  display_name: "Codex Figma Organization"
-  short_description: "Структура и качество редактируемых макетов Figma"
-  default_prompt: "Примени $codex-figma-organization: организуй и проверь макет Figma по исходной задаче, сохранив связи, состояния и соглашения проекта."
+  display_name: "Figma Organization"
+  short_description: "Organize editable Figma files and preserve links"
+  default_prompt: "Use $codex-figma-organization for the requested Figma creation, audit, or reorganization, preserving document relationships."
 policy:
   allow_implicit_invocation: true

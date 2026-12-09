@@ -1,7 +1,7 @@
-# Журнал решений
+# Decision note
 
-| Решение | Статус | Основание и доказательство | Затронутые зависимости | Условие пересмотра |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+Record a decision only when later work needs its rationale. Reuse the existing assignment or result; a separate log is not mandatory.
 
-Указывай источник пользовательского изменения дословно по пути, ревизию решения/маршрута и независимую приёмку этой ревизии. Назначенный владелец предметного решения оформляет изменение графа; root не принимает предметное решение. Журнал ведёт предметный владелец; root хранит только ссылку в собственном процессном state и не читает журнал, отчёты или их фрагменты. Отдельно фиксируй неизвестность и условие повторной проверки прямых/транзитивных результатов; несвязанные результаты сохраняй.
+Include the decision and owner, original requirement/evidence references, relevant constraint or trade-off, affected scope, and the condition for reconsideration. Distinguish a proposal from an accepted project rule. Preserve unresolved questions and applicable authorization.
+
+Write new prose under the [core language rule](../core-contract.md#output-and-language); retain exact source quotations. In strict dispatch the subject owner writes and reads the note; root receives only its reference and permitted routing metadata.

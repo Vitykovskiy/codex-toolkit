@@ -1,30 +1,25 @@
-# Чек-лист безопасности
+# Security checklist
 
-Читайте этот чек-лист при оценке затронутой границы доверия или подготовке замечаний. Основная процедура находится в [SKILL.md](../SKILL.md).
+Read for an affected trust boundary or a concrete finding. Use the [entrypoint](../SKILL.md) for scope and authority.
 
-## Область проверки
+<a id="область-проверки"></a>
+## Review scope
 
-Для каждого проверенного пути зафиксируйте защищаемый ресурс, субъекта, границу доверия, вход, серверное решение об авторизации и выход. Рассматривайте только релевантные пункты:
+For the examined path, identify the protected resource, actor, input, trust boundary, server-side authorization decision and output. Select relevant checks:
 
-- валидацию входа и кодирование вывода;
-- сессию и CSRF;
-- изоляцию пользователей и организаций;
-- секреты, загрузки файлов, внешние URL и зависимости.
+- Input validation and output encoding.
+- Sessions and CSRF.
+- User and tenant isolation.
+- Secrets, file uploads, outbound URLs and dependencies.
 
-Отметьте основание применимости или неприменимости каждого рассмотренного пункта. Не извлекайте и не публикуйте секретные значения.
+Explain applicability where it affects coverage or a finding; do not fill a universal checklist for unrelated paths. Keep secret values out of notes and evidence.
 
-## Форма замечания
+<a id="форма-замечания"></a>
+## Finding
 
-Каждое подтверждённое замечание содержит:
+Record location, violated invariant, prerequisites, reachable scenario, impact, redacted evidence, minimal mitigation and verification method. Distinguish a confirmed defect from a hypothesis. For an unresolved question, name the missing source and the conclusion it prevents. Limit the conclusion to the examined scope.
 
-- расположение и нарушенный инвариант;
-- предусловие и достижимый сценарий;
-- влияние и доказательство;
-- минимальную меру;
-- способ проверки исправления.
+<a id="исправление-и-приёмка"></a>
+## Correction and acceptance
 
-Разделяйте подтверждённую проблему и гипотетический риск. В непроверенных вопросах укажите отсутствующий источник и влияние на вывод. Не применяйте замечание ко всему приложению, если обследована только часть пути.
-
-## Исправление и приёмка
-
-Рекомендация не является разрешением исправлять код. При отдельном назначении на исправление применяйте [пакт разработки](../../codex-development-pact/SKILL.md) в точном write-set; независимый reviewer не исправляет принимаемые исходники. Найденный связанный дефект передаётся по принятому маршруту, не расширяя самовольно аудит на весь продукт.
+Apply the [development pact](../../codex-development-pact/SKILL.md) only for an authorized correction and its write scope. An independent reviewer preserves the source being accepted. Route a related finding to its owner without expanding the review automatically. Keep the recommendation, implementation and verified outcome distinct.

@@ -1,19 +1,20 @@
-# Примеры читаемого кода
+# Readability examples
 
-Сопоставляй форму решения с [общим стандартом](development-pact.md#человекочитаемый-код). Примеры показывают, как сделать ход мысли доступным читателю; конкретная HTTP-политика и синтаксис TypeScript не становятся требованиями к другим проектам.
+Read for a concrete decision-flow or comment issue. Compare with [C1–C6](development-pact.md#человекочитаемый-код). The illustrative HTTP policy and TypeScript syntax are not project requirements.
 
-- [Решение по нескольким причинам](#решение-по-нескольким-причинам)
-- [Что проверять в сравнении](#что-проверять-в-сравнении)
-- [Простая операция](#простая-операция)
-- [Комментарий о действующем условии](#комментарий-о-действующем-условии)
+- [Several decision reasons](#решение-по-нескольким-причинам)
+- [Comparison](#что-проверять-в-сравнении)
+- [Simple operation](#простая-операция)
+- [Current-condition comment](#комментарий-о-действующем-условии)
 
-## Решение по нескольким причинам
+<a id="решение-по-нескольким-причинам"></a>
+## Several decision reasons
 
-Для обоих вариантов `shouldNotify` задан один учебный контракт: локальные ошибки, 401, отмена и неактуальный запрос не создают общего уведомления; операции чтения сообщают о `status === 0` и статусах от 500, остальные операции — об оставшемся HTTP-сбое. Необязательная `isCurrent` проверяет актуальность; её отсутствие допускает дальнейшее решение. В примере 401 принадлежит владельцу авторизации, ошибки 4xx при чтении — экрану.
+Both versions use one teaching contract: local errors, 401, cancellation and stale requests produce no global notification. Read operations report status 0 and 5xx; other operations report the remaining HTTP failure. An absent `isCurrent` permits the decision to continue. Authorization owns 401; the screen owns read-operation 4xx.
 
-Имена `HttpErrorResponse`, `HttpStatusCode`, `HttpErrorNotificationMetadata` и `isAborted` обозначают типы и проверку учебного примера. Это фрагменты для чтения, а не самостоятельная программа или новая зависимость toolkit. Сравнивается структура при одинаковом контракте.
+`HttpErrorResponse`, `HttpStatusCode`, `HttpErrorNotificationMetadata` and `isAborted` are example types and helpers, not new toolkit dependencies. These fragments illustrate structure, not an executed program.
 
-**Вариант, требующий мысленного разбора:** причины раннего отказа объединены, роль `metadata` приходится уточнять, а решение о чтении выражено через отрицание промежуточного флага.
+**Harder to inspect:** independent rejection reasons are combined and operation selection depends on negating an intermediate flag.
 
 ```typescript
 function shouldNotify(error: unknown, metadata: HttpErrorNotificationMetadata): boolean {
@@ -33,24 +34,21 @@ function shouldNotify(error: unknown, metadata: HttpErrorNotificationMetadata): 
 }
 ```
 
-**Предпочтительная форма:** контракт объясняет роли входов, причины отказа видны отдельно, выбор по операции читается непосредственно.
+**Clearer for this contract:** reasons appear in order and the operation directly selects the policy.
 
 ```typescript
 /**
- * Определяет, нужно ли общее уведомление об ошибке запроса.
- *
- * @param error - Ошибка из цепочки запроса; локальные исключения не создают HTTP-уведомление.
- * @param notificationOptions - Настройки уведомления из контекста запроса:
- *   operation задаёт вид действия; isCurrent проверяет, нужен ли его результат
- *   текущему экрану или сессии. Без isCurrent запрос считается актуальным.
- * @returns true, если HTTP-сбой нужно показать общим уведомлением.
+ * Decide whether an HTTP failure needs a global notification.
+ * notificationOptions comes from request context. Its optional isCurrent
+ * callback checks relevance to the current screen or session.
+ * An absent callback leaves the request eligible for notification.
  */
 function shouldNotify(error: unknown, notificationOptions: HttpErrorNotificationMetadata): boolean {
   if (!(error instanceof HttpErrorResponse)) {
     return false;
   }
 
-  // 401 передаётся владельцу авторизации: он восстанавливает или завершает сессию.
+  // The authorization owner restores or ends the session for 401.
   if (error.status === HttpStatusCode.Unauthorized) {
     return false;
   }
@@ -59,7 +57,7 @@ function shouldNotify(error: unknown, notificationOptions: HttpErrorNotification
     return false;
   }
 
-  // После смены экрана или сессии ошибка прежнего запроса уже не нужна пользователю.
+  // A previous screen's or session's request no longer needs user attention.
   if (notificationOptions.isCurrent?.() === false) {
     return false;
   }
@@ -69,33 +67,28 @@ function shouldNotify(error: unknown, notificationOptions: HttpErrorNotification
     case 'check':
     case 'unique-check':
     case 'download':
-      // При чтении сообщаем о недоступности сервера; ошибки 4xx обрабатывает экран.
-      if (error.status === 0) {
-        return true;
-      }
-
-      return error.status >= HttpStatusCode.InternalServerError;
+      // The screen handles read-operation 4xx; report server unavailability.
+      return error.status === 0 || error.status >= HttpStatusCode.InternalServerError;
     default:
-      // Команда должна сообщить пользователю об ошибке выполнения действия.
       return true;
   }
 }
 ```
 
-## Что проверять в сравнении
+<a id="что-проверять-в-сравнении"></a>
+## Comparison
 
-- **C1:** `notificationOptions` раскрывает роль объекта, сохраняя существующий тип.
-- **C2–C3:** основания отказа и выбор операции видны сверху вниз. Для чтения решения не требуется отдельная цепочка вспомогательных функций или разворачивание `!isRead`.
-- **C5–C6:** JSDoc объясняет источник ошибки, смысл необязательной функции и результата; комментарии у ветвей объясняют причины.
-- **Сохранение контракта:** `isAborted` и `isCurrent` вызываются в прежнем порядке после предшествующих проверок. Исключение из `isCurrent` продолжает распространяться. Отсутствующая операция и `action` доходят до того же результата. Эти соответствия можно сопоставить по исходникам; исполнение сценария здесь не заявлено.
+- **C1:** `notificationOptions` identifies the object's role.
+- **C2–C3:** rejection reasons and operation selection are visible without a chain of helpers.
+- **C5–C6:** the comment explains optional callback semantics and branch ownership.
+- **Preserved behavior:** `isAborted` and `isCurrent` retain their order; exceptions from the callback still propagate; an absent operation and `action` reach the same result. This is source comparison, not a claim of runtime verification.
 
-Сама `shouldNotify` возвращает решение; показ уведомления принадлежит вызывающему коду. Пояснения об авторизации и экране допустимы благодаря заданному контракту примера. В рабочем проекте проверь таких владельцев по его источникам, прежде чем переносить текст комментария.
+The function returns a decision; its caller owns notification delivery. Verify actual project owners before adopting the sample comments. Keep simple expressions when their meaning is direct; no operator, Boolean or line-count rule follows from this example.
 
-Сохраняй простое выражение, когда оно понятно непосредственно. Правило не вводит общего запрета `&&`, `||`, `??`, `includes`, тернарного оператора, `switch` или `boolean`. Число строк и комментариев не является мерой успеха. Выделение вспомогательной функции полезно, когда раскрывает самостоятельный смысл и уменьшает стоимость чтения.
+<a id="простая-операция"></a>
+## Simple operation
 
-## Простая операция
-
-Учебный контракт этой функции — удалить крайние пробелы из переданной строки:
+The contract removes surrounding whitespace:
 
 ```typescript
 function normalizeTitle(title: string): string {
@@ -103,20 +96,21 @@ function normalizeTitle(title: string): string {
 }
 ```
 
-Назначение и результат видны из имени и одного действия. Сохрани такую форму: промежуточный флаг, обёртка для `trim()` или JSDoc, пересказывающий сигнатуру, не добавят смысла. Неочевидное условие реального контракта потребует своего пояснения.
+The name and action already communicate the result. Add a helper, intermediate value or explanation only for a non-obvious contract.
 
-## Комментарий о действующем условии
+<a id="комментарий-о-действующем-условии"></a>
+## Current-condition comment
 
-Условие примера: диалог отображается в `body`, вне DOM компонента. Комментарий о выполненной работе:
-
-```scss
-// Диалоги перенесены в body, поэтому их стили не зависят от предка :host.
-```
-
-Если область применения селектора требует пояснения, оставь действующую причину:
+Given a dialog rendered in `body`, a history-only comment says:
 
 ```scss
-// Диалог находится в body, поэтому используется глобальный селектор.
+// Dialogs were moved to body, so their styles no longer depend on :host.
 ```
 
-Если эта причина очевидна из окружающего кода, комментарий можно удалить целиком. Критерий C6 — необходимое объяснение действующего условия. Комментарий о неактуальном запросе в `shouldNotify` сохраняется: он описывает жизненный цикл запроса, а не историю правки функции.
+If the selector needs explanation, state the current reason:
+
+```scss
+// The dialog is rendered in body and needs a global selector.
+```
+
+Remove the comment if context already makes the reason clear. The stale-request comment above remains useful: it explains the request lifecycle, not the history of an edit.

@@ -1,67 +1,49 @@
-# Правила организации
+# Figma organization rules
 
-Применяй к выбранной области, сохраняя подходящие правила проекта. Источники возможностей Figma перечислены в [основном скилле](../SKILL.md) через справочник источников; приведённые ниже схемы являются организационными соглашениями.
+Apply relevant rules within the chosen scope. Preserve suitable project conventions. The structures below are conventions; capability sources are in [sources](sources.md).
 
-## Страницы и навигация
+## Pages and navigation
 
-Разделяй назначение материалов: актуальные решения, эксперименты, общий набор компонентов, архив. Используй разные страницы либо явно обозначенные секции в зависимости от масштаба. Статус «Готово к разработке» устанавливай по критериям проекта; упорядоченный холст сам по себе не означает утверждённый дизайн.
+Distinguish current work, experiments, shared resources, and archives using pages or labeled sections according to scale. Organized content is not automatically approved or ready for development.
 
-Сохраняй функциональные названия. Для нового большого файла возможна схема:
+For a larger file, an overview can link to function pages, components/foundations, active alternatives, and replaced work. Add only areas with real content. Pages form a flat list; useful prefixes and overview links can express hierarchy. Update navigation when adding/moving a page and retain a link from replaced work to its current version.
 
-| Область | Содержимое |
+## Sections and frames
+
+Use `Section` for named groups of scenarios/screens/resources and `Frame` for screen bounds, layout, or independent blocks. Sections can contain sections but cannot be children of frames/groups; respect actual node types during moves.
+
+Existing frame-based organization is acceptable when clear. Add sections where they improve navigation and grouping; one wrapper around an overloaded canvas does not decompose it. Order starts, steps, and outcomes coherently. Align comparable sizes and keep annotations with their semantic group.
+
+## Backgrounds and visibility
+
+Distinguish canvas, presentation background, and UI surface. Show light/transparent content on a background where it remains legible. Put catalog-only backgrounds outside component instances to preserve their visual contract.
+
+Inspect stacking, inherited visibility, opacity, masks, and `Clip content`; lock helper backgrounds if useful. A background rectangle alone does not establish semantic membership. Large coordinates or whitespace invite navigation review but do not establish a defect.
+
+## Layers and layout
+
+Name meaningful screens, interactive elements, containers, and entry points using the project's vocabulary and product locale. Decorative-vector naming matters only when it affects finding/editing content.
+
+Each container should own layout, clipping, reuse, or a semantic group. Use Auto Layout and suitable Hug/Fill/Fixed sizing for structurally related new content; absolute positions remain appropriate for justified overlays/free composition. Changing existing layout is a behavior change: check affected sizes, content, and states.
+
+## Components and properties
+
+Find suitable local/connected resources before creating a canonical component. Reuse by responsibility and change contract, not visual similarity alone.
+
+| Difference | Representation |
 |---|---|
-| Обзор | Назначение файла, карта функций, ссылки, значение статусов |
-| Функциональные страницы | Самостоятельные функции и их сценарии |
-| Компоненты и основы | Исходные компоненты, варианты, стили, переменные и примеры |
-| Исследования | Активные альтернативы с понятной областью и статусом |
-| Архив | Заменённые решения с указанием актуальной замены |
+| Label, amount, description | Text property or permitted instance override |
+| Optional content | Boolean property when supported by structure |
+| Icon or nested block | Instance-swap property |
+| State, semantic size, layout configuration | Variants of one family |
+| Available width only | Sizing and constraints when structure remains the same |
 
-Числовые префиксы используй для полезного порядка. Страницы Figma представляют плоский список: иерархию функций передавай устойчивым префиксом, например `Каталог · Поиск`, `Каталог · Редактирование`, и ссылками обзора. Создавай только области с реальным содержимым. При добавлении страницы обновляй существующую навигацию.
+Use semantic family/property names and consistent internal layer names across variants. Each variant has a unique required property combination. Different icons can be separate components; sizes of one icon may be variants. A `Component Set` groups variants but does not create shared-geometry inheritance; use nested components for shared structure when needed.
 
-## Секции и фреймы
+Separate main definitions from usage examples and show relevant states. Mark experimental families. A separate library file is useful for cross-file reuse and independent maintenance; publishing follows the authorized scope. Example data alone does not justify another main component.
 
-Используй `Section` для именованной группы сценариев, экранов или ресурсов. `Frame` используй для границ экрана, его компоновки и самостоятельных блоков. Секция может содержать другие секции, но не помещается внутрь фрейма или группы: при переустройстве учитывай реальную иерархию.
+## Styles and variables
 
-Существующая организация фреймами допустима, если она понятна и поддерживаема. Вводи секции там, где они дают полезную точку перехода и смысловую группировку. Секцию с несколькими независимыми функциями сначала декомпозируй по правилам соответствующего справочника; одна новая обёртка вокруг всего холста не решает перегрузку.
+Reuse the accepted typography/token system. Text styles and individual variable values have different roles; missing color styles are not a defect when colors consistently use variables.
 
-Расположи начало сценария, шаги и исходы в понятном порядке. Сопоставимые размеры экрана держи в одинаковых колонках или рядах. Подписи включай в соответствующую смысловую область. Используй общую сетку размещения и интервалы, различающие внутренние связи и соседние группы; выбирай их по масштабу макета.
-
-## Подложки и видимость
-
-Различай фон холста, демонстрационный фон секции и поверхность самого интерфейса. Выбирай фон образца так, чтобы были различимы его границы, светлые и прозрачные элементы. Шапку с белым содержимым показывай на подходящей тёмной поверхности; светлую карточку отделяй от демонстрационного фона.
-
-Сохраняй визуальный контракт компонента. Добавляй демонстрационную подложку снаружи его экземпляра, если она нужна только каталогу. Проверяй порядок слоёв, видимость, прозрачность, маски и `Clip content`. Блокируй вспомогательную подложку, когда это помогает выбирать содержимое. Смысловую принадлежность задавай контейнером, а не только лежащим сзади прямоугольником.
-
-Размещай связанные области компактно. Большие координаты и широкие пустоты являются поводом проверить удобство навигации, а не самостоятельной ошибкой. На общем виде должны различаться области и порядок; все детали экранов при таком масштабе читать необязательно.
-
-## Слои и компоновка
-
-Давай семантические имена экранам, контейнерам, интерактивным элементам и точкам входа: `Карточка · Ошибка сохранения · Узкий`, `Контакты`, `Основное действие`. Согласуй словарь и язык с проектом. Имя декоративного векторного контура существенно только тогда, когда мешает поиску или редактированию.
-
-Создавай уровни вложенности с понятной обязанностью. Контейнер оправдан компоновкой, обрезанием, повторным использованием или смысловой группой. Большую глубину анализируй по цепочке обязанностей; вложенные экземпляры сами по себе не являются лишними слоями.
-
-Для новых структурно связанных элементов используй Auto Layout, настройки роста и ограничения размеров. Абсолютное позиционирование оставляй для обоснованных наложений и свободной композиции. В существующем макете изменение компоновки выполняй в пределах задачи и проверяй предусмотренные размеры, содержимое и состояния; длинный текст и узкую ширину учитывай, когда они входят в этот контракт. Изменение компоновки может менять поведение содержимого.
-
-## Компоненты и свойства
-
-У повторяемой сущности определи канонический основной компонент и используй его экземпляры. Перед созданием найди подходящие локальные и подключённые ресурсы. Одинаковое изображение двух элементов ещё не означает одинаковую ответственность; объединяй по назначению и правилам изменения.
-
-| Отличие | Предпочтительное представление |
-|---|---|
-| Название, сумма, описание | Текстовое свойство или допустимое переопределение экземпляра |
-| Показ необязательного элемента | Логическое свойство, если структура это поддерживает |
-| Иконка или вложенный блок | Свойство замены экземпляра |
-| Состояние, смысловой размер, вид компоновки | Варианты одного семейства |
-| Только доступная ширина | Растяжение и ограничения размеров, если устройство элемента сохраняется |
-
-Называй семейство по сущности, свойства — по смыслу. Согласуй имена внутренних слоёв между вариантами. Каждому варианту задай уникальное сочетание свойств; включай только нужные сочетания. Разные по назначению иконки организуй отдельными компонентами; размеры одной иконки могут быть вариантами.
-
-Объединение в `Component Set` упорядочивает выбор вариантов, но не создаёт наследование общей геометрии между ними. Повторяющиеся структурные части при необходимости вынеси во вложенные компоненты. Данные конкретного примера не должны без причины порождать новый основной компонент.
-
-Раздели каталог исходных компонентов и примеры их применения. Покажи значимые состояния и краткое назначение; явно отличай основной источник от демонстрационного экземпляра. Локальные экспериментальные семейства помечай как экспериментальные. Отдельный библиотечный файл выбирай при повторном использовании между файлами и самостоятельном сопровождении; публикация следует разрешённой области работы.
-
-## Стили и переменные
-
-Сначала используй существующую систему. Повторяемую типографику связывай с текстовыми стилями или принятой в проекте системой переменных; набор свойств и отдельное значение имеют разные назначения. Отсутствие цветовых стилей не означает дефект, если цвета последовательно связаны с переменными.
-
-Проверяй фактическое применение: ссылка на стиль, привязка значения, псевдоним и разрешившийся режим. Одинаковые вручную заданные значения не являются общей связью. Сохраняй существующие коллекции и семантические имена; меняй систему токенов как осознанную часть задачи. Новый набор для эксперимента явно отделяй от действующего.
+Verify actual style references, value bindings, aliases, and resolved modes. Equal manual values are not a shared binding. Preserve collections, semantic names, and intended inheritance. Token-system changes require a task covering that change; isolate experiments from accepted definitions.

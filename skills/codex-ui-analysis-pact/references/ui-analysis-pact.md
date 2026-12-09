@@ -1,35 +1,31 @@
-# Справочник UI-анализа
+# UI analysis reference
 
-Читайте его для сложного экрана, формы, адаптивного поведения или когда нужен единый формат описания. Основная процедура находится в [SKILL.md](../SKILL.md); требования к актуальности, ссылкам и различению реализации с целевым состоянием — в [пакте документации](../../codex-documentation-pact/SKILL.md).
+Use for a complex screen, form, responsive behavior, or shared description format. Apply only relevant criteria.
 
-## Источники и статусы
+## Sources and statuses
 
-Источником может быть любой фактический стек: код компонента, стили, конфигурация, API-контракт, тест, проверенное требование или наблюдение в браузере. Не предполагаются конкретные языки, файлы или архитектурные слои. Рядом с утверждением укажите источник и статус: наблюдение, код, требование либо отсутствует/не проверено. Если источники расходятся, сохраните расхождение, не объявляя ни один из них нормой без основания.
+Use actual component code, styles, configuration, API contracts, tests, confirmed requirements, and browser observations without assuming a stack. Each important statement carries its source and status: browser-observed, code-supported, required, or missing/unverified. Preserve disagreements until an authoritative source resolves them.
 
-## Релевантные критерии
+## Relevant criteria
 
-Для изменяемого или описываемого элемента проверьте применимые пункты:
+- Responsibility/boundary, input data, and emitted events.
+- User action and visible outcome.
+- Actual states and transition conditions, including applicable `loading`, `empty`, `error`, `disabled`, and `focus`.
+- Failure, retry, reset, dismissal, and navigation paths that belong to the scenario.
+- Field requiredness, format, and validation timing.
+- Keyboard order, focus, roles, and accessible names when in scope; missing behavior remains a gap.
+- Overflow, long/localized/empty content, collections, target sizes, and applicable layout changes.
 
-- граница и ответственность, входные данные и исходящие события;
-- действия пользователя и видимый результат;
-- состояния (`loading`, `empty`, `error`, `disabled`, `focus` и другие фактические состояния) и условия переходов;
-- ошибки, повтор, сброс, закрытие или навигация, если они существуют;
-- обязательность, формат и момент показа ошибки у редактируемых полей;
-- порядок клавиатурной навигации, фокус, роли и доступные имена, когда сценарий этого требует;
-- переполнение, длинный текст, пустой контент, множество элементов, узкий экран и изменения компоновки при применимости.
+## Compact record
 
-## Форма записи
-
-Для малого элемента достаточно таблицы:
-
-| Что | Поведение и статус | Источник |
+| Area | Behavior and status | Source |
 |---|---|---|
-| Ответственность | … | … |
-| Действия и состояния | … | … |
-| Граница или пробел | … | … |
+| Responsibility | <confirmed statement or unknown> | <reference> |
+| Actions and states | <behavior and evidence class> | <reference> |
+| Boundary or gap | <discrepancy/limitation> | <reference> |
 
-Для экрана группируйте сведения по областям, формам или таблицам, модальным окнам и состояниям данных. Не используйте этот формат как утверждение, что все перечисленные критерии применимы.
+Group larger screens by meaningful areas, forms/tables, dialogs, and data states. The format does not make every criterion mandatory.
 
-## Кампанийная находка
+## Campaign finding
 
-Для кампании применяйте [finding-schema](../../codex-product-quality/references/finding-schema.md): expected и источник отделены от observed и доказательств происхождения. Предположение о причине не считается причинным доказательством. Текущий снимок, тест и код не становятся нормой автоматически; неизвестный критерий остаётся неизвестным. Локальное описание выше сохраняется для разового анализа и не требует владельца кампании или второго реестра.
+For an existing campaign use its [finding schema](../../codex-product-quality/references/finding-schema.md) and designated state writer. Keep expected/source separate from observed/evidence, and a possible cause separate from proven causation. Local analysis uses the compact record without starting a campaign or another registry.

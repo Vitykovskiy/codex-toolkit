@@ -1,19 +1,19 @@
-# Версионирование скиллов
+# Toolkit versioning
 
-## Единица версии
+## Version unit
 
-Скиллы toolkit выпускаются как один согласованный комплект с общей версией MAJOR.MINOR.PATCH. Версия охватывает SKILL.md, входящие в скиллы метаданные, справочники и шаблоны, а также совместимые с ними корневые профили agents/. Публичные имена и пути не содержат версию; независимые версии скиллов и диапазоны зависимостей не вводятся.
+Release skills, their metadata/references/templates and compatible `agents/` profiles as one `MAJOR.MINOR.PATCH` bundle. Preserve unversioned public names and paths. The only release number lives in [CHANGELOG](../CHANGELOG.md): its top numeric entry is the latest release; pending work stays in `Unreleased`.
 
-Единственный номер выпуска находится в [CHANGELOG](../CHANGELOG.md). Последний выпуск задаёт верхняя числовая запись журнала; ещё не выпущенные изменения находятся в Unreleased. README ссылается на журнал и не дублирует номер.
+## Selecting a version
 
-## Выбор следующего номера
+The contract includes triggers, required behavior, role authority, inputs/results, handoff formats and required dependencies. Compatibility means a previously supported consumer workflow remains usable without adaptation.
 
-Контракт скилла — условия применения, обязательное поведение, полномочия ролей, входы и результаты, форматы передачи и обязательные зависимости. Совместимость означает, что ранее допустимый сценарий потребителя остаётся допустимым без адаптации.
-
-| Изменение | Номер |
+| Change | Version |
 |---|---|
-| Несовместимое изменение контракта | MAJOR + 1, остальные — 0 |
-| Совместимое расширение | MINOR + 1, PATCH — 0 |
-| Исправление в пределах существующего контракта | PATCH + 1 |
+| Incompatible contract change | Increment MAJOR; reset MINOR and PATCH |
+| Compatible extension | Increment MINOR; reset PATCH |
+| Correction within the current contract | Increment PATCH |
 
-Для нескольких изменений выбирай наибольший требуемый уровень. До выпуска изменения остаются в Unreleased; commit, тег и публикация создаются только при прямом разрешении. Для точного импорта сохраняй commit либо manifest проверенного незакоммиченного снимка по [project-local](project-local.md): номер описывает совместимость, а точные байты устанавливает снимок.
+Use the highest required level when changes are combined. Preserved names alone do not establish compatibility: changed ordinary/strict routing or artifact language can require consumer adaptation. Keep such changes documented under `Unreleased` until a release is authorized.
+
+Use session authorization for commits, tags and publication. For reproducible imports, retain an exact commit or an explicit manifest of an approved uncommitted snapshot under [project-local setup](project-local.md). The version describes compatibility; the snapshot identifies exact bytes.
