@@ -10,16 +10,24 @@ A launch contains the role/basic instruction, unchanged original request and ord
 
 Subject owners prepare assignment content, dependencies, write ownership and revisions. Root receives routing projections in [envelopes](templates/envelope.md). It may check path metadata and availability without opening the artifact. No report-reading fallback replaces inaccessible required input.
 
+Root forwards each new user input unchanged to the assigned source owner under [strict intake](../../codex-orchestration-pact/references/request-intake.md#strict-intake). Record its input identity and pending capture in process state. Resume dependent launches, acceptance and delivery only after the owner's matching source checkpoint; capture completion is not technical or whole-task approval. Root applies owner-identified source revisions and invalidations without interpreting their subject meaning.
+
 ## Launch and acceptance
 
 Reuse ready assignments. Architect resolves a real technical decision and may prepare assignments; decomposer fills a missing graph or resource ownership. Neither is a mandatory relay. Developer owns implementation and integration; reviewers do not repair the results they accept.
 
 Root validates runtime sender, identity/attempt, applicable revision, safe artifact references and permitted transitions. The independent reviewer checks full reports, original criteria, evidence, required snapshots and envelope/report correlation. Root records that receipt, not technical approval.
 
+Before final delivery, require the reviewer's [whole-task acceptance](templates/envelope.md#whole-task-acceptance) for the current source checkpoint and delivered result. A completed queue or approvals of individual assignments alone do not close the task.
+
 For parallel work, apply [dependency and resource rules](../../codex-orchestration-pact/references/parallel-execution.md). Reserve identity/resources before launch, track the native handle and process terminal events once. A cancellation request does not release a possible writer. A successor proceeds when its own gates pass; unrelated work imposes no batch barrier.
+
+## Context selection
+
+For a materially new independent responsibility, use a bounded fresh context when the client supports controlled inheritance. The subject owner selects references to relevant decisions and dependency evidence; root forwards only those references, original source references and the current goal version. Reuse the owner for a narrow correction or continuation with current inputs. A new agent is not proof of a clean context; inherited summaries remain navigation, not authority. No fixed token threshold or compulsory reset is introduced.
 
 ## Progress and interruption
 
-Maintain one current [state](templates/state.md). Report the confirmed stage, material blocker and next transition using owner-supplied process fields. Detailed percentages and stream aggregates are optional. A meaningful stall or repeated action prompts the existing owner to prepare a bounded correction; root does not choose a technical strategy. Existing strict blocker counters remain readable, including the two-no-progress transition when that counter is used.
+Maintain one current [state](templates/state.md). Report the confirmed stage, material blocker and next transition using owner-supplied process fields. A meaningful stall or repeated action prompts the existing owner to prepare a bounded correction; root does not choose a technical strategy. Apply [extended tracking](extended-tracking.md) only for the stated progress, limit, blocker-counter or compatibility condition.
 
 Preserve accepted work, current source references and safe pending transitions across interruptions. Missing roles, artifact access or trustworthy routing metadata block only affected work. Do not introduce a mandatory user-budget question or another state service.

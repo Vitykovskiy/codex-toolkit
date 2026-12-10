@@ -12,24 +12,13 @@ profile: developer
 goal_version: 1
 snapshot: S1
 plan_revision: P1
-stream_id: null
-stream_owner: null
-stream_status: null
 accepts: null
-finding_id: null
-progress: null
-no_progress: null
-completion: null
-stream_completion: null
-process_signal: null
 next_transitions:
   - profile: reviewer
     assignment_id: R01
     attempt: 1
     assignment_path: assignments/R01.yaml
     plan_revision: P1
-    stream_id: null
-    stream_owner: null
     input_revision: G1
     depends_on:
       - assignment_id: A01
@@ -51,22 +40,26 @@ Each transition names a permitted profile, assignment/attempt and existing assig
 
 `resource_claims` uses stable resource IDs and `access: read | write`; an empty list explicitly declares no shared claim. Omission means unknown, not proven independence. Optional owner-supplied `priority` orders competing work; otherwise preserve queue order. Subject owners determine scope, conflicts and invalidations; root applies their process projection.
 
-`invalidated_assignments` identifies affected IDs/attempts under the revised plan. Preserve unaffected work and confirm cancellation before releasing resources. Empty `next_transitions` does not clear the rest of the queue. Legacy `next_transition` remains readable as zero/one transition; if both forms appear they must agree. A path-only transition is usable only with matching known routing fields, otherwise request those fields from its owner.
+`invalidated_assignments` identifies affected IDs/attempts under the revised plan. Preserve unaffected work and confirm cancellation before releasing resources. Empty `next_transitions` does not clear the rest of the queue. See [legacy transitions](../extended-tracking.md#legacy-transitions) for singular and path-only forms.
 
 For `approved`, `accepts` retains the legacy `<assignment_id>/<attempt>` string, with `@<snapshot>` where required, or a nonempty list for a packet. Other statuses use null. The reviewer checks exact full-report correlation; stale or duplicate receipts cannot approve another result.
 
+## Source checkpoints
+
+Only the assigned source owner confirms capture under [strict intake](../../../codex-orchestration-pact/references/request-intake.md#strict-intake). Its completed capture envelope includes `source_checkpoint` with `artifact` (this immutable capture report), `goal_version`, `through_input` (the latest captured input ID), ordered `request_sources` and `coverage: complete | partial`. The full report records source accuracy, the known history boundary and gaps. Root validates the sender/assignment/attempt and matches the captured input boundary against its pending input identities before recording the receipt.
+
+Later envelopes may reference that same checkpoint, without changing its fields. A checkpoint predating a known pending input is not current. Partial coverage releases only the owner's explicitly identified unaffected transitions; unresolved source-dependent work stays blocked. Omission preserves the recorded checkpoint but never confirms a pending input. Capture completion does not establish requirement coverage or independent acceptance.
+
+## Whole-task acceptance
+
+Only an independent review with `status: approved` may add `acceptance_scope: whole_task`. It includes the current complete `source_checkpoint` above, matches its `goal_version`, and binds `accepts` to the exact delivered foreign result with a nonblank snapshot. Its canonical report records whole-task requirement coverage. A missing scope denotes only the assigned review scope; it cannot authorize final delivery by itself.
+
+Root matches this metadata to its recorded source receipt and accepted result identities. A new pending input or affected result change holds final delivery until source reconciliation and review of the affected coverage. Reuse valid component evidence; a new checkpoint does not require repeating unchanged implementation or checks.
+
 ## Blockers and signals
 
-A blocker may use its existing stable `finding_id` and `progress: confirmed | none | unknown`. For `none` or `unknown`, provide nonblank `no_progress.missing_input` and `no_progress.next_check` as process identifiers/actions; subject diagnosis remains in the report. Non-blockers use null blocker fields. Preserve an existing blocker ID across retries rather than hiding stalled work under a new name.
-
-`process_signal` accepts `on_track`, `stalled`, `repeated_action`, `excessive_verification`, `plan_drift`, `goal_drift`, `unknown` or null. A meaningful `status: running` checkpoint may signal a problem but does not complete a dependency. No polling loop or duplicate report is required.
+A `status: running` checkpoint can flag a material stall or drift without completing a dependency. The dispatcher follows the [owner correction rule](../dispatcher-mode.md#progress-and-interruption). See [extended tracking](../extended-tracking.md#blockers-and-signals) for optional signal and blocker fields.
 
 ## Optional progress
 
-Use detailed progress only when requested or already needed by the active strict workflow. Omitted fields remain unknown; do not require them to start ordinary or otherwise ready work.
-
-`completion` is the current plan owner's task aggregate: `plan_revision`, nonnegative `confirmed_weight` and positive `total_weight`, with confirmed weight no greater than total. Replace the aggregate rather than adding receipts. A changed denominator requires a new revision. Required review and delivery count as complete only when confirmed. Missing data is null, never invented zero.
-
-When stream tracking is used, `stream_id` identifies one executable subtask across role handoffs and `stream_owner` names its progress owner as `<assignment_id>/<attempt>`. `stream_completion` uses the same aggregate fields for that subtask. Root accepts updates only from the designated owner and preserves the latest valid estimate when a supporting role returns null.
-
-`stream_status` is `pending`, `running`, `waiting`, `paused`, `blocked` or `completed`. A launched unfinished stream remains active through handoff, review and correction; assignment completion alone does not complete it. Aggregation assignments may use null stream fields. The owner confirms stream completion against its required outcome, review and delivery. Missing legacy mapping remains unknown until it matters; do not rerun accepted work to populate it.
+Use [progress and stream fields](../extended-tracking.md#progress-and-streams) only when requested or already needed by the active strict workflow.

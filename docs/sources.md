@@ -1,5 +1,21 @@
 # Sources and provenance
 
+## Long-task fidelity — 2026-12-10
+
+The following primary sources were read while comparing long-running coding workflows. The changes adapt their relevant mechanisms to the user's reference-only dispatcher requirement; they do not import a third-party workflow, runtime or claimed performance result.
+
+| Source and inspected section | Applied guidance | Boundary |
+|---|---|---|
+| [OpenAI best practices](https://learn.chatgpt.com/guides/best-practices), Plan first; [ExecPlans](https://developers.openai.com/cookbook/articles/codex_exec_plans), self-contained plans | Recover from durable source, plan and result references | The recipe is archived; the current guide still references execution plans. No historical model setting is adopted |
+| [Anthropic Managed Agents](https://www.anthropic.com/research/managed-agents), The session is not Claude's context window | Preserve original events outside compacted context and distinguish durable storage from context selection | Toolkit instructions cannot supply an unavailable event log or enforce host permissions |
+| [GSD Core phase loop](https://github.com/open-gsd/gsd-core/blob/next/docs/explanation/the-phase-loop.md), Execute and Verify; [planning artifacts](https://github.com/open-gsd/gsd-core/blob/next/docs/reference/planning-artifacts.md), requirements and state | Bounded contexts, numbered criteria and whole-goal coverage | Fresh context is selected by responsibility, not a fixed window threshold or mandatory role chain |
+| [GitHub Spec Kit](https://github.github.com/spec-kit/reference/agentic-sdd.html), Analyze, Implement and Converge | Check source/plan/task consistency and missing implementation coverage | A generated specification remains subordinate to original user sources |
+| [Ralph](https://ghuntley.com/ralph/), one item per loop; [loop mechanics](https://github.com/ghuntley/how-to-ralph-wiggum#loop-mechanics) | Use persisted sources and bounded progress between contexts | The original external loop differs from a same-session plugin; no loop or compulsory reset is installed |
+| [Cursor scaling agents](https://cursor.com/blog/scaling-agents), Planners and workers; [Anthropic harness design](https://www.anthropic.com/research/harness-design-long-running-apps), Architecture and Iterating | Separate implementation from evaluation and retain only needed coordination roles | These experiments do not establish zero drift or comparative savings for this toolkit |
+| [LangGraph workflows](https://docs.langchain.com/oss/python/langgraph/workflows-agents) and [persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | Distinguish program-enforced transitions and durable state from prompt instructions | No framework dependency or new enforcement service is introduced |
+
+The mandatory source checkpoint, exact correction capture and whole-task acceptance gates are toolkit policy choices for the user's reported compaction failure. They preserve prior role and evidence boundaries. Source inspection and independent instruction review do not demonstrate successful client execution or measured efficiency.
+
 ## Explicit Astra selection — 2026-12-10
 
 The [Subagents documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents), sections Choosing models and reasoning, Custom agents and Global settings, was read for parent inheritance and the precedence of custom-agent fields, explicit spawn values and configured defaults. The [usage guidance](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex), sections How tasks use your allowance and How can I review my usage, distinguishes usage from message counts and identifies model, effort and speed as usage factors.

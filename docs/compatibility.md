@@ -26,7 +26,9 @@ Ordinary coordination accepts bounded assignments, concise subject results and m
 
 Only explicit/resumed `dispatcher_only` restricts root to process metadata and artifact references. Subject owners write and read the needed reports. A prompt rule cannot prevent a client from inheriting or automatically delivering other context; follow the [strict dispatcher procedure](../skills/codex-long-orchestration/SKILL.md) without claiming technical isolation or forcing a restart because content was already delivered.
 
-Parallel work uses actual client capacity, native completion and distinct write ownership. The toolkit introduces no scheduler. Strict consumers keep the existing report/envelope/state keys and the documented handling of legacy singular transitions; only consumers using that protocol need its schemas. Ordinary work does not require those files or weighted progress records.
+Strict source capture and final coverage now follow [request intake](../skills/codex-orchestration-pact/references/request-intake.md#strict-intake). Consumers retain exact input records, source checkpoints and whole-task acceptance metadata; older active tasks reconcile missing confirmation before affected work proceeds. Existing report top-level keys and version 1 remain readable, but satisfying the old format alone does not satisfy these new source and delivery gates. Native immutable history, access restrictions and enforced transitions require host capabilities; no collector or scheduler is installed by this change. Independent review still judges semantic fidelity.
+
+Parallel work uses actual client capacity, native completion and distinct write ownership. The toolkit introduces no scheduler. Strict consumers keep existing report/envelope/state fields and read [extended tracking](../skills/codex-long-orchestration/references/extended-tracking.md) only for its stated conditions; the shorter examples do not remove optional or legacy fields. Ordinary work does not require those files or weighted progress records.
 
 ## Installation and evidence
 
