@@ -49,7 +49,7 @@ The [core verification rule](references/core-contract.md#verification-and-permis
 
 ### Model and reasoning selection
 
-Read [model selection](references/model-selection.md) only when selecting or changing a configured profile. Existing TOML values remain authoritative; availability alone does not justify another agent or deeper reasoning.
+Apply the [model budget](references/core-contract.md#model-budget) before delegation: ordinary roles use Sol or their bounded Luna/Terra profile; Astra and Astra Max require explicit user selection. Read [model selection](references/model-selection.md) for profile details. Existing TOML values remain authoritative; resolve model and effort before spawning, including under an Astra parent.
 
 ### Efficiency per accepted task
 
