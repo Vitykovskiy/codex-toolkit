@@ -55,7 +55,7 @@ Each `SKILL.md` identifies its result and the conditions for reading `references
 | Cross-part acceptance | [integration_reviewer](agents/integration-reviewer.toml) | — |
 | A quality-campaign phase | [quality_owner](agents/quality-owner.toml) | [Astra](agents/quality-owner-astra.toml), [Astra max](agents/quality-owner-astra-max.toml), [Terra](agents/quality-owner-terra.toml) |
 
-Role names preserve their authority regardless of model. The configured model and effort remain in each TOML file; consult [selection policy](skills/codex-orchestration-pact/SKILL.md#model-and-reasoning-selection) when choosing or changing a profile. Configuration is separate from actual client availability and loading; see [compatibility](docs/compatibility.md).
+Role names preserve their authority regardless of model. Ordinary work uses Sol or its bounded Luna/Terra profile. Astra variants are retained for explicit user selection; Astra Max requires an explicit Max request for that work. An Astra main chat does not authorize Astra subagents. The [model budget](skills/codex-orchestration-pact/references/core-contract.md#model-budget) owns this boundary; TOMLs own exact model and effort values. See [consumer defaults](docs/project-local.md#subagent-model-defaults) and [compatibility](docs/compatibility.md) for actual configuration and loading.
 
 ## Design and Figma
 

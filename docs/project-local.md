@@ -20,13 +20,27 @@ Adapt the compact [AGENTS fragment](../skills/codex-orchestration-pact/reference
 
 Profile links start with `../skills/` relative to the toolkit's `agents/` directory. In consumer copies, replace only that prefix with `../../.agents/skills/`, relative to `.codex/agents/`. Verify targets remain inside the intended project. Preserve original profile bytes in the source snapshot and record the adaptation separately. Keep configured model/effort values unless their change is authorized.
 
+## Subagent model defaults
+
+During an authorized adoption of the [model budget](../skills/codex-orchestration-pact/references/core-contract.md#model-budget), merge these fields into the consumer's `.codex/config.toml`, preserving unrelated settings and deliberate user overrides:
+
+```toml
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"
+```
+
+Both fields prevent generic agents from inheriting an Astra parent's model and effort. Existing custom-agent fields and explicit spawn values take precedence, so use the baseline named profile for ordinary work and retain the pre-spawn Astra gate. Follow [documented precedence](https://learn.chatgpt.com/docs/agent-configuration/subagents); if the client cannot apply these settings, use supported explicit choices or report the limitation. The snippet neither changes the main-chat picker nor configures ChatGPT Work.
+
+Record adopted defaults and preserved overrides in local adaptations. Copying this documentation alone applies no runtime setting.
+
 ## Conditional dependencies
 
 Selective import is an advanced option, not a required user choice. Keep every source needed by the supported workflows accessible and import complete dependent skill directories. A missing conditional procedure blocks only work that needs it; report its exact path instead of silently substituting a global same-name skill.
 
 | Needed action | Source to keep available |
 |---|---|
-| Common scope, verification, language and source handling | `codex-orchestration-pact/references/core-contract.md` and its containing skill |
+| Common scope, model budget, verification, language and source handling | `codex-orchestration-pact/references/core-contract.md` and its containing skill |
 | Ordinary coordination or profile selection | Orchestration router; model/source-discovery references only when needed |
 | Implementation or code acceptance | `codex-development-pact`; detailed readability examples only for a concrete readability issue |
 | Documentation or durable instruction authoring/review | `codex-documentation-pact`; scoped audit for authoring or assigned review of instructions, profiles, tool descriptions or routing |
@@ -61,4 +75,4 @@ Track imported sources, provenance and durable project rules under the project's
 
 Apply the coherent bundle and its updated AGENTS fragment together. Remove superseded copied ordinary-dispatch restrictions and mandatory progress bookkeeping only in the authorized imported/adapted scope; preserve deliberate project-specific requirements. Keep user chat in the user's language and new artifacts in English under the shared contract.
 
-Preserve strict schema compatibility for consumers that use formal state/envelopes. Existing profiles keep their names and settings. Verify the intended project-local source and configuration through the actual client when such a check is authorized; source inspection alone does not establish loading or savings. See [compatibility](compatibility.md).
+Preserve strict schema compatibility for consumers that use formal state/envelopes. Existing profiles keep their names and pinned settings, while Astra selection becomes explicit-only. Reconcile older automatic Astra routes and generic subagent defaults within the authorized update scope, including resumed routing descriptors; preserve deliberate user overrides. Verify the intended project-local source and configuration through the actual client when such a check is authorized; source inspection alone does not establish loading or savings. See [compatibility](compatibility.md).

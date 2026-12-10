@@ -13,6 +13,8 @@ A ready local task stays with one owner. Use only the skill matching the actual 
 
 For actual delegation or independent acceptance, use the [route table](.agents/skills/codex-orchestration-pact/SKILL.md#portable-route-table). Ordinary coordination may assign bounded work, inspect concise results and relevant evidence, and synthesize delivery. Behavior-changing implementation retains independent review. A ready specification needs no planning relay or formal reporting schema.
 
+Apply the core [model budget](.agents/skills/codex-orchestration-pact/references/core-contract.md#model-budget) before spawning: ordinary work uses Sol or its bounded Luna/Terra profile; Astra and Astra Max require explicit user selection for that work. Resolve both model and effort instead of inheriting an Astra main chat.
+
 Only an explicitly requested or resumed `dispatcher_only` workflow uses [long orchestration](.agents/skills/codex-long-orchestration/SKILL.md) and its reference-only dispatcher. Task length, file count and ordinary continuity do not activate it. A product-quality campaign likewise needs explicit authorization.
 
 Use existing permitted tools and checks. New auxiliary verification/process automation requires a separate direct user request. Report excluded or unavailable checks accurately; an instruction edit does not authorize running the edited procedure.

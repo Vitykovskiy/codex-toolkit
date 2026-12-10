@@ -14,6 +14,14 @@ Keep delegated work bounded by an outcome, scope, source references, constraints
 
 Behavior-changing implementations require one independent review. Other work follows its task or risk-specific review contract. An author cannot approve its own result.
 
+## Model budget
+
+Use Sol 6.2 for ordinary coordination and subject work; retain bounded Luna/Terra roles. Before delegation, resolve both model and effort through an allowed named profile or explicit supported settings instead of inheriting an Astra parent.
+
+Select Astra only for work the user explicitly assigns to Astra. Astra Max additionally requires an explicit Max request. A main-chat model choice covers that chat, not its subagents. Difficulty, retries, available capacity and general autonomy do not authorize Astra escalation. Reuse scoped authorization for a continuation; return unrelated downstream work to its ordinary profile.
+
+If the host cannot apply the permitted choice, keep work with an allowed owner or report the exact limitation. Higher-priority runtime instructions still govern; this contract cannot change the current chat's selected model. Required independent review remains separate and can use Sol.
+
 ## Verification and permissions
 
 Use existing permitted checks and ordinary source reading in proportion to the affected contracts and remaining risk. Repeat a check only for changed evidence, an uncovered criterion or a resolvable inconclusive result. Creating tests, validators, checking scripts or process automation requires a separate direct user request, including temporary code and new cases in existing test files. Requested product implementation remains permitted.
