@@ -15,29 +15,6 @@ accepted_results: []
 invalidated_assignments: []
 resource_reservations: []
 checkpoint: null
-completion: null
-streams: {}
-process_signal: null
-cost:
-  authority: not_set
-  limit: not_set
-  cumulative:
-    tokens_spent: unknown
-    subject_assignments: 0
-    continuations: 0
-  increments: []
-  launch_set:
-    id: null
-    known_remaining: unknown
-    reservations: []
-blockers:
-  - finding_id: F01
-    criterion: A09
-    progress: none
-    consecutive_without_confirmed_progress: 1
-    no_progress:
-      missing_input: "Required verification result"
-      next_check: "R01"
 ```
 
 ## Activity and acceptance
@@ -48,14 +25,16 @@ Reserve assignment identity and shared resources before launch; bind the native 
 
 Continue each ready branch when its own dependencies and resources allow it. Missing required identity or ambiguous activity blocks only affected/conflicting work. Root uses process fields; subject owners verify source currency and evidence.
 
+## Source and delivery gates
+
+Keep pending user input identities and the latest confirmed [source checkpoint](envelope.md#source-checkpoints) with its owner receipt in the existing `checkpoint` metadata; retain unrelated checkpoint data. Update `request_sources` and the goal reference from the owner's projection, preserving source order. A known pending input or an unconfirmed history boundary holds affected transitions until reconciled. A legacy checkpoint without source confirmation remains unconfirmed; restore the needed source receipt through its owner rather than treating missing metadata as success.
+
+Record [whole-task acceptance](envelope.md#whole-task-acceptance) in `accepted_results` against the current checkpoint and exact delivered result. Final delivery requires that receipt; an empty queue, existing artifact or progress percentage is insufficient. Root checks these process gates without opening subject reports.
+
 ## Optional progress and limits
 
-`completion`, `streams` and `process_signal` preserve the optional fields in the [envelope](envelope.md#optional-progress). Keep the latest valid owner-confirmed estimates across handoffs; null means unavailable. Do not create a new plan or repeat work merely to populate legacy missing fields. A stage/blocker/next-transition update is sufficient when detailed tracking is unnecessary.
-
-`cost` preserves only known usage and an explicit user limit. With no limit, keep `limit: not_set` without asking for a budget. Unknown usage or reserves are `unknown`, not zero; missing optional telemetry does not block permitted work. If a limit exists, use the common known remainder and active reservations rather than giving every branch the full remainder. Apply each identified `increments` entry to `cumulative` once; a new `launch_set` does not erase active reservations. No collector or meter is introduced.
-
-When an existing blocker counter is used, retain stable `finding_id`, last `progress` and `no_progress` fields. `none`/`unknown` increments `consecutive_without_confirmed_progress`; `confirmed` resets it; duplicate receipts do neither. Two consecutive unconfirmed attempts trigger a bounded correction by the current decision owner. A material stall or drift signal can trigger that correction earlier. Root records the prepared transition without interpreting subject diagnosis.
+A stage, material blocker and next transition suffice for routine updates. Use [extended tracking](../extended-tracking.md) for applicable progress, cost and existing blocker counters, including handling an explicit user limit.
 
 ## Compatibility and resume
 
-Keep version 1 and the existing keys. Normalize legacy `next_transition` to a zero/one-item queue. Missing fields remain unknown; restore only what the next safe action needs. Preserve active and accepted work, original request/correction order and optional existing progress/cost state. Strict root reads its state, not subject handoffs or reports. Use [continuity](../continuity.md) for the resume decision.
+Keep version 1 and the existing keys. Apply [legacy transition normalization](../extended-tracking.md#legacy-transitions) when needed. Missing fields remain unknown. Preserve active and accepted work and original request/correction order. Follow [continuity](../continuity.md) to restore the state needed for the next safe action.

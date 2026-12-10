@@ -40,7 +40,9 @@ risks: []
 next_action: null
 ```
 
-Retain exactly these six top-level keys. Put source references, coverage and material scope decisions in existing `result` fields. `assignment` identifies this report. Its `snapshot` is required for import, cross-tree transfer, parallel writing, release, security or an assignment that requires it.
+Retain exactly these six top-level keys. Put source references, coverage and material scope decisions in existing `result` fields. `assignment` identifies this report. Its `snapshot` is required for import, cross-tree transfer, parallel writing, release, security, strict whole-task acceptance or an assignment that requires it.
+
+For strict work, apply [requirement coverage](../request-intake.md#requirement-coverage). Keep the source checkpoint and source-to-requirement-to-assignment-to-evidence mapping in `result`; reuse references instead of repeating source text. A review within a bounded scope records that scope. Whole-task acceptance records `result.coverage.scope: whole_task`, the current source checkpoint and evidence for every required criterion, including relevant unchanged and integrated behavior. The compact envelope exposes only the corresponding [acceptance metadata](../../../codex-long-orchestration/references/templates/envelope.md#whole-task-acceptance).
 
 Only an independent reviewer or integration reviewer may return `approved`; incomplete, `paused` or `blocked` results are not accepted. `completed` denotes implementation completion. Required unrun or unsupported criteria prevent `approved`.
 

@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+### Long-task source fidelity
+
+Strict long orchestration captures original user inputs and ordered corrections through an existing authorized subject owner, binds goal versions to their sources, and reconciles source checkpoints before dependent work or delivery. Whole-task acceptance traces every current requirement through assignments to exact accepted evidence, including relevant unchanged and integrated behavior. Existing scoped reviews and unaffected evidence remain reusable; no mandatory intake role, extra registry or fixed context-reset interval is introduced.
+
+Keep reference-only dispatch, independent acceptance, immutable completed reports and one current process state. Main state/envelope examples omit optional tracking; a conditional reference preserves progress, streams, explicit limits, blocker counters and legacy transition semantics. Public skill/profile names, models, report top-level keys and version 1 remain supported.
+
+The new strict source and delivery gates require consumer workflow adaptation even though older field formats remain readable. Changes stay unreleased under the existing versioning policy. This PR adds instructions and references only; host-enforced capture/isolation, installation, runtime behavior and token savings are not established.
+
 ### Lean instruction workflows
 
 Follow-up review fixes retain the scoped instruction audit for authoring and assigned read-only review, including standalone profiles and consumer imports. Routine development and review keep unconditional criteria for the simplest sufficient whole mechanism, one owner per changing domain rule, and derived values unless separate state or synchronization serves a necessary function; detailed explanations remain conditional.
