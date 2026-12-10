@@ -16,6 +16,12 @@ The following primary sources were read while comparing long-running coding work
 
 The mandatory source checkpoint, exact correction capture and whole-task acceptance gates are toolkit policy choices for the user's reported compaction failure. They preserve prior role and evidence boundaries. Source inspection and independent instruction review do not demonstrate successful client execution or measured efficiency.
 
+## Explicit Astra selection — 2026-12-10
+
+The [Subagents documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents), sections Choosing models and reasoning, Custom agents and Global settings, was read for parent inheritance and the precedence of custom-agent fields, explicit spawn values and configured defaults. The [usage guidance](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex), sections How tasks use your allowance and How can I review my usage, distinguishes usage from message counts and identifies model, effort and speed as usage factors.
+
+Making Astra and Astra Max explicit-only is the user's budget decision, not a measured claim that those models waste work. The policy preserves ordinary Sol roles and independent review, sets consumer generic-agent defaults explicitly, and introduces no benchmark or runtime evaluation. Existing main chats and installed consumer configurations are outside this source change.
+
 ## Instruction optimization — 2026-12-09
 
 The following official pages were read for the instruction refactor. They support design choices, not a measured saving or observed client behavior. Existing dated entries below remain historical provenance; current normative behavior is defined in the skill sources.

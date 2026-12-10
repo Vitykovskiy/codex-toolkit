@@ -12,6 +12,12 @@ Keep reference-only dispatch, independent acceptance, immutable completed report
 
 The new strict source and delivery gates require consumer workflow adaptation even though older field formats remain readable. Changes stay unreleased under the existing versioning policy. This PR adds instructions and references only; host-enforced capture/isolation, installation, runtime behavior and token savings are not established.
 
+### Explicit Astra selection
+
+Make Astra opt-in for work explicitly assigned to it by the user; Astra Max additionally requires an explicit Max request. Keep ordinary work and independent review on their Sol profiles and preserve bounded Luna/Terra roles. Apply the compact model budget before delegation, including strict/resumed routing; parent model selection, task complexity and retries no longer authorize Astra subagents.
+
+Mark all nine Astra profiles as explicit-only in their descriptions and instructions, preserving names, pinned model/effort values and role authority. Route narrow Terra handoffs to the corresponding Sol owner. Document Sol/medium defaults for generic Codex subagents, configuration precedence and the limit of prompt-level controls. Consumers must adopt the updated rules and defaults together; this changes selection compatibility and requires a MAJOR release when released. No release, consumer installation, runtime execution or measured saving is included.
+
 ### Lean instruction workflows
 
 Follow-up review fixes retain the scoped instruction audit for authoring and assigned read-only review, including standalone profiles and consumer imports. Routine development and review keep unconditional criteria for the simplest sufficient whole mechanism, one owner per changing domain rule, and derived values unless separate state or synchronization serves a necessary function; detailed explanations remain conditional.
