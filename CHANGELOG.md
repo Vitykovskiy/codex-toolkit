@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Astra 6.3 profiles
+
+Move all nine Astra profiles from `gpt-6.2-astra` to `gpt-6.3-astra`, retaining public names, role authority, five `high` and four `max` efforts, and explicit-only selection. Ordinary work and generic subagent defaults stay on `gpt-6.2-sol`; Luna/Terra settings remain unchanged.
+
+Document the official model and migration sources, consumer profile updates, and the Codex CLI 0.177.1 minimum for ChatGPT login. Keep historical provenance and the release number unchanged. Client installation, runtime execution and measured savings are outside this change.
+
 ### Long-task source fidelity
 
 Strict long orchestration captures original user inputs and ordered corrections through an existing authorized subject owner, binds goal versions to their sources, and reconciles source checkpoints before dependent work or delivery. Whole-task acceptance traces every current requirement through assignments to exact accepted evidence, including relevant unchanged and integrated behavior. Existing scoped reviews and unaffected evidence remain reusable; no mandatory intake role, extra registry or fixed context-reset interval is introduced.

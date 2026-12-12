@@ -1,7 +1,7 @@
 name = "architect_astra_max"
 description = "Explicit user-requested Astra Max architecture decision only."
 sandbox_mode = "workspace-write"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "max"
 developer_instructions = """
 Apply the [core contract](../skills/codex-orchestration-pact/references/core-contract.md), reusing it while current.
