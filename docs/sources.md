@@ -1,5 +1,16 @@
 # Sources and provenance
 
+## Astra 6.3 — 2026-12-12
+
+| Source and inspected section | Applied guidance | Boundary |
+|---|---|---|
+| [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), model identifier and reasoning effort | Pin Astra profiles to `gpt-6.3-astra`; retain their supported `high` and `max` efforts | Model support does not establish account availability or successful profile loading |
+| [Latest-model migration guide](https://developers.openai.com/api/docs/guides/latest-model#migrating-from-gpt-62-astra), migrating from GPT-6.2 Astra | Change the Astra model while retaining compatible effort and tool settings | Optional new modes are outside this migration |
+| [Codex Models](https://learn.chatgpt.com/docs/models?surface=cli), recommended models and CLI examples | Retain `gpt-6.2-sol` for ordinary work and generic subagent defaults | Astra's version change does not imply a Sol version change |
+| [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), Astra 6.3 availability and CLI requirement | Document Codex CLI 0.177.1 or later when signing in with ChatGPT | Actual access depends on the account and host; repository changes do not update clients |
+
+The explicit-only Astra and Astra Max budget remains toolkit policy. Historical 6.2 entries below retain their original provenance. This migration establishes source configuration, not observed runtime behavior or measured savings.
+
 ## Long-task fidelity — 2026-12-10
 
 The following primary sources were read while comparing long-running coding workflows. The changes adapt their relevant mechanisms to the user's reference-only dispatcher requirement; they do not import a third-party workflow, runtime or claimed performance result.
