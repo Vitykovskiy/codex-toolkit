@@ -18,9 +18,11 @@ Document the official model and migration sources, consumer profile updates, and
 
 ### Long-task source fidelity
 
-Strict long orchestration captures original user inputs and ordered corrections through an existing authorized subject owner, binds goal versions to their sources, and reconciles source checkpoints before dependent work or delivery. Whole-task acceptance traces every current requirement through assignments to exact accepted evidence, including relevant unchanged and integrated behavior. Existing scoped reviews and unaffected evidence remain reusable; no mandatory intake role, extra registry or fixed context-reset interval is introduced.
+Strict long orchestration captures original user inputs and ordered corrections through an existing authorized subject owner, binds goal versions to their sources, and reconciles source checkpoints before dependent work or delivery. Trace every current requirement through assignments to evidence for the exact delivered result, including relevant unchanged and integrated behavior.
 
-Keep reference-only dispatch, independent acceptance, immutable completed reports and one current process state. Main state/envelope examples omit optional tracking; a conditional reference preserves progress, streams, explicit limits, blocker counters and legacy transition semantics. Public skill/profile names, models, report top-level keys and version 1 remain supported.
+Make independent whole-task acceptance conditional on explicit requirements or uncovered integration risks. A designated owner can report full completion through an explicit delivery gate. Required scoped reviews remain mandatory. Owner completion never counts as approval. Reuse current approvals and unaffected evidence across handoffs.
+
+Keep reference-only dispatch, immutable completed reports and one current process state. Main state/envelope examples omit optional tracking. A conditional reference preserves progress, streams, explicit limits, blocker counters and legacy transition semantics. Public skill/profile names, models, report top-level keys and version 1 remain supported.
 
 The new strict source and delivery gates require consumer workflow adaptation even though older field formats remain readable. Changes stay unreleased under the existing versioning policy. This PR adds instructions and references only; host-enforced capture/isolation, installation, runtime behavior and token savings are not established.
 

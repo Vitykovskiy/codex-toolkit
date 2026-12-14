@@ -1,6 +1,6 @@
 # Dispatcher envelope
 
-Use only in `dispatcher_only`. Carry process metadata and references, not task summaries, criteria, findings or report excerpts. Root validates identity, native sender, path safety and permitted transitions; the independent reviewer checks the full report and supporting evidence.
+Use only in `dispatcher_only`. Carry process metadata and references only. Keep summaries, criteria, findings and evidence in the subject reports. Root validates identity, native sender, path safety and permitted transitions.
 
 ```yaml
 status: completed
@@ -50,11 +50,33 @@ Only the assigned source owner confirms capture under [strict intake](../../../c
 
 Later envelopes may reference that same checkpoint, without changing its fields. A checkpoint predating a known pending input is not current. Partial coverage releases only the owner's explicitly identified unaffected transitions; unresolved source-dependent work stays blocked. Omission preserves the recorded checkpoint but never confirms a pending input. Capture completion does not establish requirement coverage or independent acceptance.
 
+## Delivery gate
+
+Only the assigned source owner may supply `delivery_gate` under the [coverage rule](../../../codex-orchestration-pact/references/request-intake.md#requirement-coverage). Bind it to the envelope's current complete `source_checkpoint`, `goal_version` and `plan_revision`. Name the assignment and attempt responsible for the final receipt. For example, a standalone research report with no required reviews can use:
+
+```yaml
+delivery_gate:
+  required_status: completed
+  assignment_id: A01
+  attempt: 1
+  depends_on: []
+```
+
+Use `required_status: approved` for independent whole-task acceptance. List required predecessor results and separate scoped approvals in `depends_on` using the [transition bindings](#correlation-and-transitions) above. An explicit empty list means none. A final review covering a scoped criterion needs no dependency on itself. Check these dependencies at delivery so an author can submit work for review before all approvals arrive.
+
+For each `approved` dependency, also bind `review_assignment: <assignment_id>/<attempt>` to the designated independent review. Match its recorded approval and `accepts` to the exact producer, attempt, goal version and snapshot. If `R01/1` and `R02/1` check different required criteria on `A01/1@S1`, require both receipts. Missing, ambiguous or invalidated bindings block delivery, including after resume.
+
+Root matches the final sender, assignment, attempt, required status, source checkpoint, goal and plan revisions, exact result snapshots and deliverable references to the recorded work. Require every listed dependency. A partial checkpoint, pending input, changed result or conflicting metadata holds delivery until reconciled. A missing gate never permits owner-only delivery. Preserve valid [legacy whole-task approvals](#whole-task-acceptance).
+
+### Owner completion
+
+Only an explicit `completed` gate permits the designated owner to issue a final receipt with `status: completed`, `completion_scope: whole_task`, a nonblank `snapshot` identifying the delivered result, and `accepts: null`. Omit `acceptance_scope`. The owner's report must establish full coverage. Ordinary completion, individual approvals and capture receipts alone cannot close the task. Owner completion never satisfies an approval dependency.
+
 ## Whole-task acceptance
 
 Only an independent review with `status: approved` may add `acceptance_scope: whole_task`. It includes the current complete `source_checkpoint` above, matches its `goal_version`, and binds `accepts` to the exact delivered foreign result with a nonblank snapshot. Its canonical report records whole-task requirement coverage. A missing scope denotes only the assigned review scope; it cannot authorize final delivery by itself.
 
-Root matches this metadata to its recorded source receipt and accepted result identities. A new pending input or affected result change holds final delivery until source reconciliation and review of the affected coverage. Reuse valid component evidence; a new checkpoint does not require repeating unchanged implementation or checks.
+An existing whole-task approval for the current checkpoint and exact result remains valid without a new gate or duplicate review. Reuse unaffected evidence after a change and refresh the affected coverage under the current [delivery gate](#delivery-gate).
 
 ## Blockers and signals
 

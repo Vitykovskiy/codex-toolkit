@@ -31,7 +31,7 @@ The following primary sources were read while comparing long-running coding work
 | [Cursor scaling agents](https://cursor.com/blog/scaling-agents), Planners and workers; [Anthropic harness design](https://www.anthropic.com/research/harness-design-long-running-apps), Architecture and Iterating | Separate implementation from evaluation and retain only needed coordination roles | These experiments do not establish zero drift or comparative savings for this toolkit |
 | [LangGraph workflows](https://docs.langchain.com/oss/python/langgraph/workflows-agents) and [persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | Distinguish program-enforced transitions and durable state from prompt instructions | No framework dependency or new enforcement service is introduced |
 
-The mandatory source checkpoint, exact correction capture and whole-task acceptance gates are toolkit policy choices for the user's reported compaction failure. They preserve prior role and evidence boundaries. Source inspection and independent instruction review do not demonstrate successful client execution or measured efficiency.
+The toolkit requires source checkpoints, exact correction capture and full requirement coverage to address the reported compaction failure. The [whole-task review rule](../skills/codex-orchestration-pact/references/request-intake.md#requirement-coverage) makes independent acceptance conditional while preserving required scoped reviews. These are toolkit policy choices. Source inspection and independent instruction review do not demonstrate successful client execution or measured efficiency.
 
 ## Explicit Astra selection — 2026-12-10
 

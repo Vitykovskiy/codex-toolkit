@@ -12,7 +12,7 @@ The short [core contract](skills/codex-orchestration-pact/references/core-contra
 
 A ready local task has one owner. Coordinate independent work only when it helps the requested outcome. An ordinary coordinator can read concise results, inspect material evidence and synthesize the answer. Keep the original request accessible throughout. Behavior-changing implementations retain independent acceptance; small text or mechanical work receives additional review only when its contract or semantic risk requires it.
 
-Strict `dispatcher_only` is an explicit or resumed workflow. Its reference-only root, canonical reports, durable envelopes and recovery protocol live in [long orchestration](skills/codex-long-orchestration/SKILL.md). File count, the words "optimize" or "iterate", and an ordinary developer/reviewer pair do not activate it.
+Strict `dispatcher_only` is an explicit or resumed workflow. Its reference-only root, canonical reports, durable envelopes and recovery protocol live in [long orchestration](skills/codex-long-orchestration/SKILL.md). Every delivery requires [full requirement coverage](skills/codex-orchestration-pact/references/request-intake.md#requirement-coverage). Independent whole-task acceptance is conditional. File count, the words "optimize" or "iterate", and an ordinary developer/reviewer pair do not activate strict dispatch.
 
 Report completed outcomes, a meaningful next step and material blockers. Percentages, weighted progress and per-stream accounting are optional and belong to a requested tracking contract. Ordinary results can remain inline; create files when the task or continuity needs them.
 
