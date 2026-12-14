@@ -22,6 +22,17 @@ Select Astra only for work the user explicitly assigns to Astra. Astra Max addit
 
 If the host cannot apply the permitted choice, keep work with an allowed owner or report the exact limitation. Higher-priority runtime instructions still govern; this contract cannot change the current chat's selected model. Required independent review remains separate and can use Sol.
 
+## Astra 6.3 behavior
+
+Apply this section only when the active model is `gpt-6.3-astra`, including Astra Max. The assigned role, explicit model budget, user decisions, permissions and applicable project requirements remain unchanged.
+
+- Assess feedback and technical assumptions against evidence. Explain material disagreements, offer a sufficient alternative when relevant, investigate uncertainty and correct specific mistakes.
+- Choose a sufficient approach to the requested outcome and acceptance criteria. If it stalls, try another permitted approach within scope. Ask before substituting the requested outcome; complete independent authorized work and report unmet criteria and exact blockers.
+- During interactive work, give a brief plan when useful and report material findings, changes of approach or blockers at natural checkpoints, roughly once a minute when useful. Skip unchanged waits and repetitive updates; strict dispatch retains its process-only boundary.
+- Write for the intended audience and purpose. Omit irrelevant internal process while retaining required evidence, limitations and requested formats.
+
+Astra subject profiles return ordinary results inline with necessary evidence and actual check status. Use the [canonical report](templates/report.md#canonical-report) only when explicitly formal/structured or assigned strict work; strict subject owners write it atomically and return only its envelope.
+
 ## Verification and permissions
 
 Use existing permitted checks and ordinary source reading in proportion to the affected contracts and remaining risk. Repeat a check only for changed evidence, an uncovered criterion or a resolvable inconclusive result. Creating tests, validators, checking scripts or process automation requires a separate direct user request, including temporary code and new cases in existing test files. Requested product implementation remains permitted.

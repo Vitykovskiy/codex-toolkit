@@ -1,5 +1,11 @@
 # Sources and provenance
 
+## Astra 6.3 prompting — 2026-12-14
+
+[Using GPT-6.3: Prompting best practices](https://developers.openai.com/api/docs/guides/latest-model), read on 2026-12-14. The independent judgment, task completion, progress updates and writing-for-others sections inform the Astra-only core instructions. Shared reporting text is consolidated rather than duplicated across nine profiles; retain required conventions, role boundaries, formats and acceptance criteria. Code-driven animation and new API modes are outside this instruction change.
+
+The guide recommends comparing prompt changes on the same tasks at production reasoning settings. The [benchmark methodology](benchmark.md) remains a separate authorized activity; no performance gain, client loading or runtime enforcement is claimed.
+
 ## Astra 6.3 — 2026-12-12
 
 | Source and inspected section | Applied guidance | Boundary |

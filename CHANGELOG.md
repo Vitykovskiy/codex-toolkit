@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Astra 6.3 prompting
+
+Apply the official Astra 6.3 prompting guidance through one model-specific section of the core contract: evidence-based disagreement and correction, alternative permitted approaches, completion of independent work despite partial blockers, brief material progress updates and audience-focused writing. Shorten the nine Astra profile instructions by centralizing their common reporting contract and retaining role-specific duties and explicit selection gates.
+
+Preserve all 22 profile names, configured model/effort values, independent acceptance, permissions and strict-dispatch boundaries. Sol, Luna and Terra instructions remain unchanged apart from the shared contract's explicitly Astra-only section. Adopt the updated core and Astra profiles together. Changes remain unreleased; client loading, independent acceptance and comparative model performance are not established by source edits.
+
 ### Astra 6.3 profiles
 
 Move all nine Astra profiles from `gpt-6.2-astra` to `gpt-6.3-astra`, retaining public names, role authority, five `high` and four `max` efforts, and explicit-only selection. Ordinary work and generic subagent defaults stay on `gpt-6.2-sol`; Luna/Terra settings remain unchanged.
