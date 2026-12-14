@@ -57,6 +57,8 @@ Each `SKILL.md` identifies its result and the conditions for reading `references
 
 Role names preserve their authority regardless of model. Ordinary work uses Sol or its bounded Luna/Terra profile. Astra variants are retained for explicit user selection; Astra Max requires an explicit Max request for that work. An Astra main chat does not authorize Astra subagents. The [model budget](skills/codex-orchestration-pact/references/core-contract.md#model-budget) owns this boundary; TOMLs own exact model and effort values. See [consumer defaults](docs/project-local.md#subagent-model-defaults) and [compatibility](docs/compatibility.md) for actual configuration and loading.
 
+The shared contract's [Astra 6.3 behavior](skills/codex-orchestration-pact/references/core-contract.md#astra-63-behavior) applies only to that active model, including Max. It supports independent judgment and authorized task completion without changing the role or model-selection boundaries.
+
 ## Design and Figma
 
 Visual criteria cover composition, typography, color, content and relevant states. An audit returns evidence and sufficient corrections within its authorized scope. Figma adds editable structure, component/instance relationships, stable references and recovery after uncertain writes. Read the corresponding procedure only for the action being performed.
