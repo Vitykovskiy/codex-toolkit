@@ -16,9 +16,9 @@ Root forwards each new user input unchanged to the assigned source owner under [
 
 Reuse ready assignments. Architect resolves a real technical decision and may prepare assignments; decomposer fills a missing graph or resource ownership. Neither is a mandatory relay. Developer owns implementation and integration; reviewers do not repair the results they accept.
 
-Root validates runtime sender, identity/attempt, applicable revision, safe artifact references and permitted transitions. The independent reviewer checks full reports, original criteria, evidence, required snapshots and envelope/report correlation. Root records that receipt, not technical approval.
+Root validates runtime sender, identity/attempt, applicable revision, safe artifact references and permitted transitions. The designated subject owner or required reviewer checks full reports, original criteria, evidence, required snapshots and envelope/report correlation. Root records the receipt and has no technical approval authority.
 
-Before final delivery, require the reviewer's [whole-task acceptance](templates/envelope.md#whole-task-acceptance) for the current source checkpoint and delivered result. A completed queue or approvals of individual assignments alone do not close the task.
+The source owner applies the [whole-task review rule](../../codex-orchestration-pact/references/request-intake.md#requirement-coverage) and supplies the [delivery gate](templates/envelope.md#delivery-gate). Root checks the designated receipt and all required dependencies for the current checkpoint and delivered result. It cannot waive reviews or infer completion from a finished queue, source capture or individual approvals.
 
 For parallel work, apply [dependency and resource rules](../../codex-orchestration-pact/references/parallel-execution.md). Reserve identity/resources before launch, track the native handle and process terminal events once. A cancellation request does not release a possible writer. A successor proceeds when its own gates pass; unrelated work imposes no batch barrier.
 

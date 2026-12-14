@@ -29,7 +29,9 @@ Continue each ready branch when its own dependencies and resources allow it. Mis
 
 Keep pending user input identities and the latest confirmed [source checkpoint](envelope.md#source-checkpoints) with its owner receipt in the existing `checkpoint` metadata; retain unrelated checkpoint data. Update `request_sources` and the goal reference from the owner's projection, preserving source order. A known pending input or an unconfirmed history boundary holds affected transitions until reconciled. A legacy checkpoint without source confirmation remains unconfirmed; restore the needed source receipt through its owner rather than treating missing metadata as success.
 
-Record [whole-task acceptance](envelope.md#whole-task-acceptance) in `accepted_results` against the current checkpoint and exact delivered result. Final delivery requires that receipt; an empty queue, existing artifact or progress percentage is insufficient. Root checks these process gates without opening subject reports.
+Keep the source owner's [delivery gate](envelope.md#delivery-gate) and its source and plan bindings in `checkpoint` alongside the capture receipt. Retain whole-task completion in `completed_assignments` and only independent approvals in `accepted_results`. Preserve exact snapshots, deliverable references and each review assignment and attempt with its accepted results. Root checks the applicable receipt and dependencies without opening subject reports.
+
+Preserve a current gate across unrelated updates. Invalidate stale bindings on a new input, affected revision or changed result. Recover any missing decision from the source owner before relying on owner completion. A still-valid legacy whole-task approval remains sufficient. A file, empty queue or progress percentage cannot authorize delivery.
 
 ## Optional progress and limits
 

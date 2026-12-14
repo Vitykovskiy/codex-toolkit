@@ -30,9 +30,18 @@ The source capture/reconciliation assignment itself may run to establish this ch
 
 At initial decomposition and after source or scope changes, the responsible subject owner maps every current requirement to its original source, acceptance criterion and assigned or explicitly pending work. Keep this mapping in the existing goal/plan and report `result` fields. A ready specification can supply it directly. A deferred or removed requirement needs an authorizing source; unresolved required work stays visible.
 
-The independent reviewer checks source-to-result coverage within the assigned scope. Before whole-task approval or delivery, that review must cover every current requirement, exact accepted results and evidence, relevant unchanged behavior and cross-part criteria. Completed assignments alone do not establish completeness. Missing, unassigned or unsupported required criteria prevent final approval. Reuse an existing review when it covers the current whole result; otherwise extend the existing reviewer's scope without creating a separate audit role or registry.
+Every strict delivery requires a coverage check against the current complete source checkpoint. Trace every requirement to the exact delivered results and evidence, including relevant unchanged behavior and interactions between parts. An unassigned requirement, missing evidence or outstanding required review blocks delivery as complete. Report the gap and its owner.
 
-The source/goal example below is illustrative; requirement-to-assignment and accepted-evidence references belong in the existing plan and review report rather than mutable copies of earlier goal versions.
+#### When to require independent whole-task acceptance
+
+The source owner records the decision and its basis in the existing goal or plan, using current requirements and the responsible owners' integration findings. Reassess it when requirements, scope or integration change. Preserve all [required independent reviews](core-contract.md#scope-and-sources), including one for each behavior-changing implementation. Apply the following rules to the final result:
+
+- Require independent whole-task acceptance when the user or an applicable project, task or risk rule requires it for the entire result, or when combining parts leaves a specific interaction or integration risk outside valid scoped reviews. The reviewer checks full coverage. Reuse sufficient prior review and examine only uncovered or changed criteria.
+- Otherwise an existing subject owner responsible for delivery checks full coverage and reports completion. Examples include a research report, a low-risk wording edit or independently reviewed changes with no remaining cross-part criterion. A missing required review cannot be waived by choosing this route.
+
+Project the decision through the [delivery gate](../../codex-long-orchestration/references/templates/envelope.md#delivery-gate). Strict mode, task length and assignment count alone add no review. A single sufficient independent review may cover both implementation and the entire result.
+
+The source/goal example below is illustrative. Keep assignment and evidence references in the current plan and applicable reports. Preserve earlier goal versions.
 
 ```yaml
 goal_version: 1
